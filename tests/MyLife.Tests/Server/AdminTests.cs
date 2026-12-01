@@ -293,7 +293,7 @@ public sealed partial class AdminTests(ServerFixture server) : IClassFixture<Ser
 
         using var anonymous = server.CreateApiClient();
         var anon = new AdminClient(anonymous);
-        Assert.Equal(AdminErrors.TokenInvalid, (await Assert.ThrowsAsync<AdminException>(() => anon.GetDeletionAsync("x" + token[1..], Ct))).Message);
+        Assert.Equal(AdminErrors.TokenInvalid, (await Assert.ThrowsAsync<AdminException>(() => anon.GetDeletionAsync((token[0] == 'x' ? "y" : "x") + token[1..], Ct))).Message);
         var info = await anon.GetDeletionAsync(token, Ct);
         Assert.Equal(email, info.Email);
 

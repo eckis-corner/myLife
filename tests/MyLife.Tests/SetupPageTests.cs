@@ -27,6 +27,24 @@ public sealed class SetupPageTests : BunitContext
     }
 
     [Fact]
+    public void FinishedSetupLeadsToTheOverview()
+    {
+        UseServer(setupRequired: true);
+        var page = Render<Setup>();
+        page.WaitForAssertion(() => page.Find("input[data-testid=setup-token]"));
+
+        // Den Abschluss stellt der Test direkt her; das Anlegen des Kontos prüfen die Tests des Assistenten.
+        typeof(Setup).GetField("_completed", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(page.Instance, true);
+        page.Render();
+
+        var next = page.Find("[data-testid=setup-done-next]");
+        Assert.Equal("a", next.TagName, ignoreCase: true);
+        Assert.Equal("./", next.GetAttribute("href"));
+        Assert.Contains("Zur Übersicht", next.TextContent, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ShowsHintWhenAlreadySetUp()
     {
         UseServer(setupRequired: false);

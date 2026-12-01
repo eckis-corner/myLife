@@ -33,7 +33,7 @@
                     <MudIcon Icon="@Icons.Material.Filled.VerifiedUser" Color="Color.Success" Size="Size.Large" />
                     <MudText Typo="Typo.h5" HtmlTag="h2">@L["SetupFinishDoneTitle"]</MudText>
                     <MudText>@L["SetupFinishDoneText"]</MudText>
-                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="@(_invite is null ? "" : "login")">@L[_invite is null ? "BackToHome" : "LoginTitle"]</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="@(_invite is null ? "./" : "login")" data-testid="setup-done-next">@L[_invite is null ? "BackToHome" : "LoginTitle"]</MudButton>
                 </MudStack>
             </MudPaper>
         }

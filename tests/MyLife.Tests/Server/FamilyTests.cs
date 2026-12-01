@@ -176,7 +176,7 @@ public sealed partial class FamilyTests(ServerFixture server) : IClassFixture<Se
         var token = Fragment(link.Link)["t"];
 
         Assert.Equal("gert@example.org", (await family.GetInviteInfoAsync(token, Ct)).Email);
-        Assert.Equal(FamilyErrors.TokenInvalid, (await Assert.ThrowsAsync<FamilyException>(() => family.GetInviteInfoAsync("x" + token[1..], Ct))).Message);
+        Assert.Equal(FamilyErrors.TokenInvalid, (await Assert.ThrowsAsync<FamilyException>(() => family.GetInviteInfoAsync((token[0] == 'x' ? "y" : "x") + token[1..], Ct))).Message);
 
         // Eine andere Adresse lässt sich mit diesem Link nicht anlegen.
         await Assert.ThrowsAsync<FamilyException>(() => AcceptAsync(link.Link, "Gert", email: "fremd@example.org"));
