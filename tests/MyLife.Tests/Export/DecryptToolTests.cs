@@ -101,6 +101,39 @@ public sealed class DecryptToolTests(ServerFixture server) : IClassFixture<Serve
     }
 
     [Fact]
+    public async Task UnknownTypesAndFieldsFromANewerVersionAreWrittenOutInsteadOfAborting()
+    {
+        // Ein Export mit Ablageort (seit 1.1) und einem Feld, das es im Schema (noch) nicht gibt.
+        var a = await VaultBrowser.OpenAsync(_account);
+        var place = await a.Vault.CreateAsync(ObjectCatalog.LocationType, new VaultPayload
+        {
+            Title = "Hängeregister Decrypt", Fields = { ["locationDescription"] = "Arbeitszimmer, oberste Schublade" },
+        });
+        var payload = VaultSamples.BankAccount("Zukunftskonto Decrypt", "Zukunft");
+        payload.Set("futureField", "aus einer neueren Version");
+        payload.SetLocation(VaultPayload.OriginalLocationKey, place.Id, place.Title);
+        await a.Vault.CreateAsync("bankAccount", payload);
+        var exportFile = Path.Combine(_work, "zukunft.mylife.json");
+        await File.WriteAllBytesAsync(exportFile, await new VaultExport(a.Api, a.Vault, a.Session, a.Crypto).ExportAsync(includeDocuments: false, DateTimeOffset.UtcNow), Ct);
+
+        // So verhält sich ein Werkzeug, das den Typ „location“ nicht kennt (etwa mylife-decrypt 1.0).
+        var target = Path.Combine(_work, "zukunft");
+        using var output = new StringWriter();
+        using var error = new StringWriter();
+        var code = await DecryptTool.RunAsync(["export", exportFile, target], new StringReader(string.Empty), output, error, SetupTestSupport.Password,
+            key => key == ObjectCatalog.LocationType ? null : ObjectCatalog.Find(key));
+
+        Assert.Equal(0, code);
+        Assert.Contains("Einträge vom Typ location kennt dieses Werkzeug nicht", output.ToString(), StringComparison.Ordinal);
+        var sheet = await File.ReadAllTextAsync(Directory.GetFiles(target, "Hängeregister Decrypt*.txt", SearchOption.AllDirectories).Single(), Ct);
+        Assert.Contains("Beschreibung: Arbeitszimmer, oberste Schublade", sheet, StringComparison.Ordinal);
+        Assert.NotEmpty(Directory.GetFiles(target, "Hängeregister Decrypt*.json", SearchOption.AllDirectories));
+        var account = await File.ReadAllTextAsync(Directory.GetFiles(target, "Zukunftskonto Decrypt*.txt", SearchOption.AllDirectories).Single(), Ct);
+        Assert.Contains("futureField: aus einer neueren Version", account, StringComparison.Ordinal);
+        Assert.Contains("Ablageort des Originals: Hängeregister Decrypt", account, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void FileNamesStayInsideTheTargetFolder()
     {
         Assert.Equal("_.._geheim", DecryptTool.SafeName("/../geheim"));

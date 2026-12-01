@@ -2,4 +2,5 @@
 
 CLIENT = {
     "DecryptNotInExport": ("nicht im Export enthalten", "not included in the export"),
+    "DecryptUnknownArea": ("Bereich {0}", "Area {0}"),
 }

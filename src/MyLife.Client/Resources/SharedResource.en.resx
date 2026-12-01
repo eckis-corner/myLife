@@ -375,6 +375,7 @@
   <data name="DatasheetPdf" xml:space="preserve"><value>Data sheet as PDF</value></data>
   <data name="DatasheetTitle" xml:space="preserve"><value>Data sheet</value></data>
   <data name="DecryptNotInExport" xml:space="preserve"><value>not included in the export</value></data>
+  <data name="DecryptUnknownArea" xml:space="preserve"><value>Area {0}</value></data>
   <data name="Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="DeleteForever" xml:space="preserve"><value>Delete permanently</value></data>
   <data name="DeleteForeverText" xml:space="preserve"><value>“{0}” will be deleted immediately and cannot be restored.</value></data>

@@ -36,7 +36,11 @@ public static partial class DecryptTool
 
     private static readonly JsonSerializerOptions IndentedPayload = new(VaultPayload.JsonOptions) { WriteIndented = true };
 
-    public static async Task<int> RunAsync(string[] args, TextReader input, TextWriter output, TextWriter error, string? secret = null)
+    /// <param name="findType">
+    /// Sucht einen Objekttyp; Standard ist der Katalog dieser Version. Tests stellen damit eine ältere Version nach.
+    /// </param>
+    public static async Task<int> RunAsync(
+        string[] args, TextReader input, TextWriter output, TextWriter error, string? secret = null, Func<string, ObjectTypeDefinition?>? findType = null)
     {
         ArgumentNullException.ThrowIfNull(args);
         ArgumentNullException.ThrowIfNull(input);
@@ -66,10 +70,18 @@ public static partial class DecryptTool
         secret ??= await PromptAsync(command == "export" ? "Master-Passwort oder die 24 Wörter des Recovery-Kits: " : "Die 24 Wörter vom Schlüsselblatt: ", input, output);
         try
         {
-            var count = command == "export"
-                ? await ExportAsync(source, target, secret, texts)
-                : await PackageAsync(source, target, secret, texts);
+            var (count, unknownTypes) = command == "export"
+                ? await ExportAsync(source, target, secret, texts, findType ?? ObjectCatalog.Find)
+                : (await PackageAsync(source, target, secret, texts), []);
             await output.WriteLineAsync($"Fertig: {count} Einträge in {Path.GetFullPath(target)}. Die Übersicht steht in index.txt.");
+            if (unknownTypes.Count > 0)
+            {
+                await output.WriteLineAsync(
+                    $"Hinweis: Der Export stammt aus einer neueren myLife-Version. Einträge vom Typ {string.Join(", ", unknownTypes)} kennt dieses "
+                    + "Werkzeug nicht; sie stehen mit allen Feldern unter ihren internen Namen im Ordner. Eine neuere Version von mylife-decrypt "
+                    + "gibt es unter Releases auf GitHub.");
+            }
+
             return 0;
         }
         catch (Exception exception) when (exception is System.Security.Cryptography.CryptographicException or JsonException or InvalidDataException
@@ -82,7 +94,8 @@ public static partial class DecryptTool
 
     // ---------- JSON-Export (docs/format.md) ----------
 
-    private static async Task<int> ExportAsync(string source, string target, string secret, Texts texts)
+    private static async Task<(int Count, IReadOnlyList<string> UnknownTypes)> ExportAsync(
+        string source, string target, string secret, Texts texts, Func<string, ObjectTypeDefinition?> findType)
     {
         var export = JsonSerializer.Deserialize<ExportModel>(await File.ReadAllBytesAsync(source), ExportJson)
             ?? throw new InvalidDataException("Leere Datei.");
@@ -114,9 +127,17 @@ public static partial class DecryptTool
 
         var contentKeys = new Dictionary<Guid, CryptoKeyHandle>();
         var items = new List<(ExportObjectModel Object, ObjectTypeDefinition Type, VaultPayload Payload)>();
+        var unknownTypes = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var item in export.Objects)
         {
-            var type = ObjectCatalog.Find(item.Type) ?? throw new InvalidDataException($"Unbekannter Eintragstyp {item.Type}.");
+            // Ein Typ aus einer neueren myLife-Version: ohne Schema entschlüsseln und alle Felder roh ausgeben, statt abzubrechen.
+            var type = findType(item.Type);
+            if (type is null)
+            {
+                unknownTypes.Add(item.Type);
+                type = new ObjectTypeDefinition(item.Type, item.Area, []);
+            }
+
             var key = areaKeys[item.Area];
             if (item.WrappedKey is { } wrapped)
             {
@@ -179,7 +200,7 @@ public static partial class DecryptTool
         }
 
         await File.WriteAllTextAsync(Path.Combine(target, "index.txt"), index.ToString());
-        return items.Count;
+        return (items.Count, [.. unknownTypes]);
     }
 
     private static async Task<byte[]> DecryptDocumentAsync(ReferenceMyLifeCrypto crypto, CryptoKeyHandle fileKey, Guid documentId, byte[] cipher)

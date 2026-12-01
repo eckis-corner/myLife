@@ -70,7 +70,7 @@ Byte-Felder sind Base64 (mit Auffüllung), Zeitpunkte ISO 8601. Das Werkzeug [my
 
 - **Export aus 1.1, Import in 1.0:** Objekte aus Bereich 14 (Ablageorte) kennt 1.0 nicht und zählt sie beim Import als unlesbar. Das Feld `locations` übergeht 1.0; die Namen der Ablageorte bleiben in den Einträgen erhalten.
 - **Export aus 1.0, Import in 1.1:** ohne Einschränkung. Ablageorte stehen dann als Freitext in den Einträgen.
-- **`mylife-decrypt` aus 1.0 bricht bei einem Export aus 1.1 ab**, sobald er einen Ablageort enthält („Unbekannter Eintragstyp location“). Für Exporte aus 1.1 das Werkzeug vom Release 1.1.0 nehmen. Das Notfallpaket ist nicht betroffen: Es enthält fertige Datenblätter und keine Objekttypen.
+- **`mylife-decrypt` aus 1.0 bricht bei einem Export aus 1.1 ab**, sobald er einen Ablageort enthält („Unbekannter Eintragstyp location“). Für Exporte aus 1.1 das Werkzeug vom Release 1.1.0 oder neuer nehmen. Ab 1.1.1 bricht `mylife-decrypt` bei unbekannten Typen nicht mehr ab, sondern schreibt sie mit allen Feldern unter ihren internen Namen heraus; dasselbe gilt für unbekannte Felder und Auswahlwerte bekannter Typen. Das Notfallpaket ist nicht betroffen: Es enthält fertige Datenblätter und keine Objekttypen.
 
 ## Metadaten eines Dokuments
 

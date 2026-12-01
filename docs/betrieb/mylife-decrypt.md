@@ -35,6 +35,8 @@ mylife-decrypt package myLife-Notfallpaket-2026-11-25.html   Paket-Daniel
 
 Auf dem Mac und unter Linux `./mylife-decrypt` schreiben. Das Programm fragt nach dem Passwort bzw. den 24 Wörtern; die Eingabe ist nicht sichtbar. Bei den 24 Wörtern genügen die ersten vier Buchstaben jedes Worts, Nummern stören nicht. Mit `--en` sind die Beschriftungen englisch.
 
+**Welche Version?** Am besten die Version, mit der auch der Export entstanden ist, oder eine neuere. Ab Version 1.1.1 öffnet `mylife-decrypt` auch Exporte aus neueren myLife-Versionen: Einträge, Felder und Auswahlwerte, die es nicht kennt, schreibt es mit ihren internen Namen ins Datenblatt und weist am Ende darauf hin. Version 1.0.0 bricht bei einem Export aus 1.1 dagegen ab, sobald er einen Ablageort enthält.
+
 **Mac:** Weil das Programm nicht von Apple signiert ist, blockiert macOS es beim ersten Start. Abhilfe im Terminal: `xattr -d com.apple.quarantine mylife-decrypt`, oder in den Systemeinstellungen unter „Datenschutz & Sicherheit“ „Trotzdem öffnen“ wählen.
 
 ## Sicherheit
