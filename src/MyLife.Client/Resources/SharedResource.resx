@@ -1479,4 +1479,36 @@ Deine Rechte: Du kannst jederzeit Auskunft, Berichtigung und Löschung verlangen
   <data name="MyDocsUnchecked" xml:space="preserve"><value>Stand ungeprüft seit {0}</value></data>
   <data name="MyDocsUnlink" xml:space="preserve"><value>Verknüpfung mit myDocs lösen</value></data>
   <data name="MyDocsUnlinkConfirm" xml:space="preserve"><value>Der Eintrag wird wieder ein eigener Eintrag in myLife und lässt sich bearbeiten. Kommt er beim nächsten Abgleich noch aus myDocs, entsteht ein zweiter Eintrag.</value></data>
+  <data name="FieldHint_debitFrom" xml:space="preserve"><value>Nur ausfüllen, wenn an einem anderen Tag als dem Beginn abgebucht wird.</value></data>
+  <data name="FieldHint_renewal" xml:space="preserve"><value>Was nach der Mindestlaufzeit gilt. Leer: Der Vertrag verlängert sich im Rhythmus der Zahlung.</value></data>
+  <data name="Field_debitFrom" xml:space="preserve"><value>Abbuchung ab</value></data>
+  <data name="Field_renewal" xml:space="preserve"><value>Danach</value></data>
+  <data name="Option_cardKind_debit" xml:space="preserve"><value>Debit</value></data>
+  <data name="Option_frequency_fourWeekly" xml:space="preserve"><value>alle 4 Wochen</value></data>
+  <data name="Option_frequency_twoMonthly" xml:space="preserve"><value>alle 2 Monate</value></data>
+  <data name="Option_frequency_twoYearly" xml:space="preserve"><value>alle 2 Jahre</value></data>
+  <data name="Option_frequency_weekly" xml:space="preserve"><value>wöchentlich</value></data>
+  <data name="Option_noticePeriod_anytime" xml:space="preserve"><value>jederzeit</value></data>
+  <data name="Option_noticePeriod_days1" xml:space="preserve"><value>1 Tag</value></data>
+  <data name="Option_noticePeriod_days3" xml:space="preserve"><value>3 Tage</value></data>
+  <data name="Option_noticePeriod_months1" xml:space="preserve"><value>1 Monat</value></data>
+  <data name="Option_noticePeriod_months12" xml:space="preserve"><value>12 Monate</value></data>
+  <data name="Option_noticePeriod_months18" xml:space="preserve"><value>18 Monate</value></data>
+  <data name="Option_noticePeriod_months2" xml:space="preserve"><value>2 Monate</value></data>
+  <data name="Option_noticePeriod_months24" xml:space="preserve"><value>24 Monate</value></data>
+  <data name="Option_noticePeriod_months3" xml:space="preserve"><value>3 Monate</value></data>
+  <data name="Option_noticePeriod_months4" xml:space="preserve"><value>4 Monate</value></data>
+  <data name="Option_noticePeriod_months6" xml:space="preserve"><value>6 Monate</value></data>
+  <data name="Option_noticePeriod_months9" xml:space="preserve"><value>9 Monate</value></data>
+  <data name="Option_noticePeriod_weeks1" xml:space="preserve"><value>1 Woche</value></data>
+  <data name="Option_noticePeriod_weeks2" xml:space="preserve"><value>2 Wochen</value></data>
+  <data name="Option_noticePeriod_weeks4" xml:space="preserve"><value>4 Wochen</value></data>
+  <data name="Option_noticePeriod_weeks6" xml:space="preserve"><value>6 Wochen</value></data>
+  <data name="Option_renewal_ends" xml:space="preserve"><value>endet von selbst</value></data>
+  <data name="Option_renewal_months1" xml:space="preserve"><value>verlängert sich um 1 Monat</value></data>
+  <data name="Option_renewal_months12" xml:space="preserve"><value>verlängert sich um 12 Monate</value></data>
+  <data name="Option_renewal_months24" xml:space="preserve"><value>verlängert sich um 24 Monate</value></data>
+  <data name="Option_renewal_months3" xml:space="preserve"><value>verlängert sich um 3 Monate</value></data>
+  <data name="Option_renewal_months6" xml:space="preserve"><value>verlängert sich um 6 Monate</value></data>
+  <data name="Option_renewal_unlimited" xml:space="preserve"><value>läuft unbefristet weiter</value></data>
 </root>

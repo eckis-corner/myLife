@@ -9,14 +9,7 @@ namespace MyLife.Client.Services;
 public sealed record Payment(VaultItem Item, decimal Amount, string? Frequency, Guid? AccountId)
 {
     /// <summary>Zahlungen je Jahr; null bei „einmalig“ und ohne Rhythmus.</summary>
-    public int? TimesPerYear => Frequency switch
-    {
-        "monthly" => 12,
-        "quarterly" => 4,
-        "halfYearly" => 2,
-        "yearly" => 1,
-        _ => null,
-    };
+    public decimal? TimesPerYear => Periods.TimesPerYear(Frequency);
 
     public bool IsOnce => Frequency == "once";
 

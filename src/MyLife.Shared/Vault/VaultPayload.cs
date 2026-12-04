@@ -140,8 +140,17 @@ public sealed class VaultPayload : IEditableFieldValues
 
     public byte[] ToUtf8() => JsonSerializer.SerializeToUtf8Bytes(this, JsonOptions);
 
-    public static VaultPayload FromUtf8(byte[] json) =>
-        JsonSerializer.Deserialize<VaultPayload>(json, JsonOptions) ?? throw new JsonException("Leere Nutzlast.");
+    public static VaultPayload FromUtf8(byte[] json)
+    {
+        var payload = JsonSerializer.Deserialize<VaultPayload>(json, JsonOptions) ?? throw new JsonException("Leere Nutzlast.");
+        // Kündigungsfristen waren früher Freitext; was die Auswahlliste nicht abbildet, bleibt in den Notizen lesbar.
+        if (Periods.UpgradeNotice(payload) is { } text)
+        {
+            payload.Notes = string.IsNullOrWhiteSpace(payload.Notes) ? $"Kündigungsfrist: {text}" : $"{payload.Notes}\nKündigungsfrist: {text}";
+        }
+
+        return payload;
+    }
 
     public VaultPayload Clone() => FromUtf8(ToUtf8());
 
