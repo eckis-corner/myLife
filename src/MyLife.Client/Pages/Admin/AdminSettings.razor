@@ -7,6 +7,7 @@
 @inject ISnackbar Snackbar
 
 <PageTitle>@L["AppName"] – @L["AdminSettingsTitle"]</PageTitle>
+<WindowHelp Title="@L["AdminSettingsTitle"]" Topics="mailversand, fristen-grenzen, sicherung, update" />
 
 <MudStack Spacing="3">
     <MudText Typo="Typo.h4" HtmlTag="h1">@L["AdminSettingsTitle"]</MudText>
@@ -27,6 +28,7 @@
     {
         <MudTabs Elevation="0" Rounded Border Class="mylife-admin-tabs" TabPanelsClass="pa-4" @bind-ActivePanelIndex="_tab" data-testid="settings-tabs">
             <MudTabPanel Text="@L["AdminTabGeneral"]" Icon="@Icons.Material.Outlined.Tune">
+                <WindowHelp Tab Topics="mailversand" />
                 <MudGrid Spacing="3">
                     <MudItem xs="12">
                         <MudTextField T="string" @bind-Value="_form.PublicUrl" Label="@L["AdminPublicUrl"]" HelperText="@L["AdminPublicUrlHint"]"
@@ -48,6 +50,7 @@
             </MudTabPanel>
 
             <MudTabPanel Text="@L["AdminTabMail"]" Icon="@Icons.Material.Outlined.Email">
+                <WindowHelp Tab Topics="mailversand" />
                 <MudStack Spacing="3">
                     <MudText Typo="Typo.body2" Class="mylife-muted">@L["AdminMailText"]</MudText>
                     <MudGrid Spacing="3">
@@ -171,6 +174,7 @@
             </MudTabPanel>
 
             <MudTabPanel Text="@L["AdminTabDeadlines"]" Icon="@Icons.Material.Outlined.Timer">
+                <WindowHelp Tab Topics="fristen-grenzen" />
                 <MudStack Spacing="3">
                     <MudText Typo="Typo.body2" Class="mylife-muted">@L["AdminDeadlinesText"]</MudText>
                     @RangeRow("deadlines.lifesign", "AdminLifesign", _form.Lifesign, AdminLimits.LifesignMinDays, AdminLimits.LifesignMaxDays)
@@ -193,6 +197,7 @@
                 </MudStack>
             </MudTabPanel>
             <MudTabPanel Text="@L["AdminTabBackup"]" Icon="@Icons.Material.Outlined.Backup">
+                <WindowHelp Tab Topics="sicherung" />
                 <MudStack Spacing="3" data-testid="backup-tab">
                     <MudText Typo="Typo.body2" Class="mylife-muted">@L["AdminBackupText"]</MudText>
                     @if (_backup is { } status)

@@ -11,6 +11,7 @@
 @inject Completeness Completeness
 
 <PageTitle>@L["AppName"] – @(_item?.Title ?? (_type is null ? L["NotFoundTitle"] : Text.Type(_type)))</PageTitle>
+<WindowHelp Title="@(_item?.Title ?? (_type is null ? L["NotFoundTitle"] : Text.Type(_type)))" Topics="bearbeiten-beenden, dokumente, wuensche-verweise, ablageorte, datenblatt, gehoert-nicht-hinein" />
 
 @if (Loading)
 {

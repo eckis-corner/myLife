@@ -3,6 +3,7 @@
 @inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["AppName"] – @L[IsInvite ? "InviteTitle" : "SetupTitle"]</PageTitle>
+<WindowHelp Title="@L[IsInvite ? "InviteTitle" : "SetupTitle"]" Topics="@(IsInvite ? "einladung-annehmen" : "einrichtungsassistent, installation")" />
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="px-0">
     <MudStack Spacing="4">

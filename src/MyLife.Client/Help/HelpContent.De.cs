@@ -2,309 +2,329 @@ using MudBlazor;
 
 namespace MyLife.Client.Help;
 
-/// <summary>Tutorial und Anleitung auf Deutsch.</summary>
+/// <summary>Erste Schritte und Anleitung auf Deutsch.</summary>
 public static partial class HelpContent
 {
     private static HelpTexts German() => new(GermanTutorial(), GermanGuide());
 
     private static TutorialChapter[] GermanTutorial() =>
     [
-        new("willkommen", "myLife in fünf Minuten", Icons.Material.Outlined.RocketLaunch,
+        new(WelcomeChapter, "myLife in fünf Minuten", Icons.Material.Outlined.RocketLaunch,
             """
             myLife ist der digitale Notfallordner deiner Familie. Du sammelst an einem Ort, was deine Angehörigen wissen müssen, wenn dir etwas zustößt: Konten, Versicherungen, Verträge, Urkunden, digitale Zugänge, Kontakte und persönliche Wünsche. **Solange es dir gut geht, kann niemand außer dir die Daten lesen**, auch nicht der Betreiber des Servers.
             """,
-            """
-            **So funktioniert es**
+            [
+                new("So funktioniert es",
+                    """
+                    1. Du richtest dein Konto ein und bekommst einen eigenen, verschlüsselten **Tresor**.
+                    2. Du füllst ihn nach und nach: je Bereich die Einträge mit ihren Datenblättern und Dokumenten.
+                    3. Du lädst deine Familie ein und legst fest, wer im Ernstfall welche Bereiche sehen darf.
+                    4. Meldest du dich längere Zeit nicht oder beantragt eine Vertrauensperson den Zugang, ohne dass du widersprichst, gibt myLife genau das frei, was du für diesen Fall bestimmt hast.
+                    """),
+                new("Die Seitenleiste",
+                    """
+                    | Menüeintrag | Wofür |
+                    | --- | --- |
+                    | Übersicht | Alle Bereiche mit Anzahl, Vollständigkeit und „Zuletzt geprüft“, dazu was bald abläuft |
+                    | Suche | Volltextsuche über deine Einträge |
+                    | Zahlungen | Was regelmäßig von deinen Konten abgeht, je Monat, je Jahr und je Bereich |
+                    | Bereiche | Deine Einträge, von „Über mich“ bis zur Checkliste |
+                    | Familie | Alle Personen dieser Instanz, Einladungen |
+                    | Vertrauenspersonen | Wer im Ernstfall was sehen darf |
+                    | Mit mir geteilt | Was andere schon heute mit dir teilen |
+                    | Notfallzugang | Lebenszeichen, Fristen, Anträge |
+                    | Lesemodus | Was andere dir für den Ernstfall hinterlassen haben |
+                    | Export & Druck | Notfallordner als PDF, Datensicherung, Notfallpaket |
+                    | Verwaltung | Protokoll und Papierkorb; für Administratoren auch Einstellungen und Benutzer |
+                    | Erste Schritte, Anleitung | Diese Hilfe |
+                    | Konto | Erinnerungen, Sicherheit, Details, Abmelden |
 
-            1. Du richtest dein Konto ein und bekommst einen eigenen, verschlüsselten **Tresor**.
-            2. Du füllst ihn nach und nach: je Bereich die Einträge mit ihren Datenblättern und Dokumenten.
-            3. Du lädst deine Familie ein und legst fest, wer im Ernstfall welche Bereiche sehen darf.
-            4. Meldest du dich längere Zeit nicht oder beantragt eine Vertrauensperson den Zugang, ohne dass du widersprichst, gibt myLife genau das frei, was du für diesen Fall bestimmt hast.
-
-            **Die Seitenleiste**
-
-            | Menüeintrag | Wofür |
-            | --- | --- |
-            | Übersicht | Alle Bereiche mit Anzahl, Vollständigkeit und „Zuletzt geprüft“, dazu was bald abläuft |
-            | Suche | Volltextsuche über deine Einträge |
-            | Zahlungen | Was regelmäßig von deinen Konten abgeht, je Monat, je Jahr und je Bereich |
-            | Bereiche | Deine Einträge, von „Über mich“ bis zur Checkliste |
-            | Familie | Alle Personen dieser Instanz, Einladungen |
-            | Vertrauenspersonen | Wer im Ernstfall was sehen darf |
-            | Mit mir geteilt | Was andere schon heute mit dir teilen |
-            | Notfallzugang | Lebenszeichen, Fristen, Anträge |
-            | Lesemodus | Was andere dir für den Ernstfall hinterlassen haben |
-            | Export & Druck | Notfallordner als PDF, Datensicherung, Notfallpaket |
-            | Verwaltung | Protokoll und Papierkorb; für Administratoren auch Einstellungen und Benutzer |
-            | Tutorial, Anleitung | Diese Hilfe |
-            | Konto | Erinnerungen, Sicherheit, Details, Abmelden |
-
-            > Verschlüsselt und entschlüsselt wird ausschließlich in deinem Browser. Der Server speichert nur Daten, die er selbst nicht lesen kann.
-            """,
+                    > Verschlüsselt und entschlüsselt wird ausschließlich in deinem Browser. Der Server speichert nur Daten, die er selbst nicht lesen kann.
+                    """),
+                new("Die Hilfe zur Seite",
+                    """
+                    Klicke oben in der Leiste auf das **Fragezeichen** oder hier oben auf **Hilfe**. Das Fenster zeigt dann die Abläufe zur Seite, auf der du stehst, und folgt dir auf andere Seiten und in Dialoge, solange es offen ist. Viele Dialoge haben ein eigenes Fragezeichen in der Titelzeile.
+                    """, StepCheck.HelpOpened),
+                new("Die ganze Anleitung",
+                    """
+                    Klicke unten in der Seitenleiste auf **Anleitung**. Dort stehen alle Abläufe zum Nachschlagen, mit Suche. Diese Module findest du jederzeit wieder unter **Erste Schritte**.
+                    """, StepCheck.PageOpened, "guide"),
+            ],
             ["anmelden", "gehoert-nicht-hinein"]),
 
         new("einrichten", "Einrichten", Icons.Material.Outlined.Key,
             """
             Wie du zu deinem Konto kommst, hängt davon ab, ob myLife schon läuft: Die **erste Person** richtet die Instanz mit dem Einrichtungsassistenten ein und wird Administrator. **Alle anderen** bekommen eine Einladung.
             """,
-            """
-            **Was du bereithalten solltest**
+            [
+                new("Was du bereithalten solltest",
+                    """
+                    - etwa zehn Minuten Zeit,
+                    - einen Drucker oder Stift und Papier für das **Wiederherstellungs-Kit**,
+                    - eine **Authenticator-App** auf dem Smartphone, etwa Aegis, Google oder Microsoft Authenticator, oder deinen Passwortmanager.
+                    """),
+                new("Die erste Person (Administrator)",
+                    """
+                    1. Die Instanz ist installiert (siehe Anleitung, Teil „Verwaltung“). Beim ersten Aufruf startet der **Einrichtungsassistent**.
+                    2. Den **Einrichtungscode** aus dem Protokoll des Containers eingeben.
+                    3. Name und E-Mail-Adresse angeben, ein **Master-Passwort** wählen, das **Wiederherstellungs-Kit** drucken und zur Kontrolle einige Wörter eingeben, die Authenticator-App einrichten.
+                    4. **Tresor anlegen**: Dein Browser erzeugt die Schlüssel, das dauert einige Sekunden.
+                    """),
+                new("Alle anderen (Einladung)",
+                    """
+                    1. Den Link aus der Einladungsmail oder aus der Nachricht der einladenden Person öffnen.
+                    2. Master-Passwort wählen, Wiederherstellungs-Kit drucken, Authenticator-App einrichten, fertig.
 
-            - etwa zehn Minuten Zeit,
-            - einen Drucker oder Stift und Papier für das **Wiederherstellungs-Kit**,
-            - eine **Authenticator-App** auf dem Smartphone, etwa Aegis, Google oder Microsoft Authenticator, oder deinen Passwortmanager.
-
-            **Die erste Person (Administrator)**
-
-            1. Die Instanz ist installiert (siehe Anleitung, Teil „Verwaltung“). Beim ersten Aufruf startet der **Einrichtungsassistent**.
-            2. Den **Einrichtungscode** aus dem Protokoll des Containers eingeben.
-            3. Name und E-Mail-Adresse angeben, ein **Master-Passwort** wählen, das **Wiederherstellungs-Kit** drucken und zur Kontrolle einige Wörter eingeben, die Authenticator-App einrichten.
-            4. **Tresor anlegen**: Dein Browser erzeugt die Schlüssel, das dauert einige Sekunden.
-
-            **Alle anderen (Einladung)**
-
-            1. Den Link aus der Einladungsmail oder aus der Nachricht der einladenden Person öffnen.
-            2. Master-Passwort wählen, Wiederherstellungs-Kit drucken, Authenticator-App einrichten, fertig.
-
-            > Das Master-Passwort kann niemand zurücksetzen, auch der Administrator nicht. Geht es verloren, hilft nur das Wiederherstellungs-Kit. Bewahre es getrennt vom Passwort auf, etwa im Schließfach.
-            """,
+                    > Das Master-Passwort kann niemand zurücksetzen, auch der Administrator nicht. Geht es verloren, hilft nur das Wiederherstellungs-Kit. Bewahre es getrennt vom Passwort auf, etwa im Schließfach.
+                    """),
+            ],
             ["einrichtungsassistent", "einladung-annehmen", "installation"]),
 
         new("anmelden", "Anmelden und sicher bleiben", Icons.Material.Outlined.Login,
             """
             Zur Anmeldung brauchst du drei Dinge: deine **E-Mail-Adresse**, dein **Master-Passwort** und einen **zweiten Faktor**, also den Code aus der Authenticator-App oder einen Passkey.
             """,
-            """
-            **Im Alltag**
-
-            - Nach einer Weile ohne Aktivität meldet myLife dich ab und entfernt alle Schlüssel aus dem Speicher. Wie lange, legt der Administrator fest, üblich sind 15 Minuten.
-            - Lädst du die Seite neu, bleibst du angemeldet, aber der Tresor ist **gesperrt**. Zum Entsperren genügt das Master-Passwort.
-            - Unter **Konto → Sicherheit** änderst du dein Master-Passwort und richtest **Passkeys** ein, etwa Fingerabdruck oder Gesichtserkennung statt des Codes.
-
-            **Passwort vergessen?**
-
-            Auf der Anmeldeseite **Passwort vergessen?** wählen und die 24 Wörter aus dem Wiederherstellungs-Kit eingeben. Danach vergibst du ein neues Master-Passwort; dein Tresor bleibt unverändert.
-            """,
+            [
+                new("Im Alltag",
+                    """
+                    - Nach einer Weile ohne Aktivität meldet myLife dich ab und entfernt alle Schlüssel aus dem Speicher. Wie lange, legt der Administrator fest, üblich sind 15 Minuten.
+                    - Lädst du die Seite neu, bleibst du angemeldet, aber der Tresor ist **gesperrt**. Zum Entsperren genügt das Master-Passwort.
+                    - Unter **Konto → Sicherheit** änderst du dein Master-Passwort und richtest **Passkeys** ein, etwa Fingerabdruck oder Gesichtserkennung statt des Codes.
+                    """, StepCheck.PageOpened, "account/security"),
+                new("Passwort vergessen?",
+                    """
+                    Auf der Anmeldeseite **Passwort vergessen?** wählen und die 24 Wörter aus dem Wiederherstellungs-Kit eingeben. Danach vergibst du ein neues Master-Passwort; dein Tresor bleibt unverändert.
+                    """),
+            ],
             ["anmelden", "entsperren", "passwort-vergessen", "passkeys"]),
 
         new("erfassen", "Die ersten Einträge", Icons.Material.Outlined.Inventory2,
             """
             Dein Tresor ist in **Bereiche** gegliedert, von „Über mich“ über Bankkonten und Versicherungen bis zum digitalen Nachlass. In jedem Bereich legst du **Einträge** an. Jeder Eintrag hat ein Datenblatt mit passenden Feldern und beliebig viele **Dokumente**.
             """,
-            """
-            **Ein Beispiel: dein Girokonto**
-
-            1. In der Seitenleiste unter **Bereiche** auf **Bankkonten & Depots** klicken.
-            2. **Bankkonto anlegen** wählen. Über den kleinen Pfeil daneben gibt es die anderen Typen des Bereichs, etwa Depot oder Schließfach.
-            3. Bank, IBAN, Kontoinhaber und Vollmachten eintragen. Pflichtfelder sind markiert; die IBAN wird auf ihre Prüfziffer geprüft.
-            4. Unter **Wunsch für die Hinterbliebenen** festlegen, was mit dem Konto geschehen soll, etwa „auflösen“ oder „weiterlaufen lassen“.
-            5. **Speichern**. Danach unter **Dokumente** den Kontovertrag als PDF oder Foto hinzufügen.
-
-            **Gute Reihenfolge für den Anfang**
-
-            - **Konto → Details**: Name, Vorname und ein Bild.
-            - **Über mich**: persönliche Daten und Ausweise.
-            - **Ablageorte**: wo deine Unterlagen liegen, etwa „Ordner im Arbeitszimmer“ oder „Schließfach Sparkasse“. Jeder Eintrag wählt seinen Ablageort aus dieser Liste.
-            - **Urkunden & Dokumente**: Testament, Vollmachten, Patientenverfügung, jeweils mit dem **Ablageort des Originals**.
-            - **Versicherungen**: vor allem Lebens- und Unfallversicherungen; sie haben kurze Meldefristen im Todesfall.
-            - **Passwortmanager**: welcher es ist und wie der Notfallzugang funktioniert.
-
-            **Was nicht hineingehört**
-
-            PINs, TANs, vollständige Kartennummern, einzelne Passwörter und Seed-Phrasen. myLife warnt dich beim Speichern, wenn ein Text danach aussieht.
-            """,
+            [
+                new("Ein Beispiel: dein Girokonto",
+                    """
+                    1. In der Seitenleiste unter **Bereiche** auf **Bankkonten & Depots** klicken.
+                    2. **Bankkonto anlegen** wählen. Über den kleinen Pfeil daneben gibt es die anderen Typen des Bereichs, etwa Depot oder Schließfach.
+                    3. Bank, IBAN, Kontoinhaber und Vollmachten eintragen. Pflichtfelder sind markiert; die IBAN wird auf ihre Prüfziffer geprüft.
+                    4. Unter **Wunsch für die Hinterbliebenen** festlegen, was mit dem Konto geschehen soll, etwa „auflösen“ oder „weiterlaufen lassen“.
+                    5. **Speichern**. Danach unter **Dokumente** den Kontovertrag als PDF oder Foto hinzufügen.
+                    """, StepCheck.PageOpened, "object/*"),
+                new("Gute Reihenfolge für den Anfang",
+                    """
+                    - **Konto → Details**: Name, Vorname und ein Bild.
+                    - **Über mich**: persönliche Daten und Ausweise.
+                    - **Ablageorte**: wo deine Unterlagen liegen, etwa „Ordner im Arbeitszimmer“ oder „Schließfach Sparkasse“. Jeder Eintrag wählt seinen Ablageort aus dieser Liste.
+                    - **Urkunden & Dokumente**: Testament, Vollmachten, Patientenverfügung, jeweils mit dem **Ablageort des Originals**.
+                    - **Versicherungen**: vor allem Lebens- und Unfallversicherungen; sie haben kurze Meldefristen im Todesfall.
+                    - **Passwortmanager**: welcher es ist und wie der Notfallzugang funktioniert.
+                    """),
+                new("Was nicht hineingehört",
+                    """
+                    PINs, TANs, vollständige Kartennummern, einzelne Passwörter und Seed-Phrasen. myLife warnt dich beim Speichern, wenn ein Text danach aussieht.
+                    """, StepCheck.PageOpened, "hints/not-in-vault"),
+            ],
             ["eintrag-anlegen", "dokumente", "wuensche-verweise", "ablageorte", "gehoert-nicht-hinein", "eigenes-datenblatt"]),
 
         new("ueberblick", "Den Überblick behalten", Icons.Material.Outlined.Dashboard,
             """
             Ein Notfallordner hilft nur, wenn er stimmt. Die **Übersicht** zeigt dir deshalb, wie vollständig jeder Bereich ist und wann du ihn zuletzt geprüft hast, und myLife **erinnert** dich per Mail.
             """,
-            """
-            **Auf der Übersicht**
-
-            - Jede Kachel zeigt die Anzahl der Einträge, wie vollständig der Bereich ist und wann er zuletzt geprüft wurde.
-            - Hast du einen Bereich durchgesehen, klickst du auf **Als geprüft markieren**.
-            - Oben steht, was **bald abläuft** (Ausweis, Karte, Vertrag) und welche **Wiedervorlagen** anstehen.
-
-            **Erinnerungen einstellen**
-
-            Unter **Konto → Erinnerungen** legst du fest, wie oft du die Bereiche prüfen willst (Standard: alle 6 Monate) und wie viele Tage vor einem Ablaufdatum myLife dich erinnert (Standard: 60 Tage). Die Mails nennen keine Einzelheiten; was ansteht, siehst du nach der Anmeldung.
-
-            **Finden**
-
-            Die **Suche** durchsucht alle deine Einträge. Sie läuft nur in deinem Browser; den Inhalt von PDFs durchsucht sie nicht.
-            """,
+            [
+                new("Auf der Übersicht",
+                    """
+                    - Jede Kachel zeigt die Anzahl der Einträge, wie vollständig der Bereich ist und wann er zuletzt geprüft wurde.
+                    - Hast du einen Bereich durchgesehen, klickst du auf **Als geprüft markieren**.
+                    - Oben steht, was **bald abläuft** (Ausweis, Karte, Vertrag) und welche **Wiedervorlagen** anstehen.
+                    """, StepCheck.PageOpened, ""),
+                new("Erinnerungen einstellen",
+                    """
+                    Unter **Konto → Erinnerungen** legst du fest, wie oft du die Bereiche prüfen willst (Standard: alle 6 Monate) und wie viele Tage vor einem Ablaufdatum myLife dich erinnert (Standard: 60 Tage). Die Mails nennen keine Einzelheiten; was ansteht, siehst du nach der Anmeldung.
+                    """, StepCheck.PageOpened, "account/reminders"),
+                new("Finden",
+                    """
+                    Die **Suche** durchsucht alle deine Einträge. Sie läuft nur in deinem Browser; den Inhalt von PDFs durchsucht sie nicht.
+                    """, StepCheck.PageOpened, "search"),
+            ],
             ["uebersicht", "erinnerungen", "wiedervorlage", "suche"]),
 
         new("familie", "Die Familie einladen", Icons.Material.Outlined.Diversity3,
             """
             Vertrauenspersonen sind immer Personen mit eigenem Konto auf dieser Instanz. Deshalb lädst du sie zuerst ein. Jede eingeladene Person bekommt einen **eigenen Tresor** und sieht von deinem nichts, solange du nichts freigibst.
             """,
-            """
-            **Jemanden einladen**
+            [
+                new("Jemanden einladen",
+                    """
+                    1. In der Seitenleiste **Familie** öffnen und **Person einladen** wählen.
+                    2. E-Mail-Adresse und Sprache der Einladung angeben.
+                    3. Entscheiden: **Per Mail von myLife senden** (bequem, der Normalfall) oder **Link selbst weitergeben**, etwa per Messenger (am sichersten, der Server sieht den Link nie).
+                    4. Die Person nimmt die Einladung an und richtet ihr Konto ein.
+                    """, StepCheck.PageOpened, "family"),
+                new("Schlüssel prüfen, ohne Telefon",
+                    """
+                    Nimmt die Person die Einladung an, prüft dein Browser ihren Schlüssel automatisch und merkt sich ihn. Unter **Familie** steht danach „Von dir bestätigt“. Personen, die jemand anderes eingeladen hat, gelten als bestätigt, wenn jemand, dem du vertraust, sie gegengezeichnet hat.
 
-            1. In der Seitenleiste **Familie** öffnen und **Person einladen** wählen.
-            2. E-Mail-Adresse und Sprache der Einladung angeben.
-            3. Entscheiden: **Per Mail von myLife senden** (bequem, der Normalfall) oder **Link selbst weitergeben**, etwa per Messenger (am sichersten, der Server sieht den Link nie).
-            4. Die Person nimmt die Einladung an und richtet ihr Konto ein.
-
-            **Schlüssel prüfen, ohne Telefon**
-
-            Nimmt die Person die Einladung an, prüft dein Browser ihren Schlüssel automatisch und merkt sich ihn. Unter **Familie** steht danach „Von dir bestätigt“. Personen, die jemand anderes eingeladen hat, gelten als bestätigt, wenn jemand, dem du vertraust, sie gegengezeichnet hat.
-
-            > Steht irgendwo **Schlüssel geändert!**, gibt myLife für diese Person nichts frei. Sprich mit ihr auf anderem Weg und wende dich an den Administrator.
-            """,
+                    > Steht irgendwo **Schlüssel geändert!**, gibt myLife für diese Person nichts frei. Sprich mit ihr auf anderem Weg und wende dich an den Administrator.
+                    """),
+            ],
             ["einladen", "schluessel"]),
 
         new("vertrauenspersonen", "Vertrauenspersonen und Freigaben", Icons.Material.Outlined.VolunteerActivism,
             """
             Hier legst du fest, **wer im Ernstfall welche Bereiche sehen darf**. Es gibt zwei Fälle, die du getrennt freigibst: **verstorben** und **handlungsunfähig**. Zusätzlich kannst du einzelne Bereiche **sofort teilen**, nur zum Lesen.
             """,
-            """
-            **Eine Vertrauensperson einsetzen**
+            [
+                new("Eine Vertrauensperson einsetzen",
+                    """
+                    1. **Vertrauenspersonen** öffnen und **Vertrauensperson hinzufügen** wählen.
+                    2. Die Person auswählen und die **Beziehung** eintragen, etwa Tochter oder Bruder. Beziehung und Notiz sind verschlüsselt; der Server sieht sie nicht.
+                    3. Festlegen, ob sie **einen Zugang beantragen** darf.
+                    4. In der Tabelle je Bereich ankreuzen: **Verstorben**, **Handlungsunfähig** und, wenn gewünscht, **Sofort teilen**. Mit **alle** kreuzt du eine ganze Spalte an.
+                    5. Unten die **persönlichen Briefe** auswählen, die die Person bekommen soll.
+                    6. **Speichern und verschlüsseln**. Dein Browser verschlüsselt die Schlüssel der Bereiche für diese Person; der Server gibt sie erst heraus, wenn der Fall eintritt.
+                    """, StepCheck.PageOpened, "trust/*"),
+                new("Beispiel",
+                    """
+                    | Bereich | Partnerin | Sohn |
+                    | --- | --- | --- |
+                    | Bankkonten & Depots | verstorben, handlungsunfähig | verstorben |
+                    | Versicherungen | verstorben, handlungsunfähig | verstorben |
+                    | Persönliche Wünsche | verstorben | verstorben |
+                    | Checkliste | verstorben, handlungsunfähig | verstorben |
 
-            1. **Vertrauenspersonen** öffnen und **Vertrauensperson hinzufügen** wählen.
-            2. Die Person auswählen und die **Beziehung** eintragen, etwa Tochter oder Bruder. Beziehung und Notiz sind verschlüsselt; der Server sieht sie nicht.
-            3. Festlegen, ob sie **einen Zugang beantragen** darf.
-            4. In der Tabelle je Bereich ankreuzen: **Verstorben**, **Handlungsunfähig** und, wenn gewünscht, **Sofort teilen**. Mit **alle** kreuzt du eine ganze Spalte an.
-            5. Unten die **persönlichen Briefe** auswählen, die die Person bekommen soll.
-            6. **Speichern und verschlüsseln**. Dein Browser verschlüsselt die Schlüssel der Bereiche für diese Person; der Server gibt sie erst heraus, wenn der Fall eintritt.
-
-            **Beispiel**
-
-            | Bereich | Partnerin | Sohn |
-            | --- | --- | --- |
-            | Bankkonten & Depots | verstorben, handlungsunfähig | verstorben |
-            | Versicherungen | verstorben, handlungsunfähig | verstorben |
-            | Persönliche Wünsche | verstorben | verstorben |
-            | Checkliste | verstorben, handlungsunfähig | verstorben |
-
-            > Gib die **Checkliste** frei wie jeden anderen Bereich, sonst sehen deine Vertrauenspersonen sie im Lesemodus nicht.
-            """,
+                    > Gib die **Checkliste** frei wie jeden anderen Bereich, sonst sehen deine Vertrauenspersonen sie im Lesemodus nicht.
+                    """),
+            ],
             ["vertrauenspersonen", "briefe", "sofort-teilen"]),
 
         new("checkliste", "Die Checkliste", Icons.Material.Outlined.Checklist,
             """
             Die **Checkliste** führt deine Vertrauenspersonen Schritt für Schritt durch das, was zu tun ist: in den ersten 24 Stunden, in der ersten Woche, im ersten Monat und später. Jede Aufgabe zeigt die passenden Einträge, etwa alle Verträge, die gekündigt werden sollen.
             """,
-            """
-            **Mit der Vorlage beginnen**
-
-            1. In der Seitenleiste unter **Bereiche** die **Checkliste** öffnen.
-            2. **Vorlage übernehmen** wählen. Die Aufgaben der Vorlage für Deutschland landen in deinem Tresor, von der Ärztin bis zum Finanzamt.
-            3. Aufgaben ändern, ergänzen oder löschen wie jeden anderen Eintrag. Mit **Neue Aufgabe** legst du eigene an.
-
-            **Aufgaben mit Einträgen verknüpfen**
-
-            Eine Aufgabe kann alle Einträge eines Bereichs auflisten, auf Wunsch nur die mit einem bestimmten **Wunsch**. Beispiel: „Verträge & Abos“ mit dem Wunsch „kündigen“ listet genau die Verträge, die gekündigt werden sollen. Pflege deshalb bei deinen Einträgen den Wunsch für die Hinterbliebenen.
-
-            **Im Ernstfall**
-
-            Deine Vertrauenspersonen haken die Aufgaben im Lesemodus gemeinsam ab; alle sehen denselben Stand und wer was erledigt hat.
-            """,
+            [
+                new("Mit der Vorlage beginnen",
+                    """
+                    1. In der Seitenleiste unter **Bereiche** die **Checkliste** öffnen.
+                    2. **Vorlage übernehmen** wählen. Die Aufgaben der Vorlage für Deutschland landen in deinem Tresor, von der Ärztin bis zum Finanzamt.
+                    3. Aufgaben ändern, ergänzen oder löschen wie jeden anderen Eintrag. Mit **Neue Aufgabe** legst du eigene an.
+                    """, StepCheck.PageOpened, "checklist"),
+                new("Aufgaben mit Einträgen verknüpfen",
+                    """
+                    Eine Aufgabe kann alle Einträge eines Bereichs auflisten, auf Wunsch nur die mit einem bestimmten **Wunsch**. Beispiel: „Verträge & Abos“ mit dem Wunsch „kündigen“ listet genau die Verträge, die gekündigt werden sollen. Pflege deshalb bei deinen Einträgen den Wunsch für die Hinterbliebenen.
+                    """),
+                new("Im Ernstfall",
+                    """
+                    Deine Vertrauenspersonen haken die Aufgaben im Lesemodus gemeinsam ab; alle sehen denselben Stand und wer was erledigt hat.
+                    """),
+            ],
             ["checkliste", "wuensche-verweise"]),
 
         new("notfallzugang", "Der Notfallzugang", Icons.Material.Outlined.HealthAndSafety,
             """
             Der Notfallzugang sorgt dafür, dass deine Vertrauenspersonen im Ernstfall an die Daten kommen, **aber nicht vorher**. Er wird aktiv, sobald du mindestens eine Vertrauensperson benannt hast.
             """,
-            """
-            **Weg 1: Kein Lebenszeichen**
+            [
+                new("Weg 1: Kein Lebenszeichen",
+                    """
+                    1. Jede Anmeldung zählt als **Lebenszeichen**. Alternativ klickst du auf den Link in der Erinnerungsmail oder unter **Notfallzugang** auf **Lebenszeichen geben**.
+                    2. Bleibt das Lebenszeichen länger als dein Intervall aus (Standard: 30 Tage), kommen gestufte Erinnerungen, üblicherweise nach 3, 7 und 14 Tagen.
+                    3. Reagierst du auf keine, beginnt die **Wartezeit** (Standard: 14 Tage).
+                    4. Danach sind beide Fälle freigegeben, verstorben und handlungsunfähig.
+                    """, StepCheck.PageOpened, "emergency"),
+                new("Weg 2: Antrag einer Vertrauensperson",
+                    """
+                    1. Eine Vertrauensperson mit Antragsrecht beantragt den Zugang für einen Fall.
+                    2. Du bekommst sofort eine Mail mit dem Link **Widersprechen**, und alle anderen Vertrauenspersonen werden informiert.
+                    3. Ein Klick auf den Link hält den Antrag an. Danach meldest du dich an und entscheidest: **Endgültig widersprechen** oder **Weiterlaufen lassen**.
+                    4. Ohne Widerspruch wird der beantragte Fall nach der Antragsfrist freigegeben (Standard: 7 Tage).
+                    """),
+                new("Deine Fristen",
+                    """
+                    Unter **Notfallzugang → Deine Fristen** wählst du Intervall, Wartezeit und Antragsfrist innerhalb der Grenzen, die der Administrator festgelegt hat. Eine zweite E-Mail-Adresse und ein ntfy-Thema für Push-Nachrichten sind möglich.
 
-            1. Jede Anmeldung zählt als **Lebenszeichen**. Alternativ klickst du auf den Link in der Erinnerungsmail oder unter **Notfallzugang** auf **Lebenszeichen geben**.
-            2. Bleibt das Lebenszeichen länger als dein Intervall aus (Standard: 30 Tage), kommen gestufte Erinnerungen, üblicherweise nach 3, 7 und 14 Tagen.
-            3. Reagierst du auf keine, beginnt die **Wartezeit** (Standard: 14 Tage).
-            4. Danach sind beide Fälle freigegeben, verstorben und handlungsunfähig.
-
-            **Weg 2: Antrag einer Vertrauensperson**
-
-            1. Eine Vertrauensperson mit Antragsrecht beantragt den Zugang für einen Fall.
-            2. Du bekommst sofort eine Mail mit dem Link **Widersprechen**, und alle anderen Vertrauenspersonen werden informiert.
-            3. Ein Klick auf den Link hält den Antrag an. Danach meldest du dich an und entscheidest: **Endgültig widersprechen** oder **Weiterlaufen lassen**.
-            4. Ohne Widerspruch wird der beantragte Fall nach der Antragsfrist freigegeben (Standard: 7 Tage).
-
-            **Deine Fristen**
-
-            Unter **Notfallzugang → Deine Fristen** wählst du Intervall, Wartezeit und Antragsfrist innerhalb der Grenzen, die der Administrator festgelegt hat. Eine zweite E-Mail-Adresse und ein ntfy-Thema für Push-Nachrichten sind möglich.
-
-            > Hängt der Mailversand, laufen keine Fristen weiter. Ein Mailausfall führt nie zu einer Freigabe.
-
-            **Wieder da?**
-
-            Wurde freigegeben, obwohl es dir gut geht, meldest du dich an und wählst **Freigabe zurücknehmen**. Dein Browser erzeugt dann neue Schlüssel für alles Betroffene.
-            """,
+                    > Hängt der Mailversand, laufen keine Fristen weiter. Ein Mailausfall führt nie zu einer Freigabe.
+                    """),
+                new("Wieder da?",
+                    """
+                    Wurde freigegeben, obwohl es dir gut geht, meldest du dich an und wählst **Freigabe zurücknehmen**. Dein Browser erzeugt dann neue Schlüssel für alles Betroffene.
+                    """),
+            ],
             ["lebenszeichen", "fristen", "antrag-widersprechen", "freigabe-zuruecknehmen"]),
 
         new("ernstfall", "Als Vertrauensperson im Ernstfall", Icons.Material.Outlined.MenuBook,
             """
             Hat dich jemand als Vertrauensperson benannt, findest du im Ernstfall alles im **Lesemodus**: ruhig, Schritt für Schritt, mit großer Schrift auf Wunsch und entlang der Checkliste.
             """,
-            """
-            **Den Zugang beantragen**
+            [
+                new("Den Zugang beantragen",
+                    """
+                    1. **Notfallzugang** öffnen. Unter **Für andere** stehen alle, die dich als Vertrauensperson benannt haben.
+                    2. Bei der Person **Zugang beantragen** wählen und den Fall angeben: verstorben oder handlungsunfähig.
+                    3. Die Person und ihre anderen Vertrauenspersonen bekommen sofort eine Mail. Widerspricht niemand, wird der Zugang nach der Antragsfrist freigegeben, und du bekommst eine Mail.
+                    """),
+                new("Lesen",
+                    """
+                    1. **Lesemodus** öffnen und die Person wählen.
+                    2. Mit **Weiter** und **Zurück** gehst du Schritt für Schritt durch die Checkliste und die freigegebenen Bereiche. **Schrift größer** hilft beim Lesen.
+                    3. Erledigte Aufgaben hakst du ab; die anderen Vertrauenspersonen sehen das.
+                    4. **Briefe an dich** stehen am Ende.
+                    """),
+                new("Wenn alles erledigt ist",
+                    """
+                    Alle Vertrauenspersonen für den Fall „verstorben“ können den Tresor **gemeinsam endgültig löschen**. Gelöscht wird sieben Tage nach der letzten Zustimmung; bis dahin kann jede Person ihre Zustimmung zurückziehen.
 
-            1. **Notfallzugang** öffnen. Unter **Für andere** stehen alle, die dich als Vertrauensperson benannt haben.
-            2. Bei der Person **Zugang beantragen** wählen und den Fall angeben: verstorben oder handlungsunfähig.
-            3. Die Person und ihre anderen Vertrauenspersonen bekommen sofort eine Mail. Widerspricht niemand, wird der Zugang nach der Antragsfrist freigegeben, und du bekommst eine Mail.
-
-            **Lesen**
-
-            1. **Lesemodus** öffnen und die Person wählen.
-            2. Mit **Weiter** und **Zurück** gehst du Schritt für Schritt durch die Checkliste und die freigegebenen Bereiche. **Schrift größer** hilft beim Lesen.
-            3. Erledigte Aufgaben hakst du ab; die anderen Vertrauenspersonen sehen das.
-            4. **Briefe an dich** stehen am Ende.
-
-            **Wenn alles erledigt ist**
-
-            Alle Vertrauenspersonen für den Fall „verstorben“ können den Tresor **gemeinsam endgültig löschen**. Gelöscht wird sieben Tage nach der letzten Zustimmung; bis dahin kann jede Person ihre Zustimmung zurückziehen.
-
-            > Was jemand schon heute mit dir teilt, steht unter **Mit mir geteilt**, auch ohne Ernstfall.
-            """,
+                    > Was jemand schon heute mit dir teilt, steht unter **Mit mir geteilt**, auch ohne Ernstfall.
+                    """),
+            ],
             ["zugang-beantragen", "lesemodus", "gemeinsam-loeschen", "mit-mir-geteilt"]),
 
         new("papier", "Auf Papier und offline", Icons.Material.Outlined.IosShare,
             """
             myLife hält deine Daten nicht gefangen. Unter **Export & Druck** erstellst du einen **Notfallordner** zum Ausdrucken, eine **Datensicherung** im offenen Format und ein **Notfallpaket**, das auch ohne Server und ohne Internet funktioniert.
             """,
-            """
-            **Was es gibt**
+            [
+                new("Was es gibt",
+                    """
+                    | Export | Wofür | Schutz |
+                    | --- | --- | --- |
+                    | Notfallordner (PDF) | Alle oder ausgewählte Bereiche zum Ausdrucken oder Aufbewahren | PDF-Passwort (AES-256) |
+                    | Druckansicht | Papierordner, Bankschließfach | keiner, Klartext |
+                    | Datensicherung (JSON) | Alle Einträge und Dokumente, offenes Format | dein Master-Passwort oder Wiederherstellungs-Kit |
+                    | Notfallpaket | Eine HTML-Datei für die Familie, etwa auf einem USB-Stick | gedrucktes Schlüsselblatt mit 24 Wörtern |
+                    """, StepCheck.PageOpened, "export"),
+                new("Das Notfallpaket",
+                    """
+                    1. Unter **Export & Druck** **Notfallpaket erstellen** wählen.
+                    2. Bereiche auswählen, auf Wunsch mit Dokumenten, und **Paket erzeugen und speichern**.
+                    3. Sofort das **Schlüsselblatt drucken**: Die 24 Wörter siehst du nur dieses eine Mal.
+                    4. Die Datei der Familie geben, das Blatt getrennt davon aufbewahren, etwa im Schließfach oder beim Notar.
 
-            | Export | Wofür | Schutz |
-            | --- | --- | --- |
-            | Notfallordner (PDF) | Alle oder ausgewählte Bereiche zum Ausdrucken oder Aufbewahren | PDF-Passwort (AES-256) |
-            | Druckansicht | Papierordner, Bankschließfach | keiner, Klartext |
-            | Datensicherung (JSON) | Alle Einträge und Dokumente, offenes Format | dein Master-Passwort oder Wiederherstellungs-Kit |
-            | Notfallpaket | Eine HTML-Datei für die Familie, etwa auf einem USB-Stick | gedrucktes Schlüsselblatt mit 24 Wörtern |
-
-            **Das Notfallpaket**
-
-            1. Unter **Export & Druck** **Notfallpaket erstellen** wählen.
-            2. Bereiche auswählen, auf Wunsch mit Dokumenten, und **Paket erzeugen und speichern**.
-            3. Sofort das **Schlüsselblatt drucken**: Die 24 Wörter siehst du nur dieses eine Mal.
-            4. Die Datei der Familie geben, das Blatt getrennt davon aufbewahren, etwa im Schließfach oder beim Notar.
-
-            > Jeder Ausdruck und jeder Export ohne Passwort enthält deine Daten im Klartext. Bewahre ihn so sicher auf wie die Originale.
-            """,
+                    > Jeder Ausdruck und jeder Export ohne Passwort enthält deine Daten im Klartext. Bewahre ihn so sicher auf wie die Originale.
+                    """, StepCheck.PageOpened, "export/package"),
+            ],
             ["notfallordner", "datensicherung", "notfallpaket", "mylife-decrypt"]),
 
         new(AdministrationChapter, "Für Administratoren", Icons.Material.Outlined.AdminPanelSettings,
             """
             Administratoren kümmern sich um die Instanz: Mailversand, Fristen, Sicherung und Benutzer. **In fremde Tresore sehen sie trotzdem nicht hinein**, und sie können keine Freigabe auslösen oder Fristen eines Nutzers abkürzen.
             """,
-            """
-            **Nach der Einrichtung**
-
-            1. **Verwaltung → Einstellungen → Allgemein**: die **Adresse der Instanz** eintragen, etwa `https://mylife.example.org`. Sie steht in den Links der Mails.
-            2. Reiter **E-Mail**: SMTP-Server eintragen und **Speichern und Testmail senden**. Ohne Mailversand laufen keine Fristen des Notfallzugangs, und es kommen keine Erinnerungen.
-            3. Reiter **Sicherung**: prüfen, dass die tägliche Sicherung eingerichtet ist.
-            4. Einen **zweiten Administrator** ernennen. Den Tresor des einzigen Administrators können die Vertrauenspersonen nicht gemeinsam löschen.
-
-            **Regelmäßig, etwa einmal im Monat**
-
-            - Die letzte Sicherung ist von heute oder gestern, ohne Fehler.
-            - Die Warteschlange der Mails ist leer.
-            - Updates einspielen, vorher **Jetzt sichern**.
-            """,
-            ["mailversand", "fristen-grenzen", "sicherung", "benutzer", "update"]),
+            [
+                new("Nach der Einrichtung",
+                    """
+                    1. **Verwaltung → Einstellungen → Allgemein**: die **Adresse der Instanz** eintragen, etwa `https://mylife.example.org`. Sie steht in den Links der Mails.
+                    2. Reiter **E-Mail**: SMTP-Server eintragen und **Speichern und Testmail senden**. Ohne Mailversand laufen keine Fristen des Notfallzugangs, und es kommen keine Erinnerungen.
+                    3. Reiter **Sicherung**: prüfen, dass die tägliche Sicherung eingerichtet ist.
+                    4. Einen **zweiten Administrator** ernennen. Den Tresor des einzigen Administrators können die Vertrauenspersonen nicht gemeinsam löschen.
+                    """, StepCheck.PageOpened, "admin/settings"),
+                new("Regelmäßig, etwa einmal im Monat",
+                    """
+                    - Die letzte Sicherung ist von heute oder gestern, ohne Fehler.
+                    - Die Warteschlange der Mails ist leer.
+                    - Updates einspielen, vorher **Jetzt sichern**.
+                    """),
+            ],
+            ["mailversand", "fristen-grenzen", "sicherung", "benutzer", "update"], "admin"),
     ];
 
     private static GuidePart[] GermanGuide() =>

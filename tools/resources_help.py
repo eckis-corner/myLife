@@ -1,25 +1,28 @@
-"""Texte für Tutorial und Anleitung (Rahmen der Seiten). Die Inhalte selbst stehen in
+"""Texte für das Hilfefenster, Erste Schritte und Anleitung. Die Inhalte selbst stehen in
 src/MyLife.Client/Help/HelpContent.*.cs. Wird von tools/resources.py eingebunden."""
 
 CLIENT = {
-    "NavTutorial": ("Tutorial", "Tutorial"),
+    "NavFirstSteps": ("Erste Schritte", "First steps"),
+    "HelpWindow": ("Hilfe zu dieser Seite", "Help for this page"),
+    "HelpClose": ("Hilfe schließen", "Close help"),
+    "HelpTabHelp": ("Hilfe", "Help"),
+    "HelpFirstSteps": ("Erste Schritte", "First steps"),
+    "HelpFor": ("Hilfe zu", "Help for"),
+    "HelpNoTopics": ("Zu dieser Seite gibt es keine eigene Hilfe. Alle Abläufe stehen in der Anleitung.", "This page has no help of its own. Every procedure is described in the guide."),
+    "HelpInGuide": ("In der Anleitung öffnen", "Open in the guide"),
+    "HelpWholeGuide": ("Ganze Anleitung öffnen", "Open the whole guide"),
+    "HelpFirstStepsChoose": ("Wähle ein Modul. Schritt für Schritt lernst du so myLife kennen.", "Choose a module to get to know myLife step by step."),
+    "HelpFirstStepsAll": ("Alle Module", "All modules"),
+    "HelpFirstStepsProgress": ("{0} von {1} Schritten erledigt", "{0} of {1} steps done"),
+    "HelpFirstStepsAuto": ("Wird automatisch abgehakt", "Ticked off automatically"),
+    "HelpFirstStepsFinished": ("Geschafft: Alle Schritte dieses Moduls sind erledigt.", "Done: every step of this module is complete."),
+    "HelpFirstStepsRestart": ("Neu beginnen", "Start over"),
     "NavGuide": ("Anleitung", "Guide"),
-    "HelpTutorialText": (
-        "Die wichtigsten Funktionen von myLife Schritt für Schritt, zum Lesen von vorn nach hinten. "
-        "Jeden Ablauf im Einzelnen beschreibt die Anleitung.",
-        "The main features of myLife step by step, to read from start to finish. "
-        "The guide describes every procedure in detail.",
-    ),
     "HelpGuideText": (
         "Alle Abläufe in myLife Schritt für Schritt. Je Thema steht dabei, wer den Ablauf ausführt.",
         "Every procedure in myLife step by step. Each topic says who carries it out.",
     ),
-    "HelpToGuide": ("Zur Anleitung", "Open the guide"),
-    "HelpToTutorial": ("Zum Tutorial", "Open the tutorial"),
-    "HelpChapters": ("Kapitel", "Chapters"),
-    "HelpChapterOf": ("Kapitel {0} von {1}", "Chapter {0} of {1}"),
     "HelpMoreInGuide": ("Mehr dazu in der Anleitung", "More in the guide"),
-    "HelpFinish": ("Fertig – zur Übersicht", "Done – to the overview"),
     "HelpSearchLabel": ("Anleitung durchsuchen", "Search the guide"),
     "HelpSearchPlaceholder": ("Etwa „Passkey“ oder „Notfallpaket“", "For example \"passkey\" or \"emergency package\""),
     "HelpNoHits": ("Zu „{0}“ steht nichts in der Anleitung.", "The guide has nothing on \"{0}\"."),

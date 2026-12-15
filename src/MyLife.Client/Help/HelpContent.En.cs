@@ -2,309 +2,329 @@ using MudBlazor;
 
 namespace MyLife.Client.Help;
 
-/// <summary>Tutorial und Anleitung auf Englisch (britisches Englisch, wie die übrige Oberfläche).</summary>
+/// <summary>Erste Schritte und Anleitung auf Englisch (britisches Englisch, wie die übrige Oberfläche).</summary>
 public static partial class HelpContent
 {
     private static HelpTexts English() => new(EnglishTutorial(), EnglishGuide());
 
     private static TutorialChapter[] EnglishTutorial() =>
     [
-        new("willkommen", "myLife in five minutes", Icons.Material.Outlined.RocketLaunch,
+        new(WelcomeChapter, "myLife in five minutes", Icons.Material.Outlined.RocketLaunch,
             """
             myLife is your family's digital emergency folder. In one place you collect what your relatives need to know if something happens to you: accounts, insurance, contracts, certificates, digital accounts, contacts and personal wishes. **As long as you are well, nobody but you can read the data**, not even whoever runs the server.
             """,
-            """
-            **How it works**
+            [
+                new("How it works",
+                    """
+                    1. You set up your account and get your own encrypted **vault**.
+                    2. You fill it step by step: per area, the entries with their data sheets and documents.
+                    3. You invite your family and decide who may see which areas in an emergency.
+                    4. If you do not check in for a long time, or a trusted person requests access and you do not object, myLife releases exactly what you intended for that case.
+                    """),
+                new("The sidebar",
+                    """
+                    | Menu item | What for |
+                    | --- | --- |
+                    | Overview | All areas with count, completeness and “last reviewed”, plus what expires soon |
+                    | Search | Full-text search across your entries |
+                    | Payments | What is paid regularly from your accounts, per month, per year and per area |
+                    | Areas | Your entries, from “About me” to the checklist |
+                    | Family | Everyone on this instance, invitations |
+                    | Trusted persons | Who may see what in an emergency |
+                    | Shared with me | What others already share with you today |
+                    | Emergency access | Life sign, deadlines, requests |
+                    | Reading mode | What others have left you for an emergency |
+                    | Export & print | Emergency folder as PDF, backup, emergency package |
+                    | Administration | Activity log and trash; for administrators also settings and users |
+                    | First steps, Guide | This help |
+                    | Account | Reminders, security, details, sign out |
 
-            1. You set up your account and get your own encrypted **vault**.
-            2. You fill it step by step: per area, the entries with their data sheets and documents.
-            3. You invite your family and decide who may see which areas in an emergency.
-            4. If you do not check in for a long time, or a trusted person requests access and you do not object, myLife releases exactly what you intended for that case.
-
-            **The sidebar**
-
-            | Menu item | What for |
-            | --- | --- |
-            | Overview | All areas with count, completeness and “last reviewed”, plus what expires soon |
-            | Search | Full-text search across your entries |
-            | Payments | What is paid regularly from your accounts, per month, per year and per area |
-            | Areas | Your entries, from “About me” to the checklist |
-            | Family | Everyone on this instance, invitations |
-            | Trusted persons | Who may see what in an emergency |
-            | Shared with me | What others already share with you today |
-            | Emergency access | Life sign, deadlines, requests |
-            | Reading mode | What others have left you for an emergency |
-            | Export & print | Emergency folder as PDF, backup, emergency package |
-            | Administration | Activity log and trash; for administrators also settings and users |
-            | Tutorial, Guide | This help |
-            | Account | Reminders, security, details, sign out |
-
-            > Encryption and decryption happen only in your browser. The server stores nothing but data it cannot read itself.
-            """,
+                    > Encryption and decryption happen only in your browser. The server stores nothing but data it cannot read itself.
+                    """),
+                new("Help for the page",
+                    """
+                    Click the **question mark** in the bar at the top, or **Help** up here. The panel then shows the procedures for the page you are on, and follows you to other pages and into dialogs for as long as it is open. Many dialogs have their own question mark in the title bar.
+                    """, StepCheck.HelpOpened),
+                new("The whole guide",
+                    """
+                    Click **Guide** at the bottom of the sidebar. It holds every procedure for reference, with a search. You can return to these modules at any time under **First steps**.
+                    """, StepCheck.PageOpened, "guide"),
+            ],
             ["anmelden", "gehoert-nicht-hinein"]),
 
         new("einrichten", "Setting up", Icons.Material.Outlined.Key,
             """
             How you get your account depends on whether myLife is already running: the **first person** sets up the instance with the setup wizard and becomes administrator. **Everyone else** receives an invitation.
             """,
-            """
-            **What to have ready**
+            [
+                new("What to have ready",
+                    """
+                    - about ten minutes,
+                    - a printer, or pen and paper, for the **recovery kit**,
+                    - an **authenticator app** on your phone, for example Aegis, Google or Microsoft Authenticator, or your password manager.
+                    """),
+                new("The first person (administrator)",
+                    """
+                    1. The instance is installed (see the guide, part “Administration”). On the first visit the **setup wizard** starts.
+                    2. Enter the **setup code** from the container log.
+                    3. Enter your name and email address, choose a **master password**, print the **recovery kit** and type in a few words to check, then set up the authenticator app.
+                    4. **Create vault**: your browser generates the keys, which takes a few seconds.
+                    """),
+                new("Everyone else (invitation)",
+                    """
+                    1. Open the link from the invitation email or from the message the inviting person sent you.
+                    2. Choose a master password, print the recovery kit, set up the authenticator app, done.
 
-            - about ten minutes,
-            - a printer, or pen and paper, for the **recovery kit**,
-            - an **authenticator app** on your phone, for example Aegis, Google or Microsoft Authenticator, or your password manager.
-
-            **The first person (administrator)**
-
-            1. The instance is installed (see the guide, part “Administration”). On the first visit the **setup wizard** starts.
-            2. Enter the **setup code** from the container log.
-            3. Enter your name and email address, choose a **master password**, print the **recovery kit** and type in a few words to check, then set up the authenticator app.
-            4. **Create vault**: your browser generates the keys, which takes a few seconds.
-
-            **Everyone else (invitation)**
-
-            1. Open the link from the invitation email or from the message the inviting person sent you.
-            2. Choose a master password, print the recovery kit, set up the authenticator app, done.
-
-            > Nobody can reset the master password, not even the administrator. If it is lost, only the recovery kit helps. Keep it apart from the password, for example in a safe deposit box.
-            """,
+                    > Nobody can reset the master password, not even the administrator. If it is lost, only the recovery kit helps. Keep it apart from the password, for example in a safe deposit box.
+                    """),
+            ],
             ["einrichtungsassistent", "einladung-annehmen", "installation"]),
 
         new("anmelden", "Signing in and staying safe", Icons.Material.Outlined.Login,
             """
             To sign in you need three things: your **email address**, your **master password** and a **second factor**, that is the code from your authenticator app or a passkey.
             """,
-            """
-            **Day to day**
-
-            - After a while without activity myLife signs you out and removes all keys from memory. The administrator decides how long; 15 minutes is typical.
-            - If you reload the page you stay signed in, but the vault is **locked**. Your master password is enough to unlock it.
-            - Under **Account → Security** you change your master password and set up **passkeys**, such as fingerprint or face recognition instead of the code.
-
-            **Forgot your password?**
-
-            On the sign-in page choose **Forgot password?** and enter the 24 words from your recovery kit. You then choose a new master password; your vault stays unchanged.
-            """,
+            [
+                new("Day to day",
+                    """
+                    - After a while without activity myLife signs you out and removes all keys from memory. The administrator decides how long; 15 minutes is typical.
+                    - If you reload the page you stay signed in, but the vault is **locked**. Your master password is enough to unlock it.
+                    - Under **Account → Security** you change your master password and set up **passkeys**, such as fingerprint or face recognition instead of the code.
+                    """, StepCheck.PageOpened, "account/security"),
+                new("Forgot your password?",
+                    """
+                    On the sign-in page choose **Forgot password?** and enter the 24 words from your recovery kit. You then choose a new master password; your vault stays unchanged.
+                    """),
+            ],
             ["anmelden", "entsperren", "passwort-vergessen", "passkeys"]),
 
         new("erfassen", "Your first entries", Icons.Material.Outlined.Inventory2,
             """
             Your vault is divided into **areas**, from “About me” through bank accounts and insurance to your digital legacy. In each area you create **entries**. Every entry has a data sheet with suitable fields and as many **documents** as you like.
             """,
-            """
-            **An example: your current account**
-
-            1. In the sidebar under **Areas**, click **Bank accounts & securities**.
-            2. Choose **New Bank account**. The small arrow next to it offers the other types of the area, such as securities account or safe deposit box.
-            3. Fill in bank, IBAN, account holder and powers of attorney. Required fields are marked; the IBAN check digits are verified.
-            4. Under **Wish for your survivors**, decide what should happen to the account, for example “close” or “keep running”.
-            5. **Save**. Then, under **Documents**, add the account agreement as a PDF or photo.
-
-            **A good order to start with**
-
-            - **Account → Details**: surname, first name and a picture.
-            - **About me**: personal details and ID documents.
-            - **Storage places**: where your papers are kept, for example “folder in the study” or “safe deposit box at the bank”. Every entry picks its storage place from this list.
-            - **Certificates & legal documents**: will, powers of attorney, living will, each with **where the original is kept**.
-            - **Insurance**: above all life and accident insurance; they have short notification periods after a death.
-            - **Password manager**: which one it is and how its emergency access works.
-
-            **What does not belong in it**
-
-            PINs, TANs, full card numbers, individual passwords and seed phrases. myLife warns you when you save a text that looks like one of these.
-            """,
+            [
+                new("An example: your current account",
+                    """
+                    1. In the sidebar under **Areas**, click **Bank accounts & securities**.
+                    2. Choose **New Bank account**. The small arrow next to it offers the other types of the area, such as securities account or safe deposit box.
+                    3. Fill in bank, IBAN, account holder and powers of attorney. Required fields are marked; the IBAN check digits are verified.
+                    4. Under **Wish for your survivors**, decide what should happen to the account, for example “close” or “keep running”.
+                    5. **Save**. Then, under **Documents**, add the account agreement as a PDF or photo.
+                    """, StepCheck.PageOpened, "object/*"),
+                new("A good order to start with",
+                    """
+                    - **Account → Details**: surname, first name and a picture.
+                    - **About me**: personal details and ID documents.
+                    - **Storage places**: where your papers are kept, for example “folder in the study” or “safe deposit box at the bank”. Every entry picks its storage place from this list.
+                    - **Certificates & legal documents**: will, powers of attorney, living will, each with **where the original is kept**.
+                    - **Insurance**: above all life and accident insurance; they have short notification periods after a death.
+                    - **Password manager**: which one it is and how its emergency access works.
+                    """),
+                new("What does not belong in it",
+                    """
+                    PINs, TANs, full card numbers, individual passwords and seed phrases. myLife warns you when you save a text that looks like one of these.
+                    """, StepCheck.PageOpened, "hints/not-in-vault"),
+            ],
             ["eintrag-anlegen", "dokumente", "wuensche-verweise", "ablageorte", "gehoert-nicht-hinein", "eigenes-datenblatt"]),
 
         new("ueberblick", "Keeping track", Icons.Material.Outlined.Dashboard,
             """
             An emergency folder only helps if it is up to date. The **overview** therefore shows how complete each area is and when you last reviewed it, and myLife **reminds** you by email.
             """,
-            """
-            **On the overview**
-
-            - Each tile shows the number of entries, how complete the area is and when it was last reviewed.
-            - Once you have gone through an area, click **Mark as reviewed**.
-            - At the top you see what **expires soon** (ID card, payment card, contract) and which **follow-ups** are due.
-
-            **Setting up reminders**
-
-            Under **Account → Reminders** you decide how often you want to review the areas (default: every 6 months) and how many days before an expiry date myLife reminds you (default: 60 days). The emails contain no details; you see what is due after signing in.
-
-            **Finding things**
-
-            **Search** looks through all your entries. It runs only in your browser and does not search the content of PDFs.
-            """,
+            [
+                new("On the overview",
+                    """
+                    - Each tile shows the number of entries, how complete the area is and when it was last reviewed.
+                    - Once you have gone through an area, click **Mark as reviewed**.
+                    - At the top you see what **expires soon** (ID card, payment card, contract) and which **follow-ups** are due.
+                    """, StepCheck.PageOpened, ""),
+                new("Setting up reminders",
+                    """
+                    Under **Account → Reminders** you decide how often you want to review the areas (default: every 6 months) and how many days before an expiry date myLife reminds you (default: 60 days). The emails contain no details; you see what is due after signing in.
+                    """, StepCheck.PageOpened, "account/reminders"),
+                new("Finding things",
+                    """
+                    **Search** looks through all your entries. It runs only in your browser and does not search the content of PDFs.
+                    """, StepCheck.PageOpened, "search"),
+            ],
             ["uebersicht", "erinnerungen", "wiedervorlage", "suche"]),
 
         new("familie", "Inviting your family", Icons.Material.Outlined.Diversity3,
             """
             Trusted persons always have their own account on this instance, so you invite them first. Everyone you invite gets **their own vault** and sees nothing of yours until you release something.
             """,
-            """
-            **Inviting someone**
+            [
+                new("Inviting someone",
+                    """
+                    1. Open **Family** in the sidebar and choose **Invite someone**.
+                    2. Enter the email address and the language of the invitation.
+                    3. Decide: **Send by email from myLife** (convenient, the usual way) or **Share the link yourself**, for example via messenger (safest, the server never sees the link).
+                    4. The person accepts the invitation and sets up their account.
+                    """, StepCheck.PageOpened, "family"),
+                new("Checking keys without a phone call",
+                    """
+                    When the person accepts, your browser checks their key automatically and remembers it. **Family** then shows “Confirmed by you”. People invited by someone else count as confirmed once someone you trust has countersigned their key.
 
-            1. Open **Family** in the sidebar and choose **Invite someone**.
-            2. Enter the email address and the language of the invitation.
-            3. Decide: **Send by email from myLife** (convenient, the usual way) or **Share the link yourself**, for example via messenger (safest, the server never sees the link).
-            4. The person accepts the invitation and sets up their account.
-
-            **Checking keys without a phone call**
-
-            When the person accepts, your browser checks their key automatically and remembers it. **Family** then shows “Confirmed by you”. People invited by someone else count as confirmed once someone you trust has countersigned their key.
-
-            > If you ever see **Key changed!**, myLife releases nothing to that person. Talk to them through another channel and contact the administrator.
-            """,
+                    > If you ever see **Key changed!**, myLife releases nothing to that person. Talk to them through another channel and contact the administrator.
+                    """),
+            ],
             ["einladen", "schluessel"]),
 
         new("vertrauenspersonen", "Trusted persons and releases", Icons.Material.Outlined.VolunteerActivism,
             """
             Here you decide **who may see which areas in an emergency**. There are two cases, released separately: **deceased** and **incapacitated**. In addition you can **share** individual areas **now**, read-only.
             """,
-            """
-            **Appointing a trusted person**
+            [
+                new("Appointing a trusted person",
+                    """
+                    1. Open **Trusted persons** and choose **Add trusted person**.
+                    2. Select the person and enter the **relationship**, for example daughter or brother. Relationship and note are encrypted; the server cannot see them.
+                    3. Decide whether they **may request access**.
+                    4. In the table, tick per area: **Deceased**, **Incapacitated** and, if you like, **Share now**. **all** ticks a whole column.
+                    5. Below, select the **personal letters** the person should receive.
+                    6. **Save and encrypt**. Your browser encrypts the area keys for this person; the server only hands them out when the case occurs.
+                    """, StepCheck.PageOpened, "trust/*"),
+                new("Example",
+                    """
+                    | Area | Partner | Son |
+                    | --- | --- | --- |
+                    | Bank accounts & securities | deceased, incapacitated | deceased |
+                    | Insurance | deceased, incapacitated | deceased |
+                    | Personal wishes | deceased | deceased |
+                    | Checklist | deceased, incapacitated | deceased |
 
-            1. Open **Trusted persons** and choose **Add trusted person**.
-            2. Select the person and enter the **relationship**, for example daughter or brother. Relationship and note are encrypted; the server cannot see them.
-            3. Decide whether they **may request access**.
-            4. In the table, tick per area: **Deceased**, **Incapacitated** and, if you like, **Share now**. **all** ticks a whole column.
-            5. Below, select the **personal letters** the person should receive.
-            6. **Save and encrypt**. Your browser encrypts the area keys for this person; the server only hands them out when the case occurs.
-
-            **Example**
-
-            | Area | Partner | Son |
-            | --- | --- | --- |
-            | Bank accounts & securities | deceased, incapacitated | deceased |
-            | Insurance | deceased, incapacitated | deceased |
-            | Personal wishes | deceased | deceased |
-            | Checklist | deceased, incapacitated | deceased |
-
-            > Release the **checklist** like any other area, otherwise your trusted persons will not see it in reading mode.
-            """,
+                    > Release the **checklist** like any other area, otherwise your trusted persons will not see it in reading mode.
+                    """),
+            ],
             ["vertrauenspersonen", "briefe", "sofort-teilen"]),
 
         new("checkliste", "The checklist", Icons.Material.Outlined.Checklist,
             """
             The **checklist** guides your trusted persons step by step through what needs doing: in the first 24 hours, the first week, the first month and later. Every task shows the matching entries, for example all contracts that should be cancelled.
             """,
-            """
-            **Starting from the template**
-
-            1. In the sidebar under **Areas**, open the **Checklist**.
-            2. Choose **Use template**. The tasks of the template for Germany land in your vault, from the doctor to the tax office.
-            3. Change, add or delete tasks like any other entry. **New task** creates your own.
-
-            **Linking tasks to entries**
-
-            A task can list all entries of an area, optionally only those with a particular **wish**. Example: “Contracts & subscriptions” with the wish “cancel” lists exactly the contracts that should be cancelled. So keep the wish for your survivors up to date on your entries.
-
-            **In an emergency**
-
-            Your trusted persons tick off the tasks together in reading mode; everyone sees the same state and who did what.
-            """,
+            [
+                new("Starting from the template",
+                    """
+                    1. In the sidebar under **Areas**, open the **Checklist**.
+                    2. Choose **Use template**. The tasks of the template for Germany land in your vault, from the doctor to the tax office.
+                    3. Change, add or delete tasks like any other entry. **New task** creates your own.
+                    """, StepCheck.PageOpened, "checklist"),
+                new("Linking tasks to entries",
+                    """
+                    A task can list all entries of an area, optionally only those with a particular **wish**. Example: “Contracts & subscriptions” with the wish “cancel” lists exactly the contracts that should be cancelled. So keep the wish for your survivors up to date on your entries.
+                    """),
+                new("In an emergency",
+                    """
+                    Your trusted persons tick off the tasks together in reading mode; everyone sees the same state and who did what.
+                    """),
+            ],
             ["checkliste", "wuensche-verweise"]),
 
         new("notfallzugang", "Emergency access", Icons.Material.Outlined.HealthAndSafety,
             """
             Emergency access makes sure your trusted persons get to the data in an emergency, **but not before**. It becomes active as soon as you have appointed at least one trusted person.
             """,
-            """
-            **Route 1: no life sign**
+            [
+                new("Route 1: no life sign",
+                    """
+                    1. Every sign-in counts as a **life sign**. Alternatively, click the link in the reminder email or choose **Confirm I am well** under **Emergency access**.
+                    2. If there is no life sign for longer than your interval (default: 30 days), staged reminders follow, usually after 3, 7 and 14 days.
+                    3. If you react to none of them, the **waiting period** begins (default: 14 days).
+                    4. After that both cases are released, deceased and incapacitated.
+                    """, StepCheck.PageOpened, "emergency"),
+                new("Route 2: a trusted person's request",
+                    """
+                    1. A trusted person with the right to request asks for access for one case.
+                    2. You immediately get an email with an **object** link, and all other trusted persons are informed.
+                    3. Clicking the link pauses the request. Then you sign in and decide: **Object for good** or **Let it continue**.
+                    4. Without an objection, the requested case is released after the request period (default: 7 days).
+                    """),
+                new("Your deadlines",
+                    """
+                    Under **Emergency access → Your deadlines** you choose interval, waiting period and request period within the limits set by the administrator. A second email address and an ntfy topic for push messages are possible.
 
-            1. Every sign-in counts as a **life sign**. Alternatively, click the link in the reminder email or choose **Confirm I am well** under **Emergency access**.
-            2. If there is no life sign for longer than your interval (default: 30 days), staged reminders follow, usually after 3, 7 and 14 days.
-            3. If you react to none of them, the **waiting period** begins (default: 14 days).
-            4. After that both cases are released, deceased and incapacitated.
-
-            **Route 2: a trusted person's request**
-
-            1. A trusted person with the right to request asks for access for one case.
-            2. You immediately get an email with an **object** link, and all other trusted persons are informed.
-            3. Clicking the link pauses the request. Then you sign in and decide: **Object for good** or **Let it continue**.
-            4. Without an objection, the requested case is released after the request period (default: 7 days).
-
-            **Your deadlines**
-
-            Under **Emergency access → Your deadlines** you choose interval, waiting period and request period within the limits set by the administrator. A second email address and an ntfy topic for push messages are possible.
-
-            > If sending email fails, no deadlines run on. A mail outage never leads to a release.
-
-            **Back again?**
-
-            If access was released although you are well, sign in and choose **Revoke release**. Your browser then creates new keys for everything affected.
-            """,
+                    > If sending email fails, no deadlines run on. A mail outage never leads to a release.
+                    """),
+                new("Back again?",
+                    """
+                    If access was released although you are well, sign in and choose **Revoke release**. Your browser then creates new keys for everything affected.
+                    """),
+            ],
             ["lebenszeichen", "fristen", "antrag-widersprechen", "freigabe-zuruecknehmen"]),
 
         new("ernstfall", "As a trusted person in an emergency", Icons.Material.Outlined.MenuBook,
             """
             If someone has appointed you as a trusted person, in an emergency you will find everything in **reading mode**: calm, step by step, with larger text if you wish and following the checklist.
             """,
-            """
-            **Requesting access**
+            [
+                new("Requesting access",
+                    """
+                    1. Open **Emergency access**. **For others** lists everyone who has appointed you.
+                    2. For the person, choose **Request access** and state the case: deceased or incapacitated.
+                    3. The person and their other trusted persons get an email straight away. If nobody objects, access is released after the request period and you get an email.
+                    """),
+                new("Reading",
+                    """
+                    1. Open **Reading mode** and choose the person.
+                    2. Use **Next** and **Back** to go step by step through the checklist and the released areas. **Larger text** helps with reading.
+                    3. Tick off tasks once they are done; the other trusted persons see this.
+                    4. **Letters to you** come at the end.
+                    """),
+                new("When everything is done",
+                    """
+                    All trusted persons for the case “deceased” can **delete the vault together for good**. Deletion happens seven days after the last agreement; until then anyone can withdraw their agreement.
 
-            1. Open **Emergency access**. **For others** lists everyone who has appointed you.
-            2. For the person, choose **Request access** and state the case: deceased or incapacitated.
-            3. The person and their other trusted persons get an email straight away. If nobody objects, access is released after the request period and you get an email.
-
-            **Reading**
-
-            1. Open **Reading mode** and choose the person.
-            2. Use **Next** and **Back** to go step by step through the checklist and the released areas. **Larger text** helps with reading.
-            3. Tick off tasks once they are done; the other trusted persons see this.
-            4. **Letters to you** come at the end.
-
-            **When everything is done**
-
-            All trusted persons for the case “deceased” can **delete the vault together for good**. Deletion happens seven days after the last agreement; until then anyone can withdraw their agreement.
-
-            > What someone already shares with you today is under **Shared with me**, even without an emergency.
-            """,
+                    > What someone already shares with you today is under **Shared with me**, even without an emergency.
+                    """),
+            ],
             ["zugang-beantragen", "lesemodus", "gemeinsam-loeschen", "mit-mir-geteilt"]),
 
         new("papier", "On paper and offline", Icons.Material.Outlined.IosShare,
             """
             myLife never locks your data in. Under **Export & print** you create an **emergency folder** to print, a **backup** in an open format and an **emergency package** that works without the server and without the internet.
             """,
-            """
-            **What is available**
+            [
+                new("What is available",
+                    """
+                    | Export | What for | Protection |
+                    | --- | --- | --- |
+                    | Emergency folder (PDF) | All or selected areas to print or keep | PDF password (AES-256) |
+                    | Print view | Paper folder, safe deposit box | none, plain text |
+                    | Backup (JSON) | All entries and documents, open format | your master password or recovery kit |
+                    | Emergency package | One HTML file for your family, for example on a USB stick | printed key sheet with 24 words |
+                    """, StepCheck.PageOpened, "export"),
+                new("The emergency package",
+                    """
+                    1. Under **Export & print**, choose **Create emergency package**.
+                    2. Select areas, optionally with documents, and choose **Create and save package**.
+                    3. **Print the key sheet** right away: you see the 24 words only this once.
+                    4. Give the file to your family and keep the sheet separately, for example in a safe deposit box or with a notary.
 
-            | Export | What for | Protection |
-            | --- | --- | --- |
-            | Emergency folder (PDF) | All or selected areas to print or keep | PDF password (AES-256) |
-            | Print view | Paper folder, safe deposit box | none, plain text |
-            | Backup (JSON) | All entries and documents, open format | your master password or recovery kit |
-            | Emergency package | One HTML file for your family, for example on a USB stick | printed key sheet with 24 words |
-
-            **The emergency package**
-
-            1. Under **Export & print**, choose **Create emergency package**.
-            2. Select areas, optionally with documents, and choose **Create and save package**.
-            3. **Print the key sheet** right away: you see the 24 words only this once.
-            4. Give the file to your family and keep the sheet separately, for example in a safe deposit box or with a notary.
-
-            > Every printout and every export without a password contains your data in plain text. Keep it as safe as the originals.
-            """,
+                    > Every printout and every export without a password contains your data in plain text. Keep it as safe as the originals.
+                    """, StepCheck.PageOpened, "export/package"),
+            ],
             ["notfallordner", "datensicherung", "notfallpaket", "mylife-decrypt"]),
 
         new(AdministrationChapter, "For administrators", Icons.Material.Outlined.AdminPanelSettings,
             """
             Administrators look after the instance: email, deadlines, backup and users. **They still cannot look into anyone else's vault**, and they cannot trigger a release or shorten a user's deadlines.
             """,
-            """
-            **After setup**
-
-            1. **Administration → Settings → General**: enter the **address of this instance**, for example `https://mylife.example.org`. It appears in the links in emails.
-            2. Tab **Email**: enter the SMTP server and choose **Save and send test email**. Without email no emergency access deadlines run and no reminders are sent.
-            3. Tab **Backup**: check that the daily backup is set up.
-            4. Appoint a **second administrator**. The trusted persons cannot jointly delete the vault of the only administrator.
-
-            **Regularly, about once a month**
-
-            - The last backup is from today or yesterday, without errors.
-            - The email queue is empty.
-            - Install updates, choosing **Back up now** first.
-            """,
-            ["mailversand", "fristen-grenzen", "sicherung", "benutzer", "update"]),
+            [
+                new("After setup",
+                    """
+                    1. **Administration → Settings → General**: enter the **address of this instance**, for example `https://mylife.example.org`. It appears in the links in emails.
+                    2. Tab **Email**: enter the SMTP server and choose **Save and send test email**. Without email no emergency access deadlines run and no reminders are sent.
+                    3. Tab **Backup**: check that the daily backup is set up.
+                    4. Appoint a **second administrator**. The trusted persons cannot jointly delete the vault of the only administrator.
+                    """, StepCheck.PageOpened, "admin/settings"),
+                new("Regularly, about once a month",
+                    """
+                    - The last backup is from today or yesterday, without errors.
+                    - The email queue is empty.
+                    - Install updates, choosing **Back up now** first.
+                    """),
+            ],
+            ["mailversand", "fristen-grenzen", "sicherung", "benutzer", "update"], "admin"),
     ];
 
     private static GuidePart[] EnglishGuide() =>

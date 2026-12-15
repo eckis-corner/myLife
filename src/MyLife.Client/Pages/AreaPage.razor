@@ -9,6 +9,7 @@
 @inject Completeness Completeness
 
 <PageTitle>@L["AppName"] – @Text.Area(Number)</PageTitle>
+<WindowHelp Title="@Text.Area(Number)" Topics="eintrag-anlegen, uebersicht, bearbeiten-beenden" />
 
 @if (ObjectCatalog.FindArea(Number) is not { IsAvailable: true })
 {

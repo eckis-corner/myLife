@@ -1,4 +1,5 @@
 @inherits LayoutComponentBase
+@using MyLife.Client.Help
 @inject IStringLocalizer<SharedResource> L
 @* Dienste optional: Die Seite „nicht gefunden“ rendert der Server statisch mit diesem Layout, ohne die Dienste des Browsers. *@
 @inject IServiceProvider ServiceProvider
@@ -6,7 +7,10 @@
 
 <MudThemeProvider @ref="_themeProvider" Theme="_theme" @bind-IsDarkMode="_isDarkMode" />
 <MudPopoverProvider />
-<MudDialogProvider />
+@* Bei offenem Hilfefenster stehen die Dialoge daneben (app.css). *@
+<div class="@(Help?.IsOpen == true ? "mylife-with-help" : null)">
+    <MudDialogProvider />
+</div>
 <MudSnackbarProvider />
 <IdleMonitor />
 
@@ -24,6 +28,17 @@
         <MudSpacer />
         <LanguageMenu />
         <UserMenu />
+        @if (Help is { } help)
+        {
+            <MudTooltip Text="@L["HelpWindow"]">
+                <MudIconButton Icon="@(help.ShowsHelp ? Icons.Material.Filled.Help : Icons.Material.Filled.HelpOutline)"
+                               Color="Color.Inherit"
+                               aria-label="@L["HelpWindow"]"
+                               aria-pressed="@(help.ShowsHelp ? "true" : "false")"
+                               data-testid="help-toggle"
+                               OnClick="help.ToggleHelpAsync" />
+            </MudTooltip>
+        }
         <MudTooltip Text="@L["ToggleDarkMode"]">
             <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
                            Color="Color.Inherit"
@@ -67,7 +82,7 @@
                             <MudNavLink Href="admin/audit" Icon="@Icons.Material.Outlined.ReceiptLong">@L["AdminAuditTitle"]</MudNavLink>
                         }
                     </MudNavGroup>
-                    <MudNavLink Href="tutorial" Icon="@Icons.Material.Outlined.RocketLaunch" data-testid="nav-tutorial">@L["NavTutorial"]</MudNavLink>
+                    <MudNavLink OnClick="ShowFirstStepsAsync" Icon="@Icons.Material.Outlined.RocketLaunch" data-testid="nav-first-steps">@L["NavFirstSteps"]</MudNavLink>
                     <MudNavLink Href="guide" Icon="@Icons.Material.Outlined.HelpOutline" data-testid="nav-guide">@L["NavGuide"]</MudNavLink>
                     <MudNavGroup Title="@L["NavAccount"]" Icon="@Icons.Material.Outlined.AccountCircle" Expanded="false" data-testid="nav-account">
                         <MudNavLink Href="account/reminders" Icon="@Icons.Material.Outlined.NotificationsActive">@L["RemindersTitle"]</MudNavLink>
@@ -81,6 +96,11 @@
             </Authorized>
         </AuthorizeView>
     </MudDrawer>
+
+    @if (Help is not null)
+    {
+        <HelpPanel />
+    }
 
     <MudMainContent Class="mylife-main" role="main">
         <MudContainer MaxWidth="MaxWidth.Large" Class="py-6 flex-grow-1" id="main-content" tabindex="-1">
@@ -118,6 +138,11 @@
 
     protected override async Task OnInitializedAsync()
     {
+        if (Help is { } help)
+        {
+            help.Changed += Refresh;
+        }
+
         if (CurrentSession is not null)
         {
             CurrentSession.Changed += OnSessionChanged;
@@ -158,6 +183,13 @@
         }
     }
 
+    private HelpState? Help => ServiceProvider.GetService<HelpState>();
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    /// <summary>„Erste Schritte“ in der Seitenleiste öffnet die Auswahl im Hilfefenster.</summary>
+    private Task ShowFirstStepsAsync() => Help?.ShowFirstStepsAsync() ?? Task.CompletedTask;
+
     private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
 
     /// <summary>Abmelden aus der Seitenleiste (Konto → Abmelden), wie im Menü der Kopfzeile.</summary>
@@ -180,6 +212,11 @@
 
     public void Dispose()
     {
+        if (Help is { } help)
+        {
+            help.Changed -= Refresh;
+        }
+
         if (CurrentSession is not null)
         {
             CurrentSession.Changed -= OnSessionChanged;

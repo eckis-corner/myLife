@@ -10,7 +10,7 @@ Gebraucht werden zwei Personen bzw. zwei Konten mit eigenen Mail-Adressen, im Fo
 - [ ] `MYLIFE_BACKUP_KEY` erzeugt (`openssl rand -base64 32`), in die `.env` eingetragen, **ausgedruckt** und getrennt von der NAS abgelegt
 - [ ] Projekt im Container Manager gestartet, `https://mylife.eckis-corner.de` erreichbar, Zertifikat gültig
 - [ ] Die Fußzeile zeigt „Version **1.2.0**“ (bei fester Version in der `.env`: `MYLIFE_VERSION=1.2.0`)
-- [ ] Tutorial und Anleitung sind ohne Anmeldung erreichbar (unten in der Seitenleiste); die Suche in der Anleitung findet „Ablageorte“
+- [ ] **❓** oben öffnet das Hilfefenster von rechts; Erste Schritte und Anleitung sind ohne Anmeldung erreichbar (unten in der Seitenleiste); die Suche in der Anleitung findet „Ablageorte“
 - [ ] Einrichtung mit dem Einrichtungscode aus dem Container-Protokoll: Konto A, Master-Passwort, Recovery-Kit **ausgedruckt**, Authenticator-App
 - [ ] Optional: Passkey unter „Sicherheit“ hinzugefügt und Anmeldung damit getestet
 - [ ] Ein Klick auf Bild oder Kontosymbol oben rechts öffnet das Menü mit **Details**, **Sicherheit** und **Abmelden** (Entscheidung 141)

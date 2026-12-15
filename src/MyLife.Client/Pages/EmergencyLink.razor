@@ -5,6 +5,7 @@
 @inject NavigationManager Navigation
 
 <PageTitle>@L["AppName"] – @L[IsObjection ? "ObjectionTitle" : "LifesignTitle"]</PageTitle>
+<WindowHelp Title="@L[IsObjection ? "ObjectionTitle" : "LifesignTitle"]" Topics="@(IsObjection ? "antrag-widersprechen" : "lebenszeichen")" />
 
 @* Links aus Mails (Architektur 5.1): Lebenszeichen und Widerspruch ohne Anmeldung. Das Token steht im Fragment. *@
 <MudContainer MaxWidth="MaxWidth.Small" Class="px-0">

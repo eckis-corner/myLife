@@ -53,7 +53,7 @@ Nach jedem Meilenstein halte ich an, committe, pushe und warte auf Feedback (Vor
 ## Version 1.1 – Hilfe, Menü, Zahlungen, Ablageorte ✅ (26.11.2026, Tag `v1.1.0`)
 
 1. **Menü und eigenes Datenblatt:** Gruppen „Verwaltung“ und „Konto“ statt einer langen Liste; Name, Vorname und Bild verschlüsselt im Tresor ✅ (25.11.2026; Entscheidungen 137–138)
-2. **Hilfe in der App:** Tutorial und Anleitung, ohne Anmeldung erreichbar, Deutsch und Englisch ✅ (25.11.2026; Entscheidung 139)
+2. **Hilfe in der App:** Tutorial und Anleitung, ohne Anmeldung erreichbar, Deutsch und Englisch ✅ (25.11.2026; Entscheidung 139); seit 15.12.2026 als Hilfefenster von rechts, das Tutorial heißt dort „Erste Schritte“ (148)
 3. **Menü unten und Konto-Menü:** Verwaltung immer sichtbar am unteren Rand; ein Klick auf Bild oder Kontosymbol öffnet Details, Sicherheit und Abmelden ✅ (25.–26.11.2026; Entscheidungen 140–141)
 4. **Zahlungen:** Übersicht aller regelmäßigen Zahlungen über alle Bereiche, Summen je Monat, je Jahr und je Bereich ✅ (26.11.2026; Entscheidung 142)
 5. **Ablageorte:** eigene Tabelle als Bereich 14; alle Ablageort-Felder wählen daraus, Verweis und Name werden gespeichert ✅ (26.11.2026; Entscheidung 143)
@@ -111,7 +111,7 @@ Jede Anforderung aus `PROMPT.md` mit der Stelle, die sie abdeckt. ⚠ = offen od
 | Blazor + MudBlazor, .NET, PostgreSQL, Skill-Konventionen | M0; Abweichungen in entscheidungen.md |
 | WebAssembly statt Blazor Server, begründet; Krypto-Bibliothek begründet | Architektur 3 |
 | Docker Compose mit App, DB, Reverse Proxy | M0; ⚠ Proxy ist der vorhandene Nginx Proxy Manager (3) |
-| Anleitung Installation, Updates, Backups | M0 (Installation), M3.5; dazu Tutorial und Anleitung in der App (139) |
+| Anleitung Installation, Updates, Backups | M0 (Installation), M3.5; dazu Erste Schritte und Anleitung in der App (139, 148) |
 | SMTP konfigurierbar, Dead-Man's-Switch als Hintergrunddienst | M2.1, M2.4 |
 | Responsive Web-App, keine native App | M0 Layout, Foto-Upload mobil |
 | Ein Hauptnutzer, wenige Vertrauenspersonen, keine Registrierung, Einladung | ⚠ geändert durch 34: mehrere Nutzer mit eigenem Tresor, Admin, nur Einladung |

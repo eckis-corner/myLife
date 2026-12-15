@@ -21,6 +21,7 @@ builder.Services.AddScoped(_ =>
 });
 builder.Services.AddScoped<AppInfoClient>();
 builder.Services.AddScoped<CultureService>();
+builder.Services.AddScoped<MyLife.Client.Help.HelpState>();
 builder.Services.AddScoped<IMyLifeCrypto, JsMyLifeCrypto>();
 builder.Services.AddScoped<SetupClient>();
 builder.Services.AddScoped<VaultSetupService>();
