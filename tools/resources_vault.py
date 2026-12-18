@@ -94,6 +94,13 @@ TEXTS = {
         "Bisher als Freitext: „{0}“. Bitte einen Ablageort wählen oder mit dem Symbol daneben anlegen.",
         "Previously entered as text: “{0}”. Please choose a storage place or create one with the icon next to it.",
     ),
+    # Firmen (myDocs 284)
+    "CompanyCreate": ("„{0}“ als Firma anlegen", "Create company “{0}”"),
+    "CompanyCreated": ("Firma „{0}“ angelegt.", "Company “{0}” created."),
+    "CompanyNotLinked": (
+        "Nicht mit einer Firma verknüpft. In der Liste „als Firma anlegen“ wählen, um sie unter „Wichtige Kontakte“ zu führen.",
+        "Not linked to a company. Choose “Create company” in the list to keep it in “Important contacts”.",
+    ),
     "LocationNoneYet": (
         "Noch keine Ablageorte. Mit dem Symbol daneben legst du den ersten an.",
         "No storage places yet. Use the icon next to it to create the first one.",

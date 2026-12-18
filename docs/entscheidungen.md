@@ -287,6 +287,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | ---: | --- | --- |
 | 148 | Hilfefenster | Nach dem Vorbild von cleverProducts fährt die Hilfe **von rechts** herein (❓ oben in der Leiste); Seite und Dialoge rücken ein, sodass man daneben weiterarbeitet. Unter 960 px liegt das Fenster über der Seite. Zwei Reiter: **Hilfe** folgt der angezeigten Seite, dem Reiter oder dem offenen Dialog (dort ein eigenes ❓) und zeigt die passenden Themen der Anleitung; **Erste Schritte** ersetzt die Seite „Tutorial“ (139): dieselben zwölf Kapitel als Module mit Schritten zum Abhaken, manche haken sich beim Öffnen der passenden Seite von selbst ab. Module für eine Rolle sieht angemeldet nur diese Rolle. `/tutorial` bleibt gültig und öffnet das Fenster. Nach der ersten Anmeldung öffnet es sich auf breiten Bildschirmen einmal von selbst. **Offen/zu, Reiter und Fortschritt liegen je Konto im Browser** (`localStorage`), nicht auf dem Server: keine Migration, dafür gilt der Stand nur auf diesem Gerät. Im Lesemodus gibt es kein Hilfefenster. Die **Anleitung** (`/guide`) bleibt als Seite. |
 
+## Runde 28 (18.12.2026, Firmen)
+
+| Nr. | Thema | Entscheidung |
+| ---: | --- | --- |
+| 149 | Firmen | Mit MyCommon kommt die Art **Firma** in „Wichtige Kontakte“ und der Feldtyp **Company** (myDocs 284–288). Firmenfelder (Versicherer, Bank, Anbieter, Herausgeber, Gläubiger/Schuldner, Firma beim Kontakt) speichern wie Ablageorte (143) Namen und Verweis unter `locations`; die Auswahl zeigt die Firmen der passenden Branche zuerst und legt mit „‚…‘ als Firma anlegen“ eine neue an. Eine Umbenennung geht wie bei Ablageorten in alle Einträge. Der Versicherungsmakler verweist auf Kontakt oder Firma. Firmen und Verknüpfungen aus myDocs kommen über den Abgleich; ein automatisches Anlegen aus altem Freitext gibt es nur in myDocs, in myLife bleibt Freitext stehen, bis man eine Firma wählt oder anlegt. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

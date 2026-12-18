@@ -188,7 +188,8 @@ public sealed class VaultService : IDisposable
         ArgumentNullException.ThrowIfNull(item);
         ArgumentNullException.ThrowIfNull(payload);
         payload.SchemaVersion = item.Type.SchemaVersion;
-        var renamedLocation = item.Type.Key == ObjectCatalog.LocationType && item.Payload.Title.Trim() != payload.Title.Trim();
+        // Ablageorte (143) und Firmen (myDocs 284) stehen mit ihrem Namen in den Feldern anderer Einträge.
+        var renamedLocation = item.Type.Key is ObjectCatalog.LocationType or ObjectCatalog.CompanyType && item.Payload.Title.Trim() != payload.Title.Trim();
         // Briefe aus der Zeit vor M2.3 bekommen beim nächsten Speichern ihren eigenen Schlüssel.
         byte[]? newKey = null;
         if (HasOwnKey(item.Type) && item.WrappedKey is null)
@@ -215,7 +216,7 @@ public sealed class VaultService : IDisposable
     }
 
     /// <summary>
-    /// Ein Ablageort wurde umbenannt (Entscheidung 143): Alle Einträge, die ihn gewählt haben, bekommen den neuen
+    /// Ein Ablageort oder eine Firma wurde umbenannt (Entscheidung 143): Alle Einträge, die ihn gewählt haben, bekommen den neuen
     /// Namen, denn dort steht er für Vertrauenspersonen ohne Freigabe des Bereichs „Ablageorte“. Schlägt ein Eintrag
     /// fehl (etwa gleichzeitig geändert), behält er den alten Namen; der Verweis bleibt richtig.
     /// </summary>

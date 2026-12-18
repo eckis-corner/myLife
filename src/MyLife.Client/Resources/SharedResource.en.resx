@@ -357,6 +357,9 @@
   <data name="CommonWish" xml:space="preserve"><value>Wish for your survivors</value></data>
   <data name="CommonWishNote" xml:space="preserve"><value>Note on your wish</value></data>
   <data name="CommonWishNoteHelp" xml:space="preserve"><value>For example, who something should be handed over to.</value></data>
+  <data name="CompanyCreate" xml:space="preserve"><value>Create company “{0}”</value></data>
+  <data name="CompanyCreated" xml:space="preserve"><value>Company “{0}” created.</value></data>
+  <data name="CompanyNotLinked" xml:space="preserve"><value>Not linked to a company. Choose “Create company” in the list to keep it in “Important contacts”.</value></data>
   <data name="CompletenessGaps" xml:space="preserve"><value>Gaps</value></data>
   <data name="CompletenessIncomplete" xml:space="preserve"><value>{0} entries still have gaps; they are marked in the list.</value></data>
   <data name="CompletenessMissing" xml:space="preserve"><value>Still missing: {0}</value></data>
@@ -548,6 +551,7 @@
   <data name="FieldError_required" xml:space="preserve"><value>Required</value></data>
   <data name="FieldError_too-long" xml:space="preserve"><value>Too long</value></data>
   <data name="FieldError_url" xml:space="preserve"><value>Not a valid address (https://…)</value></data>
+  <data name="FieldHint_claimsPhone" xml:space="preserve"><value>For example the insurer's claims hotline or an emergency service.</value></data>
   <data name="FieldHint_deathNotificationPeriod" xml:space="preserve"><value>Often 24 to 72 hours for life insurance.</value></data>
   <data name="FieldHint_last4" xml:space="preserve"><value>Never the full number, PIN or security code.</value></data>
   <data name="FieldHint_linkedWish" xml:space="preserve"><value>For example “Contracts &amp; subscriptions” with “cancel”: the task then lists all contracts that should be cancelled.</value></data>
@@ -588,6 +592,7 @@
   <data name="Field_caretaker" xml:space="preserve"><value>Who should take care of it</value></data>
   <data name="Field_ceremony" xml:space="preserve"><value>Funeral service</value></data>
   <data name="Field_checklistPhase" xml:space="preserve"><value>When</value></data>
+  <data name="Field_claimsPhone" xml:space="preserve"><value>Claims / emergency phone</value></data>
   <data name="Field_coHolder" xml:space="preserve"><value>Joint holder</value></data>
   <data name="Field_collateral" xml:space="preserve"><value>Collateral</value></data>
   <data name="Field_company" xml:space="preserve"><value>Company</value></data>
@@ -603,6 +608,7 @@
   <data name="Field_creditLifeInsuranceRef" xml:space="preserve"><value>Payment protection policy</value></data>
   <data name="Field_cryptoWallet_provider" xml:space="preserve"><value>Provider / device</value></data>
   <data name="Field_customerNumber" xml:space="preserve"><value>Customer number</value></data>
+  <data name="Field_customerPortal" xml:space="preserve"><value>Customer portal</value></data>
   <data name="Field_deathNotificationPeriod" xml:space="preserve"><value>Notification deadline in case of death</value></data>
   <data name="Field_debitAccount" xml:space="preserve"><value>Direct debit account</value></data>
   <data name="Field_decidedBy" xml:space="preserve"><value>Decision by</value></data>
@@ -633,9 +639,11 @@
   <data name="Field_idDocumentKind" xml:space="preserve"><value>Type</value></data>
   <data name="Field_idDocument_number" xml:space="preserve"><value>Document number</value></data>
   <data name="Field_includedInsurances" xml:space="preserve"><value>Included insurance</value></data>
+  <data name="Field_industry" xml:space="preserve"><value>Industry</value></data>
   <data name="Field_installment" xml:space="preserve"><value>Instalment</value></data>
   <data name="Field_instructions" xml:space="preserve"><value>Instructions for survivors</value></data>
   <data name="Field_insuranceKind" xml:space="preserve"><value>Type</value></data>
+  <data name="Field_insurance_broker" xml:space="preserve"><value>Insurance broker</value></data>
   <data name="Field_insuredNumber" xml:space="preserve"><value>Member number</value></data>
   <data name="Field_insuredPerson" xml:space="preserve"><value>Insured person</value></data>
   <data name="Field_insurer" xml:space="preserve"><value>Insurer</value></data>
@@ -744,6 +752,7 @@
   <data name="Field_vet" xml:space="preserve"><value>Vet</value></data>
   <data name="Field_vin" xml:space="preserve"><value>Vehicle identification number</value></data>
   <data name="Field_walletKind" xml:space="preserve"><value>Type</value></data>
+  <data name="Field_website" xml:space="preserve"><value>Website</value></data>
   <data name="Field_wishText" xml:space="preserve"><value>Text</value></data>
   <data name="FolderAsOf" xml:space="preserve"><value>As of {0}</value></data>
   <data name="FolderContents" xml:space="preserve"><value>Contents</value></data>
@@ -1011,6 +1020,14 @@
   <data name="Option_idDocumentKind_idCard" xml:space="preserve"><value>Identity card</value></data>
   <data name="Option_idDocumentKind_passport" xml:space="preserve"><value>Passport</value></data>
   <data name="Option_idDocumentKind_residencePermit" xml:space="preserve"><value>Residence permit</value></data>
+  <data name="Option_industry_authority" xml:space="preserve"><value>Public authority</value></data>
+  <data name="Option_industry_bank" xml:space="preserve"><value>Bank</value></data>
+  <data name="Option_industry_insurance" xml:space="preserve"><value>Insurance</value></data>
+  <data name="Option_industry_insuranceBroker" xml:space="preserve"><value>Insurance broker</value></data>
+  <data name="Option_industry_other" xml:space="preserve"><value>Other</value></data>
+  <data name="Option_industry_retail" xml:space="preserve"><value>Retail</value></data>
+  <data name="Option_industry_telecom" xml:space="preserve"><value>Telecommunications</value></data>
+  <data name="Option_industry_utility" xml:space="preserve"><value>Utility</value></data>
   <data name="Option_insuranceKind_accident" xml:space="preserve"><value>Accident insurance</value></data>
   <data name="Option_insuranceKind_building" xml:space="preserve"><value>Buildings</value></data>
   <data name="Option_insuranceKind_car" xml:space="preserve"><value>Motor</value></data>
@@ -1372,6 +1389,7 @@ Your rights: You can ask for access, correction and deletion at any time. Please
   <data name="Type_asset" xml:space="preserve"><value>Valuable / asset</value></data>
   <data name="Type_bankAccount" xml:space="preserve"><value>Bank account</value></data>
   <data name="Type_card" xml:space="preserve"><value>Card</value></data>
+  <data name="Type_company" xml:space="preserve"><value>Company</value></data>
   <data name="Type_contact" xml:space="preserve"><value>Contact</value></data>
   <data name="Type_contract" xml:space="preserve"><value>Contract / subscription</value></data>
   <data name="Type_cryptoWallet" xml:space="preserve"><value>Crypto wallet</value></data>

@@ -19,8 +19,16 @@
 
         <CatalogFields Type="Type" Values="Payload" Errors="Errors" Choices="Choices">
             <LocationField Context="place">
-                <LocationPicker Payload="Payload" Key="@place.Field.Key" Label="@place.Label" Required="place.Required" Error="@place.Error"
-                                ErrorText="@place.ErrorText" HelperText="@place.HelperText" />
+                @if (place.Field.Type == MyCommon.Catalog.FieldType.Company)
+                {
+                    <CompanyPicker Payload="Payload" Field="@place.Field" Label="@place.Label" Required="place.Required" Error="@place.Error"
+                                   ErrorText="@place.ErrorText" HelperText="@place.HelperText" />
+                }
+                else
+                {
+                    <LocationPicker Payload="Payload" Key="@place.Field.Key" Label="@place.Label" Required="place.Required" Error="@place.Error"
+                                    ErrorText="@place.ErrorText" HelperText="@place.HelperText" />
+                }
             </LocationField>
         </CatalogFields>
     }

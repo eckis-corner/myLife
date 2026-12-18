@@ -284,6 +284,27 @@ public sealed class FieldValueTests
         Assert.Equal(string.Empty, copy.Get("seedLocation"));
     }
 
+    /// <summary>Firmen (myDocs 284): Firmenfelder speichern Name und Verweis wie Ablageorte, der Makler verweist auf Kontakt oder Firma.</summary>
+    [Fact]
+    public void CompanyFieldsKeepReferenceAndNameAndFollowARename()
+    {
+        var insurance = ObjectCatalog.Find("insurance")!;
+        Assert.Equal((FieldType.Company, "insurance"), (insurance.Field("insurer")!.Type, insurance.Field("insurer")!.Industry));
+        Assert.Equal(["contact", ObjectCatalog.CompanyType], insurance.Field("broker")!.ReferenceTypes);
+        Assert.Equal(FieldType.Company, ObjectCatalog.Find("contact")!.Field("company")!.Type);
+        Assert.Equal(10, ObjectCatalog.Find(ObjectCatalog.CompanyType)!.Area);
+
+        var company = Guid.NewGuid();
+        var payload = new VaultPayload { Title = "Haftpflicht" };
+        payload.SetLocation("insurer", company, "Alte Versicherung");
+        var copy = VaultPayload.FromUtf8(payload.ToUtf8());
+        Assert.Equal((company, "Alte Versicherung"), (copy.LocationId("insurer"), copy.Get("insurer")));
+        Assert.Contains(company, copy.References(insurance));
+
+        Assert.True(copy.RenameLocation(company, "Neue Versicherung"));
+        Assert.Equal("Neue Versicherung", copy.Get("insurer"));
+    }
+
     [Fact]
     public void FollowUpIsOptional()
     {

@@ -258,7 +258,9 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         Assert.Contains("Pflichtfeld", page.Markup, StringComparison.Ordinal);
 
         page.ChangeWhenReady("input[data-testid=object-title]", "Girokonto Testbank");
-        page.ChangeWhenReady("input[data-testid=field-bank]", "Testbank");
+        // Die Bank ist ein Firmenfeld (myDocs 284): freier Text wird beim Verlassen übernommen.
+        page.Find("input[data-testid=field-bank]").Input("Testbank");
+        page.Find("input[data-testid=field-bank]").Blur();
         page.ChangeWhenReady("input[data-testid=field-iban]", "de89 3704 0044 0532 0130 00");
         page.ClickWhenReady("[data-testid=save]");
 
