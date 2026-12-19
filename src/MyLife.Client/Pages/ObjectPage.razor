@@ -40,6 +40,10 @@ else
                 else
                 {
                     <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Edit" OnClick="StartEdit" data-testid="edit">@L["Edit"]</MudButton>
+                    @if (!_type.Singleton)
+                    {
+                        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.ContentCopy" Href="@($"object/new/{_type.Key}?copy={_item.Id}")" data-testid="duplicate">@L["Duplicate"]</MudButton>
+                    }
                     @if (_item.Payload.MyDocs is null)
                     {
                         <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.TaskAlt" OnClick="MarkReviewedAsync" Disabled="_busy">@L["ObjectMarkReviewed"]</MudButton>
@@ -83,6 +87,10 @@ else
                             @L["VaultError_vault-conflict"]
                             <MudButton Variant="Variant.Text" Color="Color.Warning" OnClick="ReloadAsync" Class="ml-2">@L["Reload"]</MudButton>
                         </MudAlert>
+                    }
+                    @if (_source is not null)
+                    {
+                        <MudAlert Severity="Severity.Info" Dense data-testid="copy-of">@L["DuplicateHint", _source.Title]</MudAlert>
                     }
                     <ObjectForm Type="_type" Payload="_draft!" ObjectId="_item?.Id" Errors="_errors" />
                     @if (_errors.Count > 0)
@@ -131,6 +139,9 @@ else
     private ObjectTypeDefinition? _type;
     private VaultItem? _item;
     private VaultPayload? _draft;
+
+    /// <summary>Beim Duplizieren (Entscheidung 157) der Eintrag, aus dem das Formular vorbelegt ist.</summary>
+    private VaultItem? _source;
     private ObjectStatus _status;
     private Dictionary<string, string> _errors = [];
     private bool _editing;
@@ -145,6 +156,9 @@ else
     [SupplyParameterFromQuery(Name = "field")] public string? PresetField { get; set; }
 
     [SupplyParameterFromQuery(Name = "value")] public string? PresetValue { get; set; }
+
+    /// <summary>Duplizieren (Entscheidung 157): „Neu“ mit den Angaben dieses Eintrags.</summary>
+    [SupplyParameterFromQuery(Name = "copy")] public Guid? Copy { get; set; }
 
     protected override void OnParametersSet()
     {
@@ -167,6 +181,7 @@ else
 
     private void Prepare()
     {
+        _source = null;
         if (Id is { } id)
         {
             _item = Vault.Find(id);
@@ -180,6 +195,12 @@ else
         {
             // Das eigene Datenblatt gibt es nur einmal; angelegt wird es auf seiner eigenen Seite.
             Navigation.NavigateTo("account/profile", replace: true);
+            return;
+        }
+
+        if (Copy is { } copy)
+        {
+            Duplicate(copy);
             return;
         }
 
@@ -207,6 +228,26 @@ else
         }
     }
 
+    /// <summary>
+    /// Alle Angaben des Formulars übernehmen. Die Kopie ist ein eigener, aktiver Eintrag: ohne Verknüpfung mit myDocs und noch
+    /// nicht geprüft; Dokumente bleiben beim Original.
+    /// </summary>
+    private void Duplicate(Guid id)
+    {
+        _source = Vault.Find(id) is { IsDeleted: false, Type.Singleton: false } found ? found : null;
+        _type = _source?.Type;
+        if (_source is null)
+        {
+            return;
+        }
+
+        _draft = _source.Payload.Clone();
+        _draft.MyDocs = null;
+        _draft.ReviewedOn = null;
+        _status = ObjectStatus.Active;
+        _editing = true;
+    }
+
     private void StartEdit()
     {
         _draft = _item!.Payload.Clone();
@@ -220,7 +261,7 @@ else
     {
         if (_item is null)
         {
-            Navigation.NavigateTo($"area/{_type!.Area}");
+            Navigation.NavigateTo(_source is null ? $"area/{_type!.Area}" : $"object/{_source.Id}");
             return;
         }
 

@@ -456,13 +456,16 @@ public static partial class HelpContent
                 [
                     "If typical entries are missing in an area, it shows them as buttons. One click creates the matching entry.",
                     "Some fields refer to another entry, for example a loan to its payment protection insurance. In the data sheet one click takes you there.",
+                    "You choose **companies and people** from “Contacts & companies”, such as provider, tax office, account holder or keeper. For people, the names from **About me** are in the list too. A new name can be created **as Company** or **as Contact** right away; free text works as well.",
+                    "If you rename a company, a contact or a device, the name changes in all linked entries.",
                 ]),
 
-            new("bearbeiten-beenden", "Editing, ending and deleting", Icons.Material.Outlined.EditNote,
+            new("bearbeiten-beenden", "Editing, duplicating, ending and deleting", Icons.Material.Outlined.EditNote,
                 "Everyone",
                 "An entry that no longer exists, such as a cancelled contract, can be **ended** instead of deleted. It is kept for the record, but moves from **Current** to the **Archive**.",
                 [
                     "Open the entry, choose **Edit**, make your changes, **Save**.",
+                    "For a similar entry choose **Duplicate**: **New** opens with all details filled in. Adjust them and **Save**. Documents stay with the original.",
                     "To end it: **More actions** (three dots) → **End**. **Reactivate** brings it back.",
                     "To delete it: **More actions** → **Delete**. The entry and its documents go to the **trash**.",
                     "In an area's list, **Select** lets you end several entries at once, reactivate them in the archive, or delete them.",

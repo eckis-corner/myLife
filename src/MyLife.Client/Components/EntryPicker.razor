@@ -1,0 +1,168 @@
+@* Feld mit einem Namen aus den Einträgen (myDocs 284, 306): Firmen, die der passenden Branche zuerst, oder die Arten aus dem Katalog,
+   bei Personen dazu die des Haushalts. Ein neuer Name lässt sich gleich anlegen, freier Text bleibt möglich.
+   Speichert Verweis und Namen wie ein Ablageort (143). *@
+@inject IStringLocalizer<SharedResource> L
+@inject SchemaText Text
+@inject VaultService Vault
+@inject ISnackbar Snackbar
+
+<MudAutocomplete T="string" Value="@Payload.Get(Field.Key)" ValueChanged="SelectAsync" SearchFunc="SearchAsync" ToStringFunc="Show"
+                 Label="@Label" Variant="Variant.Outlined" Clearable Required="Required" Error="@Error" ErrorText="@ErrorText" HelperText="@Helper"
+                 CoerceText="false" CoerceValue MaxItems="null" ResetValueOnEmptyText Disabled="_busy"
+                 Adornment="@(Linked ? Adornment.Start : Adornment.None)" AdornmentIcon="@LinkIcon"
+                 UserAttributes="@_testId">
+    <ItemTemplate>
+        @if (NewEntry(context) is { } entry)
+        {
+            <span data-testid="@($"{entry.Type}-create")"><MudIcon Icon="@Icons.Material.Filled.Add" Size="Size.Small" Class="mr-1" Style="vertical-align: middle" />@L["EntryCreate", entry.Name, Text.Type(ObjectCatalog.Find(entry.Type)!)]</span>
+        }
+        else
+        {
+            <span>@context</span>
+            @if (DetailOf(context) is { Length: > 0 } detail)
+            {
+                <span class="ml-2" style="opacity: .7">@detail</span>
+            }
+        }
+    </ItemTemplate>
+</MudAutocomplete>
+
+@code {
+    /// <summary>Kennzeichnet in der Liste „als Firma anlegen“, gefolgt von Art und Name; kommt in keinem Namen vor.</summary>
+    private const char CreateMarker = '\u0001';
+
+    /// <summary>Arten, die sich nur mit einem Namen anlegen lassen.</summary>
+    private static readonly string[] Creatable = [ObjectCatalog.CompanyType, ObjectCatalog.ContactType, ObjectCatalog.LocationType];
+
+    private Dictionary<string, object> _testId = [];
+    private bool _busy;
+
+    [Parameter, EditorRequired] public VaultPayload Payload { get; set; } = default!;
+
+    [Parameter, EditorRequired] public FieldDefinition Field { get; set; } = default!;
+
+    [Parameter] public string? Label { get; set; }
+
+    [Parameter] public bool Required { get; set; }
+
+    [Parameter] public bool Error { get; set; }
+
+    [Parameter] public string? ErrorText { get; set; }
+
+    [Parameter] public string? HelperText { get; set; }
+
+    private bool Linked => Payload.LocationId(Field.Key) is not null;
+
+    /// <summary>Nur wo Firmen geführt werden, fehlt ohne Verknüpfung etwas (Telefon, Kundenportal); eine Person darf einfach ein Name sein.</summary>
+    private string? Helper => Payload.Get(Field.Key).Length > 0 && !Linked && Field.LinkTypes.Contains(ObjectCatalog.CompanyType) ? L["CompanyNotLinked"].Value : HelperText;
+
+    private string LinkIcon => Field.LinkTypes[0] switch
+    {
+        ObjectCatalog.CompanyType => Icons.Material.Outlined.Business,
+        ObjectCatalog.ContactType => Icons.Material.Outlined.Person,
+        ObjectCatalog.LocationType => Icons.Material.Outlined.Place,
+        _ => Icons.Material.Outlined.Link,
+    };
+
+    private IEnumerable<VaultItem> Entries => Vault.Current.Where(i => Field.LinkTypes.Contains(i.Type.Key));
+
+    /// <summary>Namen aus den eigenen Daten: bei Personen das Datenblatt und die Einträge „Persönliche Daten“.</summary>
+    private IEnumerable<string> People => Field.LinkTypes.Contains(ObjectCatalog.ContactType)
+        ? Vault.Current.Select(i => i.Type.Key switch
+        {
+            "profile" => $"{i.Payload.Get("firstName")} {i.Payload.Get("lastName")}".Trim(),
+            "personal" => i.Payload.Get("fullName"),
+            _ => string.Empty,
+        }).Where(n => n.Length > 0)
+        : [];
+
+    protected override void OnParametersSet() => _testId = new() { ["data-testid"] = $"field-{Field.Key}" };
+
+    private static (string Type, string Name)? NewEntry(string? value) =>
+        value?.Split(CreateMarker) is [_, var type, var name] ? (type, name) : null;
+
+    private static string Show(string? value) => NewEntry(value)?.Name ?? value ?? string.Empty;
+
+    private static bool Same(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);
+
+    private VaultItem? Find(string name) => Entries.FirstOrDefault(e => Same(e.Title, name));
+
+    /// <summary>Was neben dem Namen steht: die Branche einer Firma, sonst die Art des Eintrags.</summary>
+    private string? DetailOf(string name) => Find(name) switch
+    {
+        null => Text.Area(0),
+        { } entry when Field.Type == MyCommon.Catalog.FieldType.Company => entry.Payload.Get("industry") is { Length: > 0 } industry ? Text.Option("industry", industry) : null,
+        { } entry => Text.Type(ObjectCatalog.Find(entry.Type.Key)!),
+    };
+
+    /// <summary>Die Einträge zum Text, Firmen der passenden Branche zuerst; dazu „als … anlegen“, wenn es den Namen noch nicht gibt.</summary>
+    private Task<IEnumerable<string>> SearchAsync(string? text, CancellationToken ct)
+    {
+        var typed = text?.Trim() ?? string.Empty;
+        var names = Entries
+            .OrderBy(e => Field.Industry is not null && e.Payload.Get("industry") == Field.Industry ? 0 : 1)
+            .ThenBy(e => e.Title, StringComparer.CurrentCultureIgnoreCase)
+            .Select(e => e.Title)
+            .Concat(People.Order(StringComparer.CurrentCultureIgnoreCase))
+            .Where(n => typed.Length == 0 || n.Contains(typed, StringComparison.CurrentCultureIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (typed.Length > 0 && Find(typed) is null && !People.Any(p => Same(p, typed)))
+        {
+            names.AddRange(Field.LinkTypes.Where(Creatable.Contains).Select(type => $"{CreateMarker}{type}{CreateMarker}{typed}"));
+        }
+
+        return Task.FromResult<IEnumerable<string>>(names);
+    }
+
+    private async Task SelectAsync(string? value)
+    {
+        if (NewEntry(value) is { } entry)
+        {
+            await CreateAsync(entry.Type, entry.Name);
+        }
+        else if (string.IsNullOrWhiteSpace(value))
+        {
+            Payload.SetLocation(Field.Key, null, null);
+        }
+        else if (Find(value) is { } found)
+        {
+            Payload.SetLocation(Field.Key, found.Id, found.Title);
+        }
+        else
+        {
+            Payload.Locations.Remove(Field.Key);
+            Payload.Set(Field.Key, value);
+        }
+    }
+
+    private async Task CreateAsync(string type, string name)
+    {
+        var data = new VaultPayload { Title = name.Trim() };
+        if (type == ObjectCatalog.CompanyType && Field.Industry is { } industry)
+        {
+            data.Set("industry", industry);
+        }
+        else if (type == ObjectCatalog.ContactType)
+        {
+            data.Set("name", name);
+        }
+
+        _busy = true;
+        try
+        {
+            var created = await Vault.CreateAsync(type, data);
+            Payload.SetLocation(Field.Key, created.Id, created.Title);
+            Snackbar.Add(L["EntryCreated", created.Title, Text.Type(created.Type)], Severity.Success);
+        }
+        catch (VaultException exception)
+        {
+            Payload.Locations.Remove(Field.Key);
+            Payload.Set(Field.Key, name);
+            Snackbar.Add(L[$"VaultError_{exception.Message}"], Severity.Error);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

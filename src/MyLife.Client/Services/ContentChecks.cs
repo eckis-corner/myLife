@@ -52,7 +52,7 @@ public static partial class ContentChecks
         IEnumerable<string?> texts =
         [
             payload.Title, payload.Notes, payload.WishNote, payload.OriginalLocation, payload.FollowUpNote,
-            .. type.Fields.Where(f => f.Type is FieldType.Text or FieldType.LongText or FieldType.Location or FieldType.Company).Select(f => payload.Get(f.Key)),
+            .. type.Fields.Where(f => f.Type is FieldType.Text or FieldType.LongText or FieldType.Location or FieldType.Company or FieldType.Entry).Select(f => payload.Get(f.Key)),
             .. payload.CustomFields.SelectMany(c => new[] { c.Label, c.Value }),
         ];
         return [.. texts.SelectMany(Check).Distinct()];

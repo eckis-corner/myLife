@@ -362,9 +362,7 @@
   <data name="CommonWish" xml:space="preserve"><value>Wish for your survivors</value></data>
   <data name="CommonWishNote" xml:space="preserve"><value>Note on your wish</value></data>
   <data name="CommonWishNoteHelp" xml:space="preserve"><value>For example, who something should be handed over to.</value></data>
-  <data name="CompanyCreate" xml:space="preserve"><value>Create company “{0}”</value></data>
-  <data name="CompanyCreated" xml:space="preserve"><value>Company “{0}” created.</value></data>
-  <data name="CompanyNotLinked" xml:space="preserve"><value>Not linked to a company. Choose “Create company” in the list to keep it in “Contacts &amp; companies”.</value></data>
+  <data name="CompanyNotLinked" xml:space="preserve"><value>Not linked to a company. Choose “Create … as Company” in the list to keep it in “Contacts &amp; companies”.</value></data>
   <data name="CompletenessGaps" xml:space="preserve"><value>Gaps</value></data>
   <data name="CompletenessIncomplete" xml:space="preserve"><value>{0} entries still have gaps; they are marked in the list.</value></data>
   <data name="CompletenessMissing" xml:space="preserve"><value>Still missing: {0}</value></data>
@@ -419,6 +417,8 @@
   <data name="DocumentUploaded" xml:space="preserve"><value>Document stored encrypted.</value></data>
   <data name="DocumentsEmpty" xml:space="preserve"><value>No documents yet.</value></data>
   <data name="DocumentsTitle" xml:space="preserve"><value>Documents</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="DuplicateHint" xml:space="preserve"><value>Copy of “{0}”. It is only stored once you choose “Save”; documents are not copied.</value></data>
   <data name="Edit" xml:space="preserve"><value>Edit</value></data>
   <data name="EditObject" xml:space="preserve"><value>Edit “{0}”</value></data>
   <data name="EmergencyContinue" xml:space="preserve"><value>Let it continue</value></data>
@@ -491,6 +491,8 @@
   <data name="EmergencyText" xml:space="preserve"><value>If you do not check in for a long time, or a trusted person requests access and you do not object, myLife releases what you set up for that case. Every sign-in counts as a life sign.</value></data>
   <data name="EmergencyTitle" xml:space="preserve"><value>Emergency access</value></data>
   <data name="EmergencyWithdraw" xml:space="preserve"><value>Withdraw</value></data>
+  <data name="EntryCreate" xml:space="preserve"><value>Create “{0}” as {1}</value></data>
+  <data name="EntryCreated" xml:space="preserve"><value>{1} “{0}” created.</value></data>
   <data name="ErrorUnhandled" xml:space="preserve"><value>An unexpected error has occurred.</value></data>
   <data name="Expiry_card" xml:space="preserve"><value>Valid until</value></data>
   <data name="Expiry_contract" xml:space="preserve"><value>Minimum term until</value></data>
@@ -560,15 +562,22 @@
   <data name="FieldHint_claimsPhone" xml:space="preserve"><value>For example the insurer's claims hotline or an emergency service.</value></data>
   <data name="FieldHint_deathNotificationPeriod" xml:space="preserve"><value>Often 24 to 72 hours for life insurance.</value></data>
   <data name="FieldHint_debitFrom" xml:space="preserve"><value>Only if payments are taken on a different day than the start date.</value></data>
+  <data name="FieldHint_initialLogin" xml:space="preserve"><value>Access right after installation, such as the default user from the manual. No password that is still in use.</value></data>
+  <data name="FieldHint_installKind" xml:space="preserve"><value>Attach the Docker Compose file as a document.</value></data>
   <data name="FieldHint_last4" xml:space="preserve"><value>Never the full number, PIN or security code.</value></data>
   <data name="FieldHint_linkedWish" xml:space="preserve"><value>For example “Contracts &amp; subscriptions” with “cancel”: the task then lists all contracts that should be cancelled.</value></data>
   <data name="FieldHint_locationAccess" xml:space="preserve"><value>How to get in, for example where the key is. No combination or PIN.</value></data>
   <data name="FieldHint_locationDescription" xml:space="preserve"><value>Precise enough for someone else to find it, for example “study, filing cabinet, top drawer”.</value></data>
   <data name="FieldHint_masterPasswordLocation" xml:space="preserve"><value>Only the location, not the password.</value></data>
+  <data name="FieldHint_ports" xml:space="preserve"><value>Such as 32400; separate several with commas, for Docker “outside:inside” such as 8080:80.</value></data>
+  <data name="FieldHint_purpose" xml:space="preserve"><value>What the service offers, such as “streaming films and music”.</value></data>
   <data name="FieldHint_recipients" xml:space="preserve"><value>Who the letter is for. You decide who may read it under “Trusted persons”.</value></data>
   <data name="FieldHint_renewal" xml:space="preserve"><value>What happens after the minimum term. Empty: the contract renews with its payment frequency.</value></data>
+  <data name="FieldHint_reverseProxy" xml:space="preserve"><value>The service that forwards requests, such as your entry “NGINX Proxy Manager”.</value></data>
   <data name="FieldHint_seedLocation" xml:space="preserve"><value>Only the location, never the seed phrase itself.</value></data>
+  <data name="FieldHint_serviceAddress" xml:space="preserve"><value>The address where it can be reached, such as plex.example.com.</value></data>
   <data name="FieldHint_username" xml:space="preserve"><value>Do not enter a password.</value></data>
+  <data name="Field_accessKind" xml:space="preserve"><value>Reachable via</value></data>
   <data name="Field_account" xml:space="preserve"><value>Account / email</value></data>
   <data name="Field_accountKind" xml:space="preserve"><value>Account type</value></data>
   <data name="Field_acquisitionYear" xml:space="preserve"><value>Year acquired</value></data>
@@ -629,7 +638,9 @@
   <data name="Field_deviceName" xml:space="preserve"><value>Name</value></data>
   <data name="Field_disabilityPension" xml:space="preserve"><value>Disability pension</value></data>
   <data name="Field_documentKind" xml:space="preserve"><value>Type</value></data>
+  <data name="Field_domain" xml:space="preserve"><value>Domain</value></data>
   <data name="Field_domainName" xml:space="preserve"><value>Domain</value></data>
+  <data name="Field_domain_contractNumber" xml:space="preserve"><value>Order/contract number</value></data>
   <data name="Field_domain_customerNumber" xml:space="preserve"><value>Customer number at registrar</value></data>
   <data name="Field_email" xml:space="preserve"><value>Email</value></data>
   <data name="Field_emergencyContacts" xml:space="preserve"><value>Emergency contacts with provider</value></data>
@@ -649,6 +660,8 @@
   <data name="Field_idDocument_number" xml:space="preserve"><value>Document number</value></data>
   <data name="Field_includedInsurances" xml:space="preserve"><value>Included insurance</value></data>
   <data name="Field_industry" xml:space="preserve"><value>Industry</value></data>
+  <data name="Field_initialLogin" xml:space="preserve"><value>Initial login</value></data>
+  <data name="Field_installKind" xml:space="preserve"><value>Installed with</value></data>
   <data name="Field_installment" xml:space="preserve"><value>Instalment</value></data>
   <data name="Field_instructions" xml:space="preserve"><value>Instructions for survivors</value></data>
   <data name="Field_insuranceKind" xml:space="preserve"><value>Type</value></data>
@@ -699,6 +712,7 @@
   <data name="Field_owner" xml:space="preserve"><value>Owner</value></data>
   <data name="Field_owners" xml:space="preserve"><value>Owners and shares</value></data>
   <data name="Field_particulars" xml:space="preserve"><value>Special needs</value></data>
+  <data name="Field_passwordManager" xml:space="preserve"><value>Administrator login: password manager</value></data>
   <data name="Field_passwordManagerEntry" xml:space="preserve"><value>Entry in password manager</value></data>
   <data name="Field_paymentAccount" xml:space="preserve"><value>Payment account</value></data>
   <data name="Field_pensionInsuranceNumber" xml:space="preserve"><value>Pension insurance number</value></data>
@@ -712,6 +726,7 @@
   <data name="Field_poaBeyondDeath" xml:space="preserve"><value>Power of attorney beyond death</value></data>
   <data name="Field_policyNumber" xml:space="preserve"><value>Policy number</value></data>
   <data name="Field_policyholder" xml:space="preserve"><value>Policyholder</value></data>
+  <data name="Field_ports" xml:space="preserve"><value>Port</value></data>
   <data name="Field_powerOfAttorney" xml:space="preserve"><value>Power of attorney for</value></data>
   <data name="Field_premium" xml:space="preserve"><value>Premium</value></data>
   <data name="Field_product" xml:space="preserve"><value>Product</value></data>
@@ -721,6 +736,7 @@
   <data name="Field_propertyManager" xml:space="preserve"><value>Property manager</value></data>
   <data name="Field_provider" xml:space="preserve"><value>Provider</value></data>
   <data name="Field_providerWaitingPeriod" xml:space="preserve"><value>Provider waiting period</value></data>
+  <data name="Field_purpose" xml:space="preserve"><value>Purpose</value></data>
   <data name="Field_recipients" xml:space="preserve"><value>Recipients</value></data>
   <data name="Field_recordsLocation" xml:space="preserve"><value>Where the records are kept</value></data>
   <data name="Field_referenceAccount" xml:space="preserve"><value>Linked account</value></data>
@@ -733,9 +749,13 @@
   <data name="Field_rentIncome" xml:space="preserve"><value>Rent</value></data>
   <data name="Field_rented" xml:space="preserve"><value>Rented out</value></data>
   <data name="Field_responsible" xml:space="preserve"><value>Responsible</value></data>
+  <data name="Field_reverseProxy" xml:space="preserve"><value>Reverse proxy</value></data>
   <data name="Field_salaryAccount" xml:space="preserve"><value>Salary or pension account</value></data>
   <data name="Field_seedLocation" xml:space="preserve"><value>Where the seed phrase is kept</value></data>
+  <data name="Field_server" xml:space="preserve"><value>Server</value></data>
   <data name="Field_service" xml:space="preserve"><value>Service</value></data>
+  <data name="Field_serviceAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="Field_service_passwordManagerEntry" xml:space="preserve"><value>Administrator login: entry in password manager</value></data>
   <data name="Field_settlementAccount" xml:space="preserve"><value>Settlement account</value></data>
   <data name="Field_spareKey" xml:space="preserve"><value>Spare key</value></data>
   <data name="Field_specialTerminationOnDeath" xml:space="preserve"><value>Special termination right on death</value></data>
@@ -993,6 +1013,11 @@
   <data name="ObjectionTitle" xml:space="preserve"><value>Pause request</value></data>
   <data name="Open" xml:space="preserve"><value>Open</value></data>
   <data name="OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+  <data name="Option_accessKind_lan" xml:space="preserve"><value>Home network only</value></data>
+  <data name="Option_accessKind_other" xml:space="preserve"><value>Other</value></data>
+  <data name="Option_accessKind_portForwarding" xml:space="preserve"><value>Port forwarding</value></data>
+  <data name="Option_accessKind_reverseProxy" xml:space="preserve"><value>Reverse proxy</value></data>
+  <data name="Option_accessKind_vpn" xml:space="preserve"><value>VPN only</value></data>
   <data name="Option_accountKind_business" xml:space="preserve"><value>Business account</value></data>
   <data name="Option_accountKind_checking" xml:space="preserve"><value>Current account</value></data>
   <data name="Option_accountKind_fixedDeposit" xml:space="preserve"><value>Fixed-term deposit</value></data>
@@ -1112,6 +1137,12 @@
   <data name="Option_industry_retail" xml:space="preserve"><value>Retail</value></data>
   <data name="Option_industry_telecom" xml:space="preserve"><value>Telecommunications</value></data>
   <data name="Option_industry_utility" xml:space="preserve"><value>Utility</value></data>
+  <data name="Option_installKind_docker" xml:space="preserve"><value>Docker container without Compose</value></data>
+  <data name="Option_installKind_dockerCompose" xml:space="preserve"><value>Docker Compose</value></data>
+  <data name="Option_installKind_native" xml:space="preserve"><value>Installed directly</value></data>
+  <data name="Option_installKind_other" xml:space="preserve"><value>Other</value></data>
+  <data name="Option_installKind_package" xml:space="preserve"><value>Package / app store of the device</value></data>
+  <data name="Option_installKind_vm" xml:space="preserve"><value>Virtual machine</value></data>
   <data name="Option_insuranceKind_accident" xml:space="preserve"><value>Accident insurance</value></data>
   <data name="Option_insuranceKind_building" xml:space="preserve"><value>Buildings</value></data>
   <data name="Option_insuranceKind_car" xml:space="preserve"><value>Motor</value></data>
@@ -1520,6 +1551,7 @@ Your rights: You can ask for access, correction and deletion at any time. Please
   <data name="Type_profile" xml:space="preserve"><value>My details</value></data>
   <data name="Type_property" xml:space="preserve"><value>Property</value></data>
   <data name="Type_safeDeposit" xml:space="preserve"><value>Safe deposit box</value></data>
+  <data name="Type_service" xml:space="preserve"><value>Service</value></data>
   <data name="Type_task" xml:space="preserve"><value>Task</value></data>
   <data name="Type_taxes" xml:space="preserve"><value>Taxes</value></data>
   <data name="Type_vehicle" xml:space="preserve"><value>Vehicle</value></data>

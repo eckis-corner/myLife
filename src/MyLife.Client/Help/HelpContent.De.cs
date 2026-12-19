@@ -456,13 +456,16 @@ public static partial class HelpContent
                 [
                     "Fehlen in einem Bereich typische Einträge, zeigt er sie als Knöpfe an. Ein Klick legt den passenden Eintrag an.",
                     "Manche Felder verweisen auf einen anderen Eintrag, etwa der Kredit auf die Restschuldversicherung. Im Datenblatt führt ein Klick dorthin.",
+                    "**Firmen und Personen** wählst du aus „Kontakte & Firmen“, etwa Anbieter, Finanzamt, Kontoinhaber oder Halter. Bei Personen stehen auch die Namen aus **Über mich** in der Liste. Einen neuen Namen kannst du gleich **als Firma anlegen** oder **als Kontakt anlegen**; freier Text geht auch.",
+                    "Benennst du eine Firma, einen Kontakt oder ein Gerät um, ändert sich der Name in allen verknüpften Einträgen.",
                 ]),
 
-            new("bearbeiten-beenden", "Bearbeiten, beenden und löschen", Icons.Material.Outlined.EditNote,
+            new("bearbeiten-beenden", "Bearbeiten, duplizieren, beenden und löschen", Icons.Material.Outlined.EditNote,
                 "Alle",
                 "Ein Eintrag, den es nicht mehr gibt, etwa ein gekündigter Vertrag, lässt sich **beenden** statt löschen. Er bleibt dann für die Geschichte erhalten, steht aber nicht mehr unter **Aktuell**, sondern im **Archiv**.",
                 [
                     "Den Eintrag öffnen und **Bearbeiten** wählen, ändern, **Speichern**.",
+                    "Für einen ähnlichen Eintrag **Duplizieren** wählen: **Neu** öffnet sich mit allen Angaben. Anpassen und **Speichern**. Dokumente bleiben beim Original.",
                     "Zum Beenden **Weitere Aktionen** (drei Punkte) → **Beenden**. **Reaktivieren** holt ihn zurück.",
                     "Zum Löschen **Weitere Aktionen** → **Löschen**. Der Eintrag kommt mit seinen Dokumenten in den **Papierkorb**.",
                     "In der Liste eines Bereichs kannst du mit **Auswählen** mehrere Einträge auf einmal beenden, im Archiv reaktivieren oder löschen.",

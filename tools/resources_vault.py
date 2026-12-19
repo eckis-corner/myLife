@@ -15,6 +15,8 @@ TEXTS = {
     "Open": ("Öffnen", "Open"),
     "New": ("Neu", "New"),
     "Edit": ("Bearbeiten", "Edit"),
+    "Duplicate": ("Duplizieren", "Duplicate"),
+    "DuplicateHint": ("Kopie von „{0}“. Gespeichert wird sie erst mit „Speichern“; Dokumente werden nicht mitkopiert.", "Copy of “{0}”. It is only stored once you choose “Save”; documents are not copied."),
     "Save": ("Speichern", "Save"),
     "Saved": ("Gespeichert.", "Saved."),
     "Close": ("Schließen", "Close"),
@@ -103,11 +105,11 @@ TEXTS = {
         "Previously entered as text: “{0}”. Please choose a storage place or create one with the icon next to it.",
     ),
     # Firmen (myDocs 284)
-    "CompanyCreate": ("„{0}“ als Firma anlegen", "Create company “{0}”"),
-    "CompanyCreated": ("Firma „{0}“ angelegt.", "Company “{0}” created."),
+    "EntryCreate": ("„{0}“ als {1} anlegen", "Create “{0}” as {1}"),
+    "EntryCreated": ("{1} „{0}“ angelegt.", "{1} “{0}” created."),
     "CompanyNotLinked": (
         "Nicht mit einer Firma verknüpft. In der Liste „als Firma anlegen“ wählen, um sie unter „Kontakte & Firmen“ zu führen.",
-        "Not linked to a company. Choose “Create company” in the list to keep it in “Contacts & companies”.",
+        "Not linked to a company. Choose “Create … as Company” in the list to keep it in “Contacts & companies”.",
     ),
     "LocationNoneYet": (
         "Noch keine Ablageorte. Mit dem Symbol daneben legst du den ersten an.",

@@ -319,6 +319,24 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | --- | --- | --- |
 | 155 | Bereiche im Menü | Wie in myDocs (dort 302): Die Gruppe **Bereiche** in der Seitenleiste ist **alphabetisch** sortiert, nach dem Namen in der Sprache der Oberfläche (Umlaute wie im Wörterbuch). Übersicht, Freigaben, Export und Notfallordner behalten die Reihenfolge des Katalogs. |
 
+## Runde 33 (19.12.2026, Domain: Registrar als Firma)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 156 | Domain | Mit MyCommon 0.9.2 (myDocs 303) ist der **Registrar** ein Firmenfeld wie in 149: Auswahl aus „Kontakte & Firmen“, Neuanlage im Feld, Freitext bleibt möglich. Dazu kommt die **Auftrags-/Vertragsnummer**. Vorhandener Text bleibt stehen, bis man eine Firma wählt oder anlegt; aus myDocs kommt die Verknüpfung über den Abgleich. |
+
+## Runde 34 (19.12.2026, Einträge duplizieren)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 157 | Duplizieren | Wie in myDocs (dort 304): Neben **Bearbeiten** steht am geöffneten Eintrag **Duplizieren**; **Löschen** bleibt im Menü **Weitere Aktionen**. Es öffnet **Neu** (`/object/new/{Art}?copy={ID}`) mit allen Angaben des Formulars, auch Wunsch, Verknüpfungen und Wiedervorlage; gespeichert wird erst mit **Speichern**, **Abbrechen** führt zum Original zurück. Die Kopie ist aktiv, noch nicht geprüft und ohne Dokumente. Die Kopie eines Eintrags aus myDocs ist ein eigener Eintrag, den der Abgleich nicht anfasst. Das eigene Datenblatt lässt sich nicht duplizieren, weil es nur eines gibt. |
+
+## Runde 35 (19.12.2026, Auswahl aus Einträgen)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 158 | Auswahl aus Einträgen | Wie in myDocs (dort 306): Firmen, Personen, Ersatzschlüssel und das Zwei-Faktor-Gerät wählt man aus den Einträgen; der Name steht im Feld, die Verknüpfung getrennt wie in 143 und 149, damit Vertrauenspersonen den Namen auch ohne Freigabe des anderen Bereichs sehen. Bei Personen schlägt die Liste dazu die Namen aus dem eigenen Datenblatt und aus „Persönliche Daten“ vor. Verweise auf Kontakte nehmen auch Firmen. Neue Namen lassen sich als Firma, Kontakt oder Ablageort anlegen, freier Text bleibt möglich; vorhandener Text bleibt stehen. Umbenennungen ziehen bei jeder Art mit. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

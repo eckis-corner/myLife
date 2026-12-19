@@ -19,9 +19,9 @@
 
         <CatalogFields Type="Type" Values="Payload" Errors="Errors" Choices="Choices">
             <LocationField Context="place">
-                @if (place.Field.Type == MyCommon.Catalog.FieldType.Company)
+                @if (place.Field.Type is MyCommon.Catalog.FieldType.Company or MyCommon.Catalog.FieldType.Entry)
                 {
-                    <CompanyPicker Payload="Payload" Field="@place.Field" Label="@place.Label" Required="place.Required" Error="@place.Error"
+                    <EntryPicker Payload="Payload" Field="@place.Field" Label="@place.Label" Required="place.Required" Error="@place.Error"
                                    ErrorText="@place.ErrorText" HelperText="@place.HelperText" />
                 }
                 else

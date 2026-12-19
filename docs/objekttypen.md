@@ -28,6 +28,8 @@ Jede Information ist ein **Objekt** mit einem festen **Objekttyp**, zum Beispiel
 
 Felder in *kursiv* sind Auswahllisten. Felder, die nach einem Ablageort oder Aufbewahrungsort fragen, wählen aus der Tabelle „Ablageorte“ (Bereich 14, 143).
 
+Firmen, Personen, Ablageorte und Geräte wählt man in allen Typen aus den vorhandenen Einträgen; freier Text bleibt möglich (158). Felder für mehrere Personen sind Text.
+
 ### Bereich 0 – Über mich (41)
 
 | Objekttyp | Felder |
@@ -87,7 +89,7 @@ Felder in *kursiv* sind Auswahllisten. Felder, die nach einem Ablageort oder Auf
 | Objekttyp | Felder |
 | --- | --- |
 | Online-Konto | *Art* (E-Mail, Social Media, Cloud-Speicher, Messenger, Online-Shop, Bezahldienst, Gaming, Sonstiges), Dienst, Benutzername/Konto-ID (**kein Passwort**), Zugang im Passwortmanager unter …, 2FA-Gerät, *Nachlasskontakt beim Anbieter eingerichtet* (etwa Google-Kontoinaktivität, Apple Nachlasskontakt, Facebook Nachlasskontakt), **Wunsch: löschen / Gedenkzustand / übergeben an …** |
-| Domain | Domain, Registrar, Kundennummer, Ablauf, Wunsch |
+| Domain | Domain, Registrar (Firma), Kundennummer, Auftrags-/Vertragsnummer, Ablauf, Wunsch |
 | Krypto-Wallet | *Art* (Hardware-Wallet, Software-Wallet, Börsenkonto), Anbieter/Gerät, **Aufbewahrungsort der Seed-Phrase** (nur der Ort, **nie die Seed**), ungefährer Wert, Wunsch |
 | Gerät | *Art* (Smartphone, Laptop, Tablet, PC, NAS, Smart Home), Bezeichnung, Entsperrung über den Passwortmanager-Eintrag …, Wunsch (zurücksetzen / übergeben / Daten sichern) |
 

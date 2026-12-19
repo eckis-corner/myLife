@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using MudBlazor.Services;
 using MyCommon.Ui;
+using MudBlazor;
 using MyLife.Client.Export;
 using MyLife.Client.Export.Pdf;
 using MyLife.Client.Pages;
@@ -244,6 +245,64 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         page.WaitForAssertion(() => Assert.Equal("Patientenverfügung", page.Find("input[data-testid=object-title]").GetAttribute("value")));
     }
 
+    /// <summary>Duplizieren (Entscheidung 157): „Neu“ mit allen Angaben; die Kopie gehört nicht zu myDocs und ist nicht geprüft.</summary>
+    [Fact]
+    public async Task DuplicatingOpensNewWithAllDetails()
+    {
+        var registrar = await _browser.Vault.CreateAsync("company", new VaultPayload { Title = "Registrar GmbH" });
+        var payload = new VaultPayload
+        {
+            Title = "kopie-vorlage.de", Notes = "Notiz", ExpiresOn = new DateOnly(2027, 5, 1), ReviewedOn = new DateOnly(2026, 1, 1), Wish = "cancel",
+            MyDocs = new MyDocsLink { Id = Guid.NewGuid(), SyncedAt = DateTimeOffset.UtcNow },
+            Fields = { ["domainName"] = "kopie-vorlage.de", ["customerNumber"] = "K-1", ["contractNumber"] = "A-1" },
+        };
+        payload.SetLocation("registrar", registrar.Id, registrar.Title);
+        var source = await _browser.Vault.CreateAsync("domain", payload, ObjectStatus.Ended);
+        var navigation = Services.GetRequiredService<NavigationManager>();
+
+        var original = Render<ObjectPage>(p => p.Add(x => x.Id, source.Id));
+        original.WaitForAssertion(() => Assert.NotNull(original.Find("[data-testid=duplicate]")));
+        var target = original.Find("[data-testid=duplicate]").GetAttribute("href")!;
+        Assert.Equal($"object/new/domain?copy={source.Id}", target);
+
+        navigation.NavigateTo(target);
+        var page = Render<ObjectPage>(p => p.Add(x => x.TypeKey, "domain"));
+        page.WaitForAssertion(() => Assert.Contains("kopie-vorlage.de", page.Find("[data-testid=copy-of]").TextContent, StringComparison.Ordinal));
+        Assert.Equal("Registrar GmbH", page.Find("input[data-testid=field-registrar]").GetAttribute("value"));
+        Assert.Equal("A-1", page.Find("input[data-testid=field-contractNumber]").GetAttribute("value"));
+        page.ChangeWhenReady("input[data-testid=object-title]", "kopie-neu.de");
+        page.ClickWhenReady("[data-testid=save]");
+
+        await page.WaitForAssertionAsync(() => Assert.Contains(_browser.Vault.Current, i => i.Title == "kopie-neu.de"), TimeSpan.FromSeconds(10));
+        var copy = _browser.Vault.Current.Single(i => i.Title == "kopie-neu.de");
+        Assert.Equal((ObjectStatus.Active, "Notiz", "cancel", new DateOnly(2027, 5, 1)), (copy.Status, copy.Payload.Notes, copy.Payload.Wish, copy.Payload.ExpiresOn));
+        Assert.Equal((registrar.Id, "K-1"), (copy.Payload.Locations["registrar"], copy.Payload.Get("customerNumber")));
+        Assert.Null(copy.Payload.MyDocs);
+        Assert.Null(copy.Payload.ReviewedOn);
+        Assert.Equal("kopie-vorlage.de", _browser.Vault.Find(source.Id)!.Title);
+        Assert.NotNull(_browser.Vault.Find(source.Id)!.Payload.MyDocs);
+    }
+
+    /// <summary>Auswahl aus Einträgen (158): Das Zwei-Faktor-Gerät kommt aus den Geräten, der Name folgt einer Umbenennung.</summary>
+    [Fact]
+    public async Task ADeviceIsChosenFromTheEntriesAndFollowsARename()
+    {
+        var phone = await _browser.Vault.CreateAsync("device", new VaultPayload { Title = "Zweitfaktor-Handy", Fields = { ["deviceKind"] = "smartphone", ["deviceName"] = "Handy" } });
+        var popover = _popovers;
+        var page = Render<ObjectPage>(p => p.Add(x => x.TypeKey, "onlineAccount"));
+        page.WaitForElement("input[data-testid=field-twoFactorDevice]").Input("Zweitfaktor");
+        popover.WaitForAssertion(() => Assert.Single(popover.FindAll(".mud-list-item")));
+        Assert.StartsWith("Zweitfaktor-Handy", popover.Find(".mud-list-item").TextContent.Trim(), StringComparison.Ordinal);
+
+        var payload = new VaultPayload { Title = "Mailkonto Zweitfaktor", Fields = { ["onlineAccountKind"] = "email", ["service"] = "Mail" } };
+        payload.SetLocation("twoFactorDevice", phone.Id, phone.Title);
+        var account = await _browser.Vault.CreateAsync("onlineAccount", payload);
+        var renamed = phone.Payload.Clone();
+        renamed.Title = "Neues Handy";
+        await _browser.Vault.UpdateAsync(phone, renamed, phone.Status);
+        Assert.Equal("Neues Handy", _browser.Vault.Find(account.Id)!.Payload.Get("twoFactorDevice"));
+    }
+
     [Fact]
     public void NewObjectFormIsBuiltFromTheSchemaAndSaves()
     {
@@ -361,13 +420,13 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         Assert.DoesNotContain("beendet.de", Table("objects-table"), StringComparison.Ordinal);
 
         // Alles ankreuzen, dann filtern: Nur die sichtbare Zeile ist gemeint.
-        area.Find("input[data-testid=select-mode]").Change(true);
-        area.Find("[data-testid=objects-table] thead input[type=checkbox]").Change(true);
+        area.ChangeWhenReady("input[data-testid=select-mode]", true);
+        area.ChangeWhenReady("[data-testid=objects-table] thead input[type=checkbox]", true);
         area.WaitForAssertion(() => Assert.NotNull(area.Find("[data-testid=end-selected]")));
         area.Find("input[data-testid=area-filter]").Input("netcup");
         area.WaitForAssertion(() => Assert.DoesNotContain("aktuell-zwei.de", Table("objects-table"), StringComparison.Ordinal));
         Assert.Contains("1 ausgewählt", area.Find("[data-testid=selection-bar]").TextContent, StringComparison.Ordinal);
-        area.Find("[data-testid=end-selected]").Click();
+        area.ClickWhenReady("[data-testid=end-selected]");
         area.WaitForAssertion(() => Assert.Equal(ObjectStatus.Ended, _browser.Vault.Current.Single(i => i.Title == "aktuell-eins.de").Status));
         Assert.Equal(ObjectStatus.Active, _browser.Vault.Current.Single(i => i.Title == "aktuell-zwei.de").Status);
 
