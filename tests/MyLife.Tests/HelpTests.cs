@@ -112,7 +112,7 @@ public sealed partial class HelpTests : BunitContext
             .ToHashSet(StringComparer.Ordinal);
 
         var missing = HelpContent.All["de"].Guide.SelectMany(p => p.Topics)
-            .Where(t => t.Page is not null && !routes.Contains(t.Page == "./" ? string.Empty : t.Page))
+            .Where(t => t.Page is not null && !routes.Contains(t.Page == "./" ? string.Empty : t.Page.Split('?')[0]))
             .Select(t => $"{t.Id} → {t.Page}");
 
         Assert.Empty(missing);
@@ -287,7 +287,7 @@ public sealed partial class HelpTests : BunitContext
         Assert.False(help.IsDone("anmelden", 1));
     }
 
-    /// <summary>Angemeldet sieht man nur Module, die man ausführen kann; die Verwaltung also nur als Administrator.</summary>
+    /// <summary>Angemeldet sieht man nur Module, die man ausführen kann; die Einstellungen der Instanz also nur als Administrator.</summary>
     [Fact]
     public async Task ModulesFollowTheRole()
     {
@@ -344,7 +344,7 @@ public sealed partial class HelpTests : BunitContext
         }
     }
 
-    /// <summary>In der unteren, immer sichtbaren Leiste: Verwaltung, darunter Erste Schritte und Anleitung direkt über „Konto“.</summary>
+    /// <summary>In der unteren, immer sichtbaren Leiste: Einstellungen, darunter „Hilfe“ mit Tutorial und Anleitung, dann „Konto“, wie in myDocs.</summary>
     [Fact]
     public void HelpLinksSitDirectlyAboveAccount()
     {
@@ -356,9 +356,13 @@ public sealed partial class HelpTests : BunitContext
 
         var bottom = layout.Find(".mylife-nav-account");
         var items = bottom.QuerySelectorAll("[data-testid]").Select(e => e.GetAttribute("data-testid")).ToList();
-        Assert.Equal(["nav-admin", "nav-first-steps", "nav-guide", "nav-account"], items.Take(4));
-        Assert.Empty(layout.Find(".mylife-nav-main").QuerySelectorAll("[data-testid=nav-admin], [data-testid=nav-first-steps], [data-testid=nav-guide]"));
+        Assert.Equal(["nav-admin", "nav-help", "nav-tutorial", "nav-guide", "nav-not-in-vault", "nav-account", "nav-reminders"], items.Take(7));
+        Assert.Empty(layout.Find(".mylife-nav-main").QuerySelectorAll("[data-testid=nav-admin], [data-testid=nav-help], [data-testid=nav-guide], [data-testid=nav-mydocs]"));
         Assert.Equal("guide", layout.Find("[data-testid=nav-guide]").GetAttribute("href"));
+        Assert.Equal("admin", layout.Find("[data-testid=nav-admin]").GetAttribute("href"));
+        Assert.Equal("Einstellungen", layout.Find("[data-testid=nav-admin]").TextContent.Trim());
+        Assert.Equal("myDocs", layout.Find("[data-testid=nav-account] [data-testid=nav-mydocs]").TextContent.Trim());
+        Assert.Contains("Kontakte & Firmen", layout.Find(".mylife-nav-main").TextContent, StringComparison.Ordinal);
     }
 
     /// <summary>„Konto“ in der Seitenleiste endet mit „Abmelden“; das führt zur Anmeldeseite.</summary>

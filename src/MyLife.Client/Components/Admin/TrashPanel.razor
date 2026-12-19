@@ -1,5 +1,3 @@
-@page "/trash"
-@attribute [Authorize]
 @inherits VaultPageBase
 @using System.Globalization
 @inject IStringLocalizer<SharedResource> L
@@ -7,11 +5,9 @@
 @inject ISnackbar Snackbar
 @inject NavigationManager Navigation
 
-<PageTitle>@L["AppName"] – @L["NavTrash"]</PageTitle>
-<WindowHelp Title="@L["NavTrash"]" Topics="papierkorb" />
+@* Reiter „Papierkorb“ der Einstellungen. *@
 
 <MudStack Spacing="3">
-    <MudText Typo="Typo.h4" HtmlTag="h1">@L["NavTrash"]</MudText>
     <MudText Typo="Typo.body2" Class="mylife-muted">@L["TrashText", VaultLimits.TrashDays]</MudText>
 
     @if (Loading)

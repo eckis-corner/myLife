@@ -111,7 +111,7 @@ Jede Anforderung aus `PROMPT.md` mit der Stelle, die sie abdeckt. ⚠ = offen od
 | Blazor + MudBlazor, .NET, PostgreSQL, Skill-Konventionen | M0; Abweichungen in entscheidungen.md |
 | WebAssembly statt Blazor Server, begründet; Krypto-Bibliothek begründet | Architektur 3 |
 | Docker Compose mit App, DB, Reverse Proxy | M0; ⚠ Proxy ist der vorhandene Nginx Proxy Manager (3) |
-| Anleitung Installation, Updates, Backups | M0 (Installation), M3.5; dazu Erste Schritte und Anleitung in der App (139, 148) |
+| Anleitung Installation, Updates, Backups | M0 (Installation), M3.5; dazu Tutorial und Anleitung in der App (139, 148, 150) |
 | SMTP konfigurierbar, Dead-Man's-Switch als Hintergrunddienst | M2.1, M2.4 |
 | Responsive Web-App, keine native App | M0 Layout, Foto-Upload mobil |
 | Ein Hauptnutzer, wenige Vertrauenspersonen, keine Registrierung, Einladung | ⚠ geändert durch 34: mehrere Nutzer mit eigenem Tresor, Admin, nur Einladung |

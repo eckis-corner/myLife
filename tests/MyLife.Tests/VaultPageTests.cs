@@ -391,7 +391,7 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         var item = await _browser.Vault.CreateAsync("otherWish", new VaultPayload { Title = "Baum pflanzen", Fields = { ["wishText"] = "Eine Linde." } });
         await _browser.Vault.DeleteAsync(item.Id);
 
-        var page = Render<Trash>();
+        var page = Render<MyLife.Client.Components.Admin.TrashPanel>();
         page.WaitForAssertion(() => Assert.Contains("Baum pflanzen", page.Find("[data-testid=trash-table]").TextContent, StringComparison.Ordinal));
         page.FindAll("[data-testid=restore]")[0].Click();
         page.WaitForAssertion(() => Assert.False(_browser.Vault.Find(item.Id)!.IsDeleted));

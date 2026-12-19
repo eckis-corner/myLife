@@ -2,7 +2,7 @@
 window.myLife = {
     getStoredCulture: () => window.localStorage.getItem("mylife.culture"),
     setStoredCulture: (culture) => window.localStorage.setItem("mylife.culture", culture),
-    // Hilfefenster: Ansicht und Fortschritt der Ersten Schritte, je Konto, nur in diesem Browser.
+    // Hilfefenster: Ansicht und Fortschritt des Tutorials, je Konto, nur in diesem Browser.
     getHelpState: (user) => window.localStorage.getItem("mylife.help." + user),
     setHelpState: (user, state) => window.localStorage.setItem("mylife.help." + user, state),
     hasRoomForHelp: () => window.matchMedia("(min-width: 960px)").matches,

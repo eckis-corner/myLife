@@ -24,7 +24,7 @@ an administrator has unlocked your myLife account. You can sign in again.</value
 the daily myLife backup failed:
 {error}
 
-Please check “Backup” in the administration and the container log. myLife keeps trying; this email is sent at most once a day.</value></data>
+Please check “Backup” in the settings and the container log. myLife keeps trying; this email is sent at most once a day.</value></data>
   <data name="Mail_backup-failed_subject" xml:space="preserve"><value>myLife: The backup failed</value></data>
   <data name="Mail_deletion-request_body" xml:space="preserve"><value>Hello {name},
 
@@ -91,7 +91,7 @@ something is due on myLife:
 Sign in; the overview shows what it is about:
 {link}
 
-This email deliberately contains no details. You can adjust reminders under “Reminders” after signing in.</value></data>
+This email deliberately contains no details. You can adjust reminders under “Account → Notifications” after signing in.</value></data>
   <data name="Mail_reminder_dates" xml:space="preserve"><value>An expiry date or a follow-up is coming up.</value></data>
   <data name="Mail_reminder_review" xml:space="preserve"><value>{count} areas have not been reviewed for more than {months} months.</value></data>
   <data name="Mail_reminder_subject" xml:space="preserve"><value>myLife: Time to look at your emergency folder</value></data>

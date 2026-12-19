@@ -2,7 +2,7 @@ using MudBlazor;
 
 namespace MyLife.Client.Help;
 
-/// <summary>Erste Schritte und Anleitung auf Englisch (britisches Englisch, wie die übrige Oberfläche).</summary>
+/// <summary>Tutorial und Anleitung auf Englisch (britisches Englisch, wie die übrige Oberfläche).</summary>
 public static partial class HelpContent
 {
     private static HelpTexts English() => new(EnglishTutorial(), EnglishGuide());
@@ -35,9 +35,9 @@ public static partial class HelpContent
                     | Emergency access | Life sign, deadlines, requests |
                     | Reading mode | What others have left you for an emergency |
                     | Export & print | Emergency folder as PDF, backup, emergency package |
-                    | Administration | Activity log and trash; for administrators also settings and users |
-                    | First steps, Guide | This help |
-                    | Account | Reminders, security, details, sign out |
+                    | Settings | Log and trash; for administrators also the whole instance and the users |
+                    | Help | Tutorial, guide and what does not belong in myLife |
+                    | Account | Notifications, security, details, myDocs, sign out |
 
                     > Encryption and decryption happen only in your browser. The server stores nothing but data it cannot read itself.
                     """),
@@ -47,7 +47,7 @@ public static partial class HelpContent
                     """, StepCheck.HelpOpened),
                 new("The whole guide",
                     """
-                    Click **Guide** at the bottom of the sidebar. It holds every procedure for reference, with a search. You can return to these modules at any time under **First steps**.
+                    Click **Help → Guide** at the bottom of the sidebar. It holds every procedure for reference, with a search. You can return to these modules at any time under **Help → Tutorial**.
                     """, StepCheck.PageOpened, "guide"),
             ],
             ["anmelden", "gehoert-nicht-hinein"]),
@@ -65,7 +65,7 @@ public static partial class HelpContent
                     """),
                 new("The first person (administrator)",
                     """
-                    1. The instance is installed (see the guide, part “Administration”). On the first visit the **setup wizard** starts.
+                    1. The instance is installed (see the guide, part “Settings”). On the first visit the **setup wizard** starts.
                     2. Enter the **setup code** from the container log.
                     3. Enter your name and email address, choose a **master password**, print the **recovery kit** and type in a few words to check, then set up the authenticator app.
                     4. **Create vault**: your browser generates the keys, which takes a few seconds.
@@ -140,7 +140,7 @@ public static partial class HelpContent
                     """, StepCheck.PageOpened, ""),
                 new("Setting up reminders",
                     """
-                    Under **Account → Reminders** you decide how often you want to review the areas (default: every 6 months) and how many days before an expiry date myLife reminds you (default: 60 days). The emails contain no details; you see what is due after signing in.
+                    Under **Account → Notifications** you decide how often you want to review the areas (default: every 6 months) and how many days before an expiry date myLife reminds you (default: 60 days). The emails contain no details; you see what is due after signing in.
                     """, StepCheck.PageOpened, "account/reminders"),
                 new("Finding things",
                     """
@@ -312,11 +312,11 @@ public static partial class HelpContent
             [
                 new("After setup",
                     """
-                    1. **Administration → Settings → General**: enter the **address of this instance**, for example `https://mylife.example.org`. It appears in the links in emails.
+                    1. **Settings → General**: enter the **address of this instance**, for example `https://mylife.example.org`. It appears in the links in emails.
                     2. Tab **Email**: enter the SMTP server and choose **Save and send test email**. Without email no emergency access deadlines run and no reminders are sent.
                     3. Tab **Backup**: check that the daily backup is set up.
                     4. Appoint a **second administrator**. The trusted persons cannot jointly delete the vault of the only administrator.
-                    """, StepCheck.PageOpened, "admin/settings"),
+                    """, StepCheck.PageOpened, "admin"),
                 new("Regularly, about once a month",
                     """
                     - The last backup is from today or yesterday, without errors.
@@ -476,11 +476,11 @@ public static partial class HelpContent
                 "Everyone",
                 "Deleted entries and documents stay in the trash for 30 days and are then removed permanently.",
                 [
-                    "Open **Administration → Trash**.",
+                    "Open **Settings → Trash**.",
                     "For the entry choose **Restore**, or **Delete permanently** if it should disappear right away.",
                 ],
                 [],
-                "trash", "Trash"),
+                "admin?tab=trash", "Trash"),
 
             new("dokumente", "Adding documents", Icons.Material.Outlined.AttachFile,
                 "Everyone",
@@ -535,6 +535,23 @@ public static partial class HelpContent
                 [],
                 "account/profile", "Details"),
 
+            new("mydocs", "Taking over entries from myDocs", Icons.Material.Outlined.Sync,
+                "Everyone with an account in myDocs",
+                "myDocs keeps your records for everyday use. myLife fetches from there what is needed in an emergency and encrypts it in your browser. It only works in this direction: myLife changes nothing in myDocs.",
+                [
+                    "In myDocs choose **Account → myLife → Connect to myLife** and then **Open in myLife**. Confirm the connection here.",
+                    "Or open **Account → myDocs** and paste the address and token from myDocs by hand.",
+                    "Review the changes: new and changed entries, documents and whatever is no longer in myDocs.",
+                    "Choose **Encrypt and apply**. For entries that no longer exist in myDocs, first decide whether they stay as your own entry or go to the trash.",
+                ],
+                [
+                    "Title, fields, storage places, companies and expiry date of these entries can only be changed in myDocs; you add wishes, notes, links and follow-ups here.",
+                    "Contacts, companies and storage places your entries refer to come along, even if someone else is responsible for them in myDocs.",
+                    "Documents only come along if they are marked in myDocs with **Copy to myLife**, and only up to 25 MB.",
+                    "When you open the overview, myLife checks once per session for changes. Nothing is taken over without your confirmation.",
+                ],
+                "mydocs", "myDocs"),
+
             new("gehoert-nicht-hinein", "What does not belong in it", Icons.Material.Outlined.Block,
                 "Everyone",
                 "myLife tells your family **what exists and where it is**. Credentials that give someone instant access to money do not belong in it.",
@@ -571,7 +588,7 @@ public static partial class HelpContent
                 "Everyone",
                 "myLife reminds you by email when areas are due for review, before something expires and when a follow-up is due.",
                 [
-                    "Open **Account → Reminders**.",
+                    "Open **Account → Notifications**.",
                     "Set **Review areas every** … months. 0 switches this reminder off; the default is 6 months.",
                     "Set **Remind before an expiry date** … days, between 7 and 365; the default is 60 days.",
                     "Switch **Reminders by email** on or off and **Save**.",
@@ -580,7 +597,7 @@ public static partial class HelpContent
                     "Every entry has an expiry date under **For all entries**; for ID documents and cards it is called “Valid until”.",
                     "Of your entries, the server only knows the next date, not what it belongs to. That is why the email contains no details.",
                 ],
-                "account/reminders", "Reminders"),
+                "account/reminders", "Notifications"),
 
             new("wiedervorlage", "Follow-ups", Icons.Material.Outlined.EventRepeat,
                 "Everyone",
@@ -624,13 +641,13 @@ public static partial class HelpContent
                 "Everyone",
                 "The **activity log** shows who did what in your vault and when: sign-ins, changes, exports, releases and every access by trusted persons.",
                 [
-                    "Open **Administration → Activity log**.",
+                    "Open **Settings → Log**.",
                     "Entries are sorted by time; your browser adds the titles.",
                 ],
                 [
                     "The log contains no content and only shortened IP addresses.",
                 ],
-                "account/audit", "Activity log"),
+                "admin?tab=audit", "Log"),
         ]),
 
         new("familie", "Family and trusted persons",
@@ -700,7 +717,7 @@ public static partial class HelpContent
 
             new("sofort-teilen", "Share now", Icons.Material.Outlined.FolderShared,
                 "Everyone",
-                "Some things your family should know today, such as important contacts. With **Share now** the person can read an area straight away but cannot change anything.",
+                "Some things your family should know today, such as the contacts and companies. With **Share now** the person can read an area straight away but cannot change anything.",
                 [
                     "Open **Trusted persons** and click the person.",
                     "Tick **Share now** for the area and **Save and encrypt**.",
@@ -922,7 +939,7 @@ public static partial class HelpContent
                 ]),
         ]),
 
-        new(AdministrationPart, "Administration",
+        new(AdministrationPart, "Settings",
             "For administrators: installation, email, deadlines, backup, users and updates.",
         [
             new("installation", "Installing myLife", Icons.Material.Outlined.Dns,
@@ -944,7 +961,7 @@ public static partial class HelpContent
                 "Administrators",
                 "myLife sends emails for invitations, life signs, reminders and emergency access. **Without email, emergency access deadlines do not run on.**",
                 [
-                    "Open **Administration → Settings**.",
+                    "Open **Settings**.",
                     "Tab **General**: enter the **address of this instance**, for example `https://mylife.example.org`.",
                     "Tab **Email**: SMTP server, port, encryption (STARTTLS usually on 587, SSL/TLS usually on 465), username, password, sender address and sender name.",
                     "**Save and send test email**. The test email goes to your own address; any error appears immediately.",
@@ -954,13 +971,13 @@ public static partial class HelpContent
                     "**Queue** shows waiting and abandoned emails; **Retry now** gives them a push.",
                     "Stored passwords appear as “stored”. Leaving the field empty keeps the stored value.",
                 ],
-                "admin/settings", "Settings"),
+                "admin?tab=mail", "Settings"),
 
             new("fristen-grenzen", "Setting deadlines and sign-out time", Icons.Material.Outlined.Tune,
                 "Administrators",
                 "You set defaults and limits for emergency access. Every user chooses their own values within these limits; you cannot force shorter deadlines.",
                 [
-                    "Open **Administration → Settings → Deadlines**.",
+                    "Open **Settings → Deadlines**.",
                     "For **Life sign**, **Waiting period** and **Waiting period after a request**, set **Minimum**, **Default** and **Maximum**.",
                     "Under **Reminders (days after expiry)**, enter the stages in ascending order, separated by commas, for example `3, 7, 14`.",
                     "On the **General** tab, set the **automatic sign-out** in minutes and the **log retention**.",
@@ -972,7 +989,7 @@ public static partial class HelpContent
                 "Administrators, whoever runs the instance",
                 "If `MYLIFE_BACKUP_KEY` is set, myLife stores an encrypted backup in the `backup` folder every day: database, key ring and, if you wish, the documents.",
                 [
-                    "Open **Administration → Settings → Backup**.",
+                    "Open **Settings → Backup**.",
                     "Check the last backup, the next run and any error. **Back up now** creates one immediately.",
                     "Set the time, the number of daily, weekly and monthly backups to keep, and **Include documents in every backup**.",
                     "To restore, stop the project and run `docker compose run --rm app restore /data/backup/<file>.mlbak --confirm` via SSH.",
@@ -982,13 +999,13 @@ public static partial class HelpContent
                     "The backups also belong in a second place, for example with Hyper Backup.",
                     "If a backup fails, the administrators get an email.",
                 ],
-                "admin/settings", "Settings"),
+                "admin?tab=backup", "Settings"),
 
             new("benutzer", "Managing users", Icons.Material.Outlined.People,
                 "Administrators",
                 "**Users** shows all accounts with names, addresses and sign-in details, but no vault contents. Every action is logged and the person concerned gets an email.",
                 [
-                    "Open **Administration → Users**.",
+                    "Open **Settings → Users**.",
                     "Under **Actions** for each account: **Lock** and **Unlock**, **Reset two-factor sign-in**, **Make administrator** or **Remove administrator rights**, **Request deletion**.",
                     "Under **Open invitations**, withdraw invitations.",
                 ],
@@ -996,17 +1013,17 @@ public static partial class HelpContent
                     "Only reset two-factor sign-in if you are sure it really is the person.",
                     "Deletion only happens once the person confirms the link in the email themselves.",
                     "There must always be at least one active administrator. Two are better.",
-                    "The **System log** under **Administration** shows administrative actions and system events.",
+                    "The **System log** under **Settings** shows administrative actions and system events.",
                 ],
-                "admin/users", "Users"),
+                "admin?tab=users", "Users"),
 
             new("update", "Installing updates", Icons.Material.Outlined.SystemUpdateAlt,
                 "Whoever runs the instance",
                 "Updates come as a new image. Database migrations run automatically on start-up.",
                 [
-                    "Under **Administration → Settings → Backup**, choose **Back up now**.",
+                    "Under **Settings → Backup**, choose **Back up now**.",
                     "Stop the project, update the image and start the project again, or via SSH run `docker compose pull` and `docker compose up -d`.",
-                    "Sign in briefly and check under **Administration** that email and backup show no errors.",
+                    "Sign in briefly and check under **Settings** that email and backup show no errors.",
                 ],
                 [
                     "With a fixed version in `MYLIFE_VERSION`, an update only comes when you change the number.",

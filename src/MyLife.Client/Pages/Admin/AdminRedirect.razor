@@ -1,0 +1,24 @@
+@page "/admin/settings"
+@page "/admin/users"
+@page "/admin/audit"
+@page "/account/audit"
+@page "/trash"
+@attribute [Authorize]
+@inject NavigationManager Navigation
+
+@* Die Punkte der Einstellungen sind Reiter einer Seite; alte Links, Lesezeichen und Links aus Mails landen im passenden Reiter. *@
+
+@code {
+    protected override void OnInitialized()
+    {
+        var tab = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].TrimEnd('/') switch
+        {
+            "admin/settings" => AdminPage.TabGeneral,
+            "admin/users" => AdminPage.TabUsers,
+            "admin/audit" => AdminPage.TabSystemAudit,
+            "account/audit" => AdminPage.TabAudit,
+            _ => AdminPage.TabTrash,
+        };
+        Navigation.NavigateTo($"admin?tab={tab}", replace: true);
+    }
+}

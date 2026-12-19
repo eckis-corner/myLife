@@ -2,7 +2,7 @@ using MudBlazor;
 
 namespace MyLife.Client.Help;
 
-/// <summary>Erste Schritte und Anleitung auf Deutsch.</summary>
+/// <summary>Tutorial und Anleitung auf Deutsch.</summary>
 public static partial class HelpContent
 {
     private static HelpTexts German() => new(GermanTutorial(), GermanGuide());
@@ -35,9 +35,9 @@ public static partial class HelpContent
                     | Notfallzugang | Lebenszeichen, Fristen, Anträge |
                     | Lesemodus | Was andere dir für den Ernstfall hinterlassen haben |
                     | Export & Druck | Notfallordner als PDF, Datensicherung, Notfallpaket |
-                    | Verwaltung | Protokoll und Papierkorb; für Administratoren auch Einstellungen und Benutzer |
-                    | Erste Schritte, Anleitung | Diese Hilfe |
-                    | Konto | Erinnerungen, Sicherheit, Details, Abmelden |
+                    | Einstellungen | Protokoll und Papierkorb; für Administratoren auch die ganze Instanz und die Benutzer |
+                    | Hilfe | Tutorial, Anleitung und was nicht in myLife gehört |
+                    | Konto | Benachrichtigungen, Sicherheit, Details, myDocs, Abmelden |
 
                     > Verschlüsselt und entschlüsselt wird ausschließlich in deinem Browser. Der Server speichert nur Daten, die er selbst nicht lesen kann.
                     """),
@@ -47,7 +47,7 @@ public static partial class HelpContent
                     """, StepCheck.HelpOpened),
                 new("Die ganze Anleitung",
                     """
-                    Klicke unten in der Seitenleiste auf **Anleitung**. Dort stehen alle Abläufe zum Nachschlagen, mit Suche. Diese Module findest du jederzeit wieder unter **Erste Schritte**.
+                    Klicke unten in der Seitenleiste auf **Hilfe → Anleitung**. Dort stehen alle Abläufe zum Nachschlagen, mit Suche. Diese Module findest du jederzeit wieder unter **Hilfe → Tutorial**.
                     """, StepCheck.PageOpened, "guide"),
             ],
             ["anmelden", "gehoert-nicht-hinein"]),
@@ -65,7 +65,7 @@ public static partial class HelpContent
                     """),
                 new("Die erste Person (Administrator)",
                     """
-                    1. Die Instanz ist installiert (siehe Anleitung, Teil „Verwaltung“). Beim ersten Aufruf startet der **Einrichtungsassistent**.
+                    1. Die Instanz ist installiert (siehe Anleitung, Teil „Einstellungen“). Beim ersten Aufruf startet der **Einrichtungsassistent**.
                     2. Den **Einrichtungscode** aus dem Protokoll des Containers eingeben.
                     3. Name und E-Mail-Adresse angeben, ein **Master-Passwort** wählen, das **Wiederherstellungs-Kit** drucken und zur Kontrolle einige Wörter eingeben, die Authenticator-App einrichten.
                     4. **Tresor anlegen**: Dein Browser erzeugt die Schlüssel, das dauert einige Sekunden.
@@ -140,7 +140,7 @@ public static partial class HelpContent
                     """, StepCheck.PageOpened, ""),
                 new("Erinnerungen einstellen",
                     """
-                    Unter **Konto → Erinnerungen** legst du fest, wie oft du die Bereiche prüfen willst (Standard: alle 6 Monate) und wie viele Tage vor einem Ablaufdatum myLife dich erinnert (Standard: 60 Tage). Die Mails nennen keine Einzelheiten; was ansteht, siehst du nach der Anmeldung.
+                    Unter **Konto → Benachrichtigungen** legst du fest, wie oft du die Bereiche prüfen willst (Standard: alle 6 Monate) und wie viele Tage vor einem Ablaufdatum myLife dich erinnert (Standard: 60 Tage). Die Mails nennen keine Einzelheiten; was ansteht, siehst du nach der Anmeldung.
                     """, StepCheck.PageOpened, "account/reminders"),
                 new("Finden",
                     """
@@ -312,11 +312,11 @@ public static partial class HelpContent
             [
                 new("Nach der Einrichtung",
                     """
-                    1. **Verwaltung → Einstellungen → Allgemein**: die **Adresse der Instanz** eintragen, etwa `https://mylife.example.org`. Sie steht in den Links der Mails.
+                    1. **Einstellungen → Allgemein**: die **Adresse der Instanz** eintragen, etwa `https://mylife.example.org`. Sie steht in den Links der Mails.
                     2. Reiter **E-Mail**: SMTP-Server eintragen und **Speichern und Testmail senden**. Ohne Mailversand laufen keine Fristen des Notfallzugangs, und es kommen keine Erinnerungen.
                     3. Reiter **Sicherung**: prüfen, dass die tägliche Sicherung eingerichtet ist.
                     4. Einen **zweiten Administrator** ernennen. Den Tresor des einzigen Administrators können die Vertrauenspersonen nicht gemeinsam löschen.
-                    """, StepCheck.PageOpened, "admin/settings"),
+                    """, StepCheck.PageOpened, "admin"),
                 new("Regelmäßig, etwa einmal im Monat",
                     """
                     - Die letzte Sicherung ist von heute oder gestern, ohne Fehler.
@@ -476,11 +476,11 @@ public static partial class HelpContent
                 "Alle",
                 "Gelöschte Einträge und Dokumente bleiben 30 Tage im Papierkorb und werden dann endgültig entfernt.",
                 [
-                    "**Verwaltung → Papierkorb** öffnen.",
+                    "**Einstellungen → Papierkorb** öffnen.",
                     "Beim Eintrag **Wiederherstellen** wählen, oder **Endgültig löschen**, wenn er sofort verschwinden soll.",
                 ],
                 [],
-                "trash", "Papierkorb"),
+                "admin?tab=trash", "Papierkorb"),
 
             new("dokumente", "Dokumente hinzufügen", Icons.Material.Outlined.AttachFile,
                 "Alle",
@@ -535,6 +535,23 @@ public static partial class HelpContent
                 [],
                 "account/profile", "Details"),
 
+            new("mydocs", "Einträge aus myDocs übernehmen", Icons.Material.Outlined.Sync,
+                "Alle mit einem Konto in myDocs",
+                "myDocs führt die Unterlagen im Alltag. myLife holt sich von dort, was im Ernstfall gebraucht wird, und verschlüsselt es in deinem Browser. Es geht nur in diese Richtung: In myDocs ändert myLife nichts.",
+                [
+                    "In myDocs **Konto → myLife → Mit myLife verbinden** und dann **In myLife öffnen** wählen. Hier die Verbindung bestätigen.",
+                    "Oder **Konto → myDocs** öffnen und Adresse und Token aus myDocs von Hand einfügen.",
+                    "Die Änderungen ansehen: neue und geänderte Einträge, Dokumente und was nicht mehr in myDocs steht.",
+                    "**Verschlüsselt übernehmen**. Bei Einträgen, die es in myDocs nicht mehr gibt, wählst du vorher, ob sie als eigener Eintrag bleiben oder in den Papierkorb kommen.",
+                ],
+                [
+                    "Titel, Felder, Ablageorte, Firmen und Ablaufdatum übernommener Einträge änderst du nur in myDocs; Wunsch, Notizen, Verknüpfungen und Wiedervorlage ergänzt du hier.",
+                    "Kontakte, Firmen und Ablageorte, auf die deine Einträge verweisen, kommen mit, auch wenn in myDocs jemand anderes für sie zuständig ist.",
+                    "Dokumente kommen nur mit, wenn sie in myDocs mit **Nach myLife übernehmen** markiert sind, und nur bis 25 MB.",
+                    "Beim Öffnen der Übersicht prüft myLife einmal je Sitzung, ob es Änderungen gibt. Übernommen wird nur nach deiner Bestätigung.",
+                ],
+                "mydocs", "myDocs"),
+
             new("gehoert-nicht-hinein", "Was nicht hineingehört", Icons.Material.Outlined.Block,
                 "Alle",
                 "myLife sagt deiner Familie, **was es gibt und wo es liegt**. Zugangsdaten, mit denen jemand sofort an Geld kommt, gehören nicht hinein.",
@@ -571,7 +588,7 @@ public static partial class HelpContent
                 "Alle",
                 "myLife erinnert dich per Mail, wenn Bereiche wieder geprüft werden sollten, bevor etwas abläuft und wenn eine Wiedervorlage ansteht.",
                 [
-                    "**Konto → Erinnerungen** öffnen.",
+                    "**Konto → Benachrichtigungen** öffnen.",
                     "**Bereiche prüfen alle** … Monate festlegen. 0 schaltet diese Erinnerung aus; Standard sind 6 Monate.",
                     "**Vor einem Ablaufdatum erinnern** … Tage festlegen, zwischen 7 und 365; Standard sind 60 Tage.",
                     "**Erinnerungen per Mail** ein- oder ausschalten und **Speichern**.",
@@ -580,7 +597,7 @@ public static partial class HelpContent
                     "Ein Ablaufdatum hat jeder Eintrag unter **Für alle Einträge**; bei Ausweisen und Karten heißt es „Gültig bis“.",
                     "Der Server kennt von deinen Einträgen nur den nächsten Termin, nicht wozu er gehört. Die Mail nennt deshalb keine Einzelheiten.",
                 ],
-                "account/reminders", "Erinnerungen"),
+                "account/reminders", "Benachrichtigungen"),
 
             new("wiedervorlage", "Wiedervorlage", Icons.Material.Outlined.EventRepeat,
                 "Alle",
@@ -624,13 +641,13 @@ public static partial class HelpContent
                 "Alle",
                 "Das **Protokoll** zeigt, wer wann was in deinem Tresor getan hat: Anmeldungen, Änderungen, Exporte, Freigaben und jeden Abruf durch Vertrauenspersonen.",
                 [
-                    "**Verwaltung → Protokoll** öffnen.",
+                    "**Einstellungen → Protokoll** öffnen.",
                     "Die Einträge sind nach Zeit sortiert; Titel ergänzt dein Browser.",
                 ],
                 [
                     "Das Protokoll enthält keine Inhalte und nur gekürzte IP-Adressen.",
                 ],
-                "account/audit", "Protokoll"),
+                "admin?tab=audit", "Protokoll"),
         ]),
 
         new("familie", "Familie und Vertrauenspersonen",
@@ -700,7 +717,7 @@ public static partial class HelpContent
 
             new("sofort-teilen", "Sofort teilen", Icons.Material.Outlined.FolderShared,
                 "Alle",
-                "Manches soll die Familie schon heute wissen, etwa wichtige Kontakte. Mit **Sofort teilen** kann die Person einen Bereich ab sofort lesen, aber nichts ändern.",
+                "Manches soll die Familie schon heute wissen, etwa die Kontakte und Firmen. Mit **Sofort teilen** kann die Person einen Bereich ab sofort lesen, aber nichts ändern.",
                 [
                     "**Vertrauenspersonen** öffnen und die Person anklicken.",
                     "Beim Bereich **Sofort teilen** ankreuzen und **Speichern und verschlüsseln**.",
@@ -922,7 +939,7 @@ public static partial class HelpContent
                 ]),
         ]),
 
-        new(AdministrationPart, "Verwaltung",
+        new(AdministrationPart, "Einstellungen",
             "Für Administratoren: Installation, Mailversand, Fristen, Sicherung, Benutzer und Updates.",
         [
             new("installation", "myLife installieren", Icons.Material.Outlined.Dns,
@@ -944,7 +961,7 @@ public static partial class HelpContent
                 "Administratoren",
                 "myLife verschickt Mails für Einladungen, Lebenszeichen, Erinnerungen und den Notfallzugang. **Ohne Mailversand laufen die Fristen des Notfallzugangs nicht weiter.**",
                 [
-                    "**Verwaltung → Einstellungen** öffnen.",
+                    "**Einstellungen** öffnen.",
                     "Reiter **Allgemein**: **Adresse der Instanz** eintragen, etwa `https://mylife.example.org`.",
                     "Reiter **E-Mail**: SMTP-Server, Port, Verschlüsselung (STARTTLS meist auf 587, SSL/TLS meist auf 465), Benutzername, Passwort, Absenderadresse und Absendername.",
                     "**Speichern und Testmail senden**. Die Testmail geht an deine eigene Adresse; ein Fehler erscheint sofort.",
@@ -954,13 +971,13 @@ public static partial class HelpContent
                     "Unter **Warteschlange** siehst du wartende und aufgegebene Mails und kannst mit **Jetzt erneut versuchen** nachhelfen.",
                     "Gespeicherte Passwörter erscheinen als „hinterlegt“. Leer lassen behält den hinterlegten Wert.",
                 ],
-                "admin/settings", "Einstellungen"),
+                "admin?tab=mail", "Einstellungen"),
 
             new("fristen-grenzen", "Fristen und Abmeldezeit festlegen", Icons.Material.Outlined.Tune,
                 "Administratoren",
                 "Du gibst Standardwerte und Grenzen für den Notfallzugang vor. Jeder Nutzer wählt seine eigenen Werte innerhalb dieser Grenzen; kürzere Fristen kannst du nicht erzwingen.",
                 [
-                    "**Verwaltung → Einstellungen → Fristen** öffnen.",
+                    "**Einstellungen → Fristen** öffnen.",
                     "Für **Lebenszeichen**, **Wartezeit** und **Frist bei einem Antrag** je **Mindestens**, **Standard** und **Höchstens** festlegen.",
                     "Unter **Erinnerungen (Tage nach Ablauf)** die Stufen eintragen, aufsteigend und durch Komma getrennt, etwa `3, 7, 14`.",
                     "Im Reiter **Allgemein** die **Automatische Abmeldung** in Minuten und die **Aufbewahrung des Protokolls** einstellen.",
@@ -972,7 +989,7 @@ public static partial class HelpContent
                 "Administratoren, Betreiber",
                 "Ist `MYLIFE_BACKUP_KEY` gesetzt, legt myLife jeden Tag eine verschlüsselte Sicherung im Ordner `backup` ab: Datenbank, Schlüsselring und auf Wunsch die Dokumente.",
                 [
-                    "**Verwaltung → Einstellungen → Sicherung** öffnen.",
+                    "**Einstellungen → Sicherung** öffnen.",
                     "Letzte Sicherung, nächsten Lauf und Fehler ansehen. **Jetzt sichern** erstellt sofort eine.",
                     "Uhrzeit, Anzahl der täglichen, wöchentlichen und monatlichen Sicherungen und **Dokumente in jede Sicherung aufnehmen** einstellen.",
                     "Zum Zurückspielen das Projekt stoppen und per SSH `docker compose run --rm app restore /data/backup/<Datei>.mlbak --confirm` ausführen.",
@@ -982,13 +999,13 @@ public static partial class HelpContent
                     "Die Sicherungen gehören zusätzlich an einen zweiten Ort, etwa mit Hyper Backup.",
                     "Schlägt eine Sicherung fehl, bekommen die Administratoren eine Mail.",
                 ],
-                "admin/settings", "Einstellungen"),
+                "admin?tab=backup", "Einstellungen"),
 
             new("benutzer", "Benutzer verwalten", Icons.Material.Outlined.People,
                 "Administratoren",
                 "Unter **Benutzer** siehst du alle Konten mit Namen, Adressen und Anmeldedaten, aber keine Tresorinhalte. Jede Aktion wird protokolliert, und die betroffene Person bekommt eine Mail.",
                 [
-                    "**Verwaltung → Benutzer** öffnen.",
+                    "**Einstellungen → Benutzer** öffnen.",
                     "Unter **Aktionen** je Konto: **Sperren** und **Entsperren**, **Zwei-Faktor-Anmeldung zurücksetzen**, **Zum Administrator machen** oder **Administratorrecht entziehen**, **Löschen beantragen**.",
                     "Unter **Offene Einladungen** Einladungen zurückziehen.",
                 ],
@@ -996,17 +1013,17 @@ public static partial class HelpContent
                     "Die Zwei-Faktor-Anmeldung nur zurücksetzen, wenn du sicher weißt, dass die Person es selbst ist.",
                     "Gelöscht wird erst, wenn die Person den Link in der Mail selbst bestätigt.",
                     "Es muss immer mindestens einen aktiven Administrator geben. Besser sind zwei.",
-                    "Das **System-Protokoll** unter **Verwaltung** zeigt Verwaltungsaktionen und Systemereignisse.",
+                    "Das **System-Protokoll** unter **Einstellungen** zeigt Verwaltungsaktionen und Systemereignisse.",
                 ],
-                "admin/users", "Benutzer"),
+                "admin?tab=users", "Benutzer"),
 
             new("update", "Updates einspielen", Icons.Material.Outlined.SystemUpdateAlt,
                 "Betreiber",
                 "Updates kommen als neues Image. Datenbank-Migrationen laufen beim Start automatisch.",
                 [
-                    "Unter **Verwaltung → Einstellungen → Sicherung** **Jetzt sichern**.",
+                    "Unter **Einstellungen → Sicherung** **Jetzt sichern**.",
                     "Das Projekt stoppen, das Image aktualisieren und das Projekt wieder starten, oder per SSH `docker compose pull` und `docker compose up -d`.",
-                    "Kurz anmelden und unter **Verwaltung** prüfen, dass Mailversand und Sicherung keinen Fehler zeigen.",
+                    "Kurz anmelden und unter **Einstellungen** prüfen, dass Mailversand und Sicherung keinen Fehler zeigen.",
                 ],
                 [
                     "Mit einer festen Version in `MYLIFE_VERSION` kommt ein Update nur, wenn du die Zahl änderst.",

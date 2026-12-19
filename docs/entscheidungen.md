@@ -293,6 +293,14 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | ---: | --- | --- |
 | 149 | Firmen | Mit MyCommon kommt die Art **Firma** in „Wichtige Kontakte“ und der Feldtyp **Company** (myDocs 284–288). Firmenfelder (Versicherer, Bank, Anbieter, Herausgeber, Gläubiger/Schuldner, Firma beim Kontakt) speichern wie Ablageorte (143) Namen und Verweis unter `locations`; die Auswahl zeigt die Firmen der passenden Branche zuerst und legt mit „‚…‘ als Firma anlegen“ eine neue an. Eine Umbenennung geht wie bei Ablageorten in alle Einträge. Der Versicherungsmakler verweist auf Kontakt oder Firma. Firmen und Verknüpfungen aus myDocs kommen über den Abgleich; ein automatisches Anlegen aus altem Freitext gibt es nur in myDocs, in myLife bleibt Freitext stehen, bis man eine Firma wählt oder anlegt. |
 
+## Runde 29 (19.12.2026, Menü wie in myDocs)
+
+| Nr. | Thema | Entscheidung |
+| ---: | --- | --- |
+| 150 | Menü | Aufbau und Namen folgen myDocs (ändert 137, 140 und 148). Unten in der Seitenleiste: **Einstellungen** (bisher „Verwaltung“) als **eine Seite mit Reitern** (`/admin?tab=…`): für alle Protokoll und Papierkorb, für Administratoren dazu Allgemein, E-Mail, ntfy, Fristen, Datenschutz, Sicherung, Benutzer und System-Protokoll. Darunter die Gruppe **Hilfe** mit **Tutorial** (bisher „Erste Schritte“), **Anleitung** und „Was gehört nicht in myLife?“; sie klappt auf der Seite „Anleitung“ auf. Dann **Konto** mit **Benachrichtigungen** (bisher „Erinnerungen“), Sicherheit, Details, **myDocs** (bisher „Abgleich mit myDocs“ im Hauptmenü) und Abmelden. Alte Adressen (`/admin/settings`, `/admin/users`, `/admin/audit`, `/account/audit`, `/trash`) leiten in den passenden Reiter. Was es nur in myLife gibt, behält Namen und Platz: Familie, Vertrauenspersonen, Mit mir geteilt, Notfallzugang, Lesemodus, Export & Druck. „Familie“ heißt nicht „Haushalt“, weil hier auch Angehörige mit eigenem Haushalt stehen. |
+| 151 | Bereichsname | Bereich 10 heißt **Kontakte & Firmen** statt „Wichtige Kontakte“ (MyCommon 0.9.1, myDocs 289). Nummer und Schlüssel bleiben; Freigaben und verschlüsselte Einträge sind nicht betroffen. |
+| 152 | Abgleich | Geänderte Verknüpfungen zeigt die Liste der Änderungen als „Ablageorte und Firmen“, nicht mehr nur als „Ablageorte“. Kontakte hinter Verweisen liefert myDocs jetzt mit (myDocs 290). Die Anleitung hat ein eigenes Thema zum Abgleich. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

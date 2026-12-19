@@ -1,18 +1,16 @@
-@page "/admin/audit"
-@attribute [Authorize(Roles = "admin")]
 @using System.Globalization
 @inject IStringLocalizer<SharedResource> L
-@inject AdminClient Api
+@inject VaultClient Api
+@inject VaultService Vault
+@inject SchemaText Text
 
-<PageTitle>@L["AppName"] – @L["AdminAuditTitle"]</PageTitle>
-<WindowHelp Title="@L["AdminAuditTitle"]" Topics="protokoll" />
+@* Reiter „Protokoll“ der Einstellungen: das eigene Protokoll. *@
 
 <MudStack Spacing="3">
-    <MudText Typo="Typo.h4" HtmlTag="h1">@L["AdminAuditTitle"]</MudText>
-    <MudText Typo="Typo.body2" Class="mylife-muted">@L["AdminAuditText"]</MudText>
+    <MudText Typo="Typo.body2" Class="mylife-muted">@L["AuditText"]</MudText>
 
     <MudTable T="AuditEntryDto" ServerData="LoadAsync" Hover Striped Dense="false" Elevation="1" RowsPerPage="50" Breakpoint="Breakpoint.Sm"
-              LoadingProgressColor="Color.Primary" data-testid="admin-audit-table">
+              LoadingProgressColor="Color.Primary" data-testid="audit-table">
         <ToolBarContent>
             <MudTablePager PageSizeOptions="@PageSizes" RowsPerPageString="@L["RowsPerPage"]" InfoFormat="@L["PagerInfo"]" />
         </ToolBarContent>
@@ -26,7 +24,9 @@
         <RowTemplate>
             <MudTd DataLabel="@L["AuditAt"]">@context.At.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)</MudTd>
             <MudTd DataLabel="@L["AuditAction"]">
-                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="@ActionColor(context.Action)">@L[$"Audit_{context.Action}"]</MudChip>
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="@(context.Action == AuditActions.LoginFailed ? Color.Error : Color.Default)">
+                    @L[$"Audit_{context.Action}"]
+                </MudChip>
             </MudTd>
             <MudTd DataLabel="@L["AuditTarget"]">@Target(context)</MudTd>
             <MudTd DataLabel="@L["AuditActor"]">@(context.ActorName ?? "–")</MudTd>
@@ -44,6 +44,18 @@
 @code {
     private static readonly int[] PageSizes = [25, 50, 100];
 
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await Vault.EnsureLoadedAsync();
+        }
+        catch (Exception exception) when (exception is VaultException or HttpRequestException)
+        {
+            // Ohne Tresor zeigen wir nur IDs statt Titeln.
+        }
+    }
+
     private async Task<TableData<AuditEntryDto>> LoadAsync(TableState state, CancellationToken cancellationToken)
     {
         try
@@ -51,24 +63,33 @@
             var page = await Api.GetAuditAsync(state.Page, state.PageSize, cancellationToken);
             return new TableData<AuditEntryDto> { Items = page.Items, TotalItems = page.Total };
         }
-        catch (Exception exception) when (exception is AdminException or HttpRequestException)
+        catch (Exception exception) when (exception is VaultException or HttpRequestException)
         {
             return new TableData<AuditEntryDto> { Items = [], TotalItems = 0 };
         }
     }
 
-    private static Color ActionColor(string action) => action switch
+    // Titel kennt nur der Browser: Das Protokoll auf dem Server enthält nur IDs und Objekttypen.
+    private string Target(AuditEntryDto entry)
     {
-        AuditActions.MailFailed or AuditActions.AccountDeleted or AuditActions.AdminUserLocked => Color.Error,
-        AuditActions.AdminTwoFactorReset or AuditActions.AdminDeletionRequested => Color.Warning,
-        _ => Color.Default,
-    };
+        if (entry.TargetId is { } id)
+        {
+            if (Vault.TitleOf(id) is { } title)
+            {
+                return title;
+            }
 
-    // Bei Kontoaktionen liefert der Server den Namen des betroffenen Kontos in Details; gelöschte Konten haben keinen mehr.
-    private string Target(AuditEntryDto entry) => entry.TargetType switch
-    {
-        "user" => entry.Details ?? L["AdminDeletedAccount"],
-        "mail" => entry.Details is { } template ? L["AdminMailTemplate", template] : "–",
-        _ => "–",
-    };
+            if (Vault.Files.FirstOrDefault(f => f.Id == id) is { } file)
+            {
+                return file.Metadata.FileName;
+            }
+        }
+
+        if (entry.TargetType == "area" && int.TryParse(entry.Details, NumberStyles.Integer, CultureInfo.InvariantCulture, out var area))
+        {
+            return Text.Area(area);
+        }
+
+        return entry.TargetType is { } type && ObjectCatalog.Find(type) is { } objectType ? Text.Type(objectType) : "–";
+    }
 }

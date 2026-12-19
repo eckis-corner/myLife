@@ -33,16 +33,18 @@ PRIVACY_DEFAULT = (
 )
 
 CLIENT = {
-    "NavAdmin": ("Verwaltung", "Administration"),
+    "NavAdmin": ("Einstellungen", "Settings"),
     "SaveSuccessful": ("Gespeichert.", "Saved."),
     "UnitDays": ("Tage", "days"),
     "UnitMinutes": ("Minuten", "minutes"),
     # Einstellungen
-    "AdminSettingsTitle": ("Einstellungen", "Settings"),
-    "AdminSettingsText": (
-        "Einstellungen für die ganze Instanz. Tresorinhalte siehst du hier nicht, auch als Administrator nicht.",
-        "Settings for the whole instance. You cannot see vault contents here, not even as administrator.",
+    "AdminIntro": (
+        "Dein Protokoll und dein Papierkorb, dazu die Einstellungen der ganzen Instanz, die Benutzer und das System-Protokoll. "
+        "Tresorinhalte anderer siehst du hier nicht, auch als Administrator nicht.",
+        "Your log and your trash, plus the settings of the whole instance, the users and the system log. You cannot see other "
+        "people's vault contents here, not even as administrator.",
     ),
+    "AdminIntroMember": ("Dein Protokoll und dein Papierkorb.", "Your log and your trash."),
     "AdminSettingsInvalid": ("Bitte prüfe die markierten Felder, auch auf den anderen Reitern.", "Please check the highlighted fields, including on the other tabs."),
     "AdminTabGeneral": ("Allgemein", "General"),
     "AdminPublicUrl": ("Adresse der Instanz", "Address of this instance"),
@@ -186,9 +188,9 @@ CLIENT = {
     "AdminTwoFactorWasReset": ("Zwei-Faktor-Anmeldung von {0} ist zurückgesetzt.", "Two-factor sign-in for {0} has been reset."),
     "AdminGrantRole": ("Zum Administrator machen", "Make administrator"),
     "AdminGrantRoleConfirm": (
-        "{0} ({1}) zum Administrator machen? Die Person wird abgemeldet und hat nach der nächsten Anmeldung die "
-        "Verwaltung, aber keinen Zugriff auf fremde Tresore.",
-        "Make {0} ({1}) an administrator? They are signed out and get administration after the next sign-in, but "
+        "{0} ({1}) zum Administrator machen? Die Person wird abgemeldet und sieht nach der nächsten Anmeldung alle "
+        "Einstellungen, aber keinen Zugriff auf fremde Tresore.",
+        "Make {0} ({1}) an administrator? They are signed out and see all settings after the next sign-in, but "
         "no access to other people's vaults.",
     ),
     "AdminRevokeRole": ("Administratorrecht entziehen", "Remove administrator rights"),

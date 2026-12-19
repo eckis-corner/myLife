@@ -10,7 +10,7 @@ TEXTS = {
     "NavAreas": ("Bereiche", "Areas"),
     "NavExport": ("Export & Druck", "Export & print"),
     "NavTrash": ("Papierkorb", "Trash"),
-    "NavAudit": ("Protokoll", "Activity log"),
+    "NavAudit": ("Protokoll", "Log"),
     "Area": ("Bereich", "Area"),
     "Open": ("Öffnen", "Open"),
     "New": ("Neu", "New"),
@@ -98,8 +98,8 @@ TEXTS = {
     "CompanyCreate": ("„{0}“ als Firma anlegen", "Create company “{0}”"),
     "CompanyCreated": ("Firma „{0}“ angelegt.", "Company “{0}” created."),
     "CompanyNotLinked": (
-        "Nicht mit einer Firma verknüpft. In der Liste „als Firma anlegen“ wählen, um sie unter „Wichtige Kontakte“ zu führen.",
-        "Not linked to a company. Choose “Create company” in the list to keep it in “Important contacts”.",
+        "Nicht mit einer Firma verknüpft. In der Liste „als Firma anlegen“ wählen, um sie unter „Kontakte & Firmen“ zu führen.",
+        "Not linked to a company. Choose “Create company” in the list to keep it in “Contacts & companies”.",
     ),
     "LocationNoneYet": (
         "Noch keine Ablageorte. Mit dem Symbol daneben legst du den ersten an.",

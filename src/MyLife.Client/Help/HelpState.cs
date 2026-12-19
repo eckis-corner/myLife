@@ -10,7 +10,7 @@ public enum HelpTab
     /// <summary>Die Hilfe zur angezeigten Seite; sie folgt Seite, Reiter und Dialog.</summary>
     Help,
 
-    /// <summary>Die Ersten Schritte zum Abhaken.</summary>
+    /// <summary>Das Tutorial zum Abhaken.</summary>
     FirstSteps,
 }
 
@@ -28,7 +28,7 @@ public sealed record HelpContext(string? Title, IReadOnlyList<string> Topics, He
 
 /// <summary>
 /// Zustand des Hilfefensters rechts: ob es offen ist, welcher Reiter gilt, welche Seite gerade Hilfe anbietet und welche
-/// Ersten Schritte abgehakt sind. Vorbild ist cleverProducts.
+/// Schritte des Tutorials abgehakt sind. Vorbild ist cleverProducts.
 /// <para>
 /// Offen, Reiter und Fortschritt liegen wie die Sprache im Browser, je Konto getrennt, nicht auf dem Server. Ohne
 /// Anmeldung wird nichts gespeichert.
@@ -47,7 +47,7 @@ public sealed partial class HelpState(IJSRuntime js)
 
     public HelpTab Tab { get; private set; } = HelpTab.Help;
 
-    /// <summary>Das laufende Modul der Ersten Schritte; null zeigt die Auswahl.</summary>
+    /// <summary>Das laufende Modul des Tutorials; null zeigt die Auswahl.</summary>
     public string? ChapterId { get; private set; }
 
     public bool ShowsHelp => IsOpen && Tab == HelpTab.Help;
@@ -119,7 +119,7 @@ public sealed partial class HelpState(IJSRuntime js)
         await SaveAsync();
     }
 
-    /// <summary>Öffnet die Ersten Schritte mit einem Modul oder, ohne bekannten Kurznamen, mit der Auswahl.</summary>
+    /// <summary>Öffnet das Tutorial mit einem Modul oder, ohne bekannten Kurznamen, mit der Auswahl.</summary>
     public Task ShowFirstStepsAsync(string? chapterId = null)
     {
         ChapterId = HelpContent.Current.Tutorial.Any(c => c.Id == chapterId) ? chapterId : null;
@@ -176,7 +176,7 @@ public sealed partial class HelpState(IJSRuntime js)
     }
 
     /// <summary>
-    /// Nach der Anmeldung: lädt Ansicht und Fortschritt dieses Kontos. Beim allerersten Mal gehen die Ersten Schritte von
+    /// Nach der Anmeldung: lädt Ansicht und Fortschritt dieses Kontos. Beim allerersten Mal geht das Tutorial von
     /// selbst auf. Auf schmalen Bildschirmen, wo das Fenster alles verdecken würde, bleibt es zu. Nach der Abmeldung
     /// (<paramref name="userId"/> leer) ist alles zurückgesetzt.
     /// </summary>

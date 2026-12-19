@@ -10,13 +10,13 @@ Gebraucht werden zwei Personen bzw. zwei Konten mit eigenen Mail-Adressen, im Fo
 - [ ] `MYLIFE_BACKUP_KEY` erzeugt (`openssl rand -base64 32`), in die `.env` eingetragen, **ausgedruckt** und getrennt von der NAS abgelegt
 - [ ] Projekt im Container Manager gestartet, `https://mylife.eckis-corner.de` erreichbar, Zertifikat gültig
 - [ ] Die Fußzeile zeigt „Version **1.2.0**“ (bei fester Version in der `.env`: `MYLIFE_VERSION=1.2.0`)
-- [ ] **❓** oben öffnet das Hilfefenster von rechts; Erste Schritte und Anleitung sind ohne Anmeldung erreichbar (unten in der Seitenleiste); die Suche in der Anleitung findet „Ablageorte“
+- [ ] **❓** oben öffnet das Hilfefenster von rechts; Tutorial und Anleitung sind ohne Anmeldung erreichbar (`/tutorial`, `/guide`), angemeldet unten in der Seitenleiste unter **Hilfe**; die Suche in der Anleitung findet „Ablageorte“
 - [ ] Einrichtung mit dem Einrichtungscode aus dem Container-Protokoll: Konto A, Master-Passwort, Recovery-Kit **ausgedruckt**, Authenticator-App
 - [ ] Optional: Passkey unter „Sicherheit“ hinzugefügt und Anmeldung damit getestet
 - [ ] Ein Klick auf Bild oder Kontosymbol oben rechts öffnet das Menü mit **Details**, **Sicherheit** und **Abmelden** (Entscheidung 141)
 - [ ] Konto → „Details“: Name und Vorname gespeichert, ein Bild (JPEG, PNG oder WebP bis 5 MB) hochgeladen und angezeigt; ein zweites Bild ersetzt das erste (das alte liegt im Papierkorb); unter „Über mich“ lässt sich kein zweites Datenblatt dieser Art anlegen
 
-## 2. Verwaltung (als A)
+## 2. Einstellungen (als A)
 
 - [ ] Einstellungen → Allgemein: Adresse der Instanz `https://mylife.eckis-corner.de` eingetragen
 - [ ] Einstellungen → E-Mail: SMTP eingetragen, „Speichern und Testmail senden“ – Mail kommt an
@@ -104,21 +104,21 @@ Gebraucht werden zwei Personen bzw. zwei Konten mit eigenen Mail-Adressen, im Fo
 ## 7. Sicherung und Rücksicherung
 
 - [ ] Hyper Backup nimmt `/volume1/docker/mylife` auf, Ziel außerhalb der NAS, erste Sicherung erfolgreich
-- [ ] Am nächsten Morgen: Verwaltung → Sicherung zeigt die nächtliche Sicherung
+- [ ] Am nächsten Morgen: Einstellungen → Sicherung zeigt die nächtliche Sicherung
 - [ ] **Rücksicherung geprobt:** auf einem anderen Rechner mit Docker oder in einem zweiten Projektordner mit eigener Datenbank und derselben `.env` installieren, eine Sicherung nach `data/app/backup` kopieren, `restore … --confirm` ([installation.md](installation.md), Abschnitt 8); Anmeldung von A klappt, Einträge und Dokumente sind da
-- [ ] Update geprobt: „Jetzt sichern“, `docker compose pull`, `up -d`; danach Anmeldung und Verwaltung ohne Fehler
+- [ ] Update geprobt: „Jetzt sichern“, `docker compose pull`, `up -d`; danach Anmeldung und Einstellungen ohne Fehler
 
 ## 8. Version 1.2: gemeinsamer Katalog und Abgleich mit myDocs
 
 - [ ] **Update von 1.1.0:** „Jetzt sichern“, Image auf `1.2.0`, Projekt neu starten; Anmeldung, alle Bereiche, ein Datenblatt, „Zahlungen“ und „Ablageorte“ sehen aus wie vorher (Katalog und Farben kommen jetzt aus my-common)
 - [ ] Ein Eintrag lässt sich wie bisher anlegen, ändern und als PDF ausgeben; die Vollständigkeitsanzeige stimmt
-- [ ] Ohne `MYLIFE_MYDOCS_URL`: Die Seite **Abgleich mit myDocs** sagt, dass der Abgleich nicht eingerichtet ist; die Übersicht zeigt keinen Hinweis
+- [ ] Ohne `MYLIFE_MYDOCS_URL`: Die Seite **Konto → myDocs** sagt, dass der Abgleich nicht eingerichtet ist; die Übersicht zeigt keinen Hinweis
 - [ ] Mit myDocs: Teil 19 der Abnahme von myDocs ([abnahme.md dort](https://github.com/eckis-corner/myDocs/blob/main/docs/betrieb/abnahme.md)), als A in myLife
 - [ ] Ein JSON-Export mit Einträgen aus myDocs lässt sich mit `mylife-decrypt` aus dem Release 1.2.0 öffnen
 
 ## 9. Abschluss
 
-- [ ] Fristen in der Verwaltung wieder auf sinnvolle Werte (Standard: Lebenszeichen 30 Tage, Erinnerungen 3, 7, 14, Wartezeit 14, Antragsfrist 7)
+- [ ] Fristen in den Einstellungen wieder auf sinnvolle Werte (Standard: Lebenszeichen 30 Tage, Erinnerungen 3, 7, 14, Wartezeit 14, Antragsfrist 7)
 - [ ] Testkonten gelöscht oder gesperrt; Testeinträge entfernt
 - [ ] Zweite Person als Admin eingetragen ([nachfolge.md](nachfolge.md), Abschnitt 1)
 - [ ] Unterlagen für die Nachfolge zusammengestellt (`.env`, Sicherungsschlüssel, Zugänge)

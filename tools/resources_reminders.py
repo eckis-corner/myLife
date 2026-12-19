@@ -3,7 +3,7 @@ Wird von tools/resources.py eingebunden. CLIENT: Oberfläche. MAIL: Mailvorlagen
 """
 
 CLIENT = {
-    "RemindersTitle": ("Erinnerungen", "Reminders"),
+    "RemindersTitle": ("Benachrichtigungen", "Notifications"),
     "RemindersIntro": (
         "myLife erinnert dich per Mail, wenn Bereiche wieder geprüft werden sollten und bevor etwas abläuft, etwa ein "
         "Ausweis, eine Karte oder ein Vertrag, und wenn eine Wiedervorlage ansteht. Die Mail nennt keine Einzelheiten; "
@@ -45,9 +45,9 @@ MAIL = {
     "Mail_reminder_body": (
         "Hallo {name},\n\nbei myLife steht etwas an:\n{items}\n\nMelde dich an; auf der Übersicht siehst du, worum es "
         "geht:\n{link}\n\nDiese Mail nennt absichtlich keine Einzelheiten. Erinnerungen stellst du nach der Anmeldung "
-        "unter „Erinnerungen“ ein.",
+        "unter „Konto → Benachrichtigungen“ ein.",
         "Hello {name},\n\nsomething is due on myLife:\n{items}\n\nSign in; the overview shows what it is about:\n{link}"
-        "\n\nThis email deliberately contains no details. You can adjust reminders under \"Reminders\" after signing in.",
+        "\n\nThis email deliberately contains no details. You can adjust reminders under \"Account → Notifications\" after signing in.",
     ),
     "Mail_reminder_review": (
         "{count} Bereiche wurden seit mehr als {months} Monaten nicht geprüft.",

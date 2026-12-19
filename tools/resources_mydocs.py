@@ -37,7 +37,7 @@ CLIENT = {
     ),
     "MyDocsError_url": ("Bitte eine Adresse mit https:// und ein Token angeben.", "Please enter an address with https:// and a token."),
     "MyDocsFieldLifecycle": ("Zustand", "State"),
-    "MyDocsFieldLocations": ("Ablageorte", "Storage locations"),
+    "MyDocsFieldLocations": ("Ablageorte und Firmen", "Storage places and companies"),
     "MyDocsFieldOverdue": ("Prüfung überfällig", "Review overdue"),
     "MyDocsFieldReviewed": ("Zuletzt geprüft", "Last reviewed"),
     "MyDocsForeignServer": (
@@ -96,7 +96,7 @@ CLIENT = {
     "MyDocsRemovedDocuments": ("{0} Dokumente entfallen", "{0} documents dropped"),
     "MyDocsServer": ("Adresse von myDocs", "myDocs address"),
     "MyDocsSkipped": ("Zu groß für myLife (über 25 MB): {0}", "Too large for myLife (over 25 MB): {0}"),
-    "MyDocsTitle": ("Abgleich mit myDocs", "Sync with myDocs"),
+    "MyDocsTitle": ("myDocs", "myDocs"),
     "MyDocsToken": ("Token aus myDocs", "Token from myDocs"),
     "MyDocsUnchecked": ("Stand ungeprüft seit {0}", "Not reviewed since {0}"),
     "MyDocsUnlink": ("Verknüpfung mit myDocs lösen", "Unlink from myDocs"),

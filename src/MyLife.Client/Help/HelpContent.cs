@@ -4,17 +4,17 @@ using MyLife.Shared;
 namespace MyLife.Client.Help;
 
 /// <summary>
-/// Erste Schritte (früher Tutorial) und Anleitung von myLife. Anders als die kurzen Texte der Oberfläche stehen sie nicht in den
+/// Tutorial und Anleitung von myLife. Anders als die kurzen Texte der Oberfläche stehen sie nicht in den
 /// Ressourcen-Dateien, sondern je Sprache in einer eigenen Datei (<c>HelpContent.De.cs</c>, <c>HelpContent.En.cs</c>).
 /// Beide Sprachen haben dieselben Kapitel, Teile und Themen mit denselben Kurznamen; ein Test hält das fest.
-/// Wer einen Ablauf ändert, ändert ihn in den Ersten Schritten und in der Anleitung, in beiden Sprachen.
+/// Wer einen Ablauf ändert, ändert ihn im Tutorial und in der Anleitung, in beiden Sprachen.
 /// </summary>
 public static partial class HelpContent
 {
     /// <summary>Kurzname des Teils der Anleitung, der immer zuletzt steht.</summary>
     public const string AdministrationPart = "verwaltung";
 
-    /// <summary>Kurzname des Moduls der Ersten Schritte, das immer zuletzt steht.</summary>
+    /// <summary>Kurzname des Moduls im Tutorial, das immer zuletzt steht.</summary>
     public const string AdministrationChapter = "verwaltung";
 
     /// <summary>Kurzname des Moduls, das bei der ersten Anmeldung von selbst aufgeht.</summary>
@@ -40,7 +40,7 @@ public static partial class HelpContent
         ["en"] = EnglishTexts.Value,
     };
 
-    /// <summary>Die Verwaltung steht in Ersten Schritten und Anleitung immer am Ende: Sie betrifft nur Administratoren.</summary>
+    /// <summary>„Einstellungen“ steht in Tutorial und Anleitung immer am Ende: Sie betrifft nur Administratoren.</summary>
     private static HelpTexts Ordered(HelpTexts texts) => new(
         [.. texts.Tutorial.Where(c => c.Id != AdministrationChapter), .. texts.Tutorial.Where(c => c.Id == AdministrationChapter)],
         [.. texts.Guide.Where(p => p.Id != AdministrationPart), .. texts.Guide.Where(p => p.Id == AdministrationPart)]);

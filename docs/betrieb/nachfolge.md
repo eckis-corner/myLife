@@ -20,8 +20,8 @@ Die Tresorinhalte bekommt die Nachfolgeperson damit **nicht**: Die liest niemand
 
 Einmal im Monat genügt:
 
-- **Verwaltung → Einstellungen → Sicherung:** Die letzte Sicherung ist von heute oder gestern, kein Fehler.
-- **Verwaltung → Einstellungen → E-Mail:** Die Warteschlange ist leer, „Speichern und Testmail senden“ kommt an. Ohne Mailversand laufen keine Fristen des Notfallzugangs weiter, und es kommen keine Erinnerungen.
+- **Einstellungen → Sicherung:** Die letzte Sicherung ist von heute oder gestern, kein Fehler.
+- **Einstellungen → E-Mail:** Die Warteschlange ist leer, „Speichern und Testmail senden“ kommt an. Ohne Mailversand laufen keine Fristen des Notfallzugangs weiter, und es kommen keine Erinnerungen.
 - **Updates** einspielen ([installation.md](installation.md), Abschnitt 7), vorher „Jetzt sichern“.
 - In Hyper Backup: Die letzte Sicherung des Ordners `/volume1/docker/mylife` war erfolgreich.
 

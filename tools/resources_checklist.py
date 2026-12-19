@@ -17,9 +17,9 @@ TEMPLATE = {
     ),
     "family": (
         ("Angehörige und enge Freunde benachrichtigen", "Notify family and close friends"),
-        ("Wer benachrichtigt werden soll, steht bei den wichtigen Kontakten. Holt euch Unterstützung; ihr müsst das nicht "
+        ("Wer benachrichtigt werden soll, steht unter „Kontakte & Firmen“. Holt euch Unterstützung; ihr müsst das nicht "
          "allein tun.",
-         "The important contacts list who should be notified. Get support; you do not have to do this alone."),
+         "“Contacts & companies” lists who should be notified. Get support; you do not have to do this alone."),
     ),
     "undertaker": (
         ("Bestattungsinstitut beauftragen", "Engage a funeral home"),

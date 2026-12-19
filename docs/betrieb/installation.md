@@ -84,7 +84,7 @@ Der Assistent führt durch Konto, Master-Passwort, Wiederherstellungs-Kit (ausdr
 
 ### Mailversand einrichten
 
-Nach der Anmeldung als Administrator: **Verwaltung → Einstellungen**.
+Nach der Anmeldung als Administrator: **Einstellungen** (unten in der Seitenleiste).
 
 1. Reiter **Allgemein:** *Adresse der Instanz* `https://mylife.eckis-corner.de` eintragen. Sie steht in den Links der Mails.
 2. Reiter **E-Mail:** SMTP-Server, Port, Verschlüsselung (STARTTLS auf 587 oder SSL/TLS auf 465), Benutzername, Passwort und Absenderadresse eintragen, dann **Speichern und Testmail senden**. Die Testmail geht an deine eigene Adresse; ein Fehler erscheint sofort mit der Meldung des Mailservers.
@@ -94,11 +94,11 @@ Das SMTP-Passwort liegt verschlüsselt mit den Schlüsseln aus `data/app/keys` i
 
 ## 6a. Abgleich mit myDocs
 
-Läuft auch myDocs, holt sich myLife von dort, was im Ernstfall gebraucht wird. Dafür in der `.env` von myLife `MYLIFE_MYDOCS_URL` und in der von myDocs `MYDOCS_MYLIFE_URL` eintragen, beide Projekte neu erstellen. Danach in myDocs **Benutzermenü → myLife → Mit myLife verbinden → In myLife öffnen**; myLife fragt nach dem Entsperren, ob es sich verbinden soll. Die Einzelheiten stehen in der Installationsanleitung von myDocs (Abschnitt 6d).
+Läuft auch myDocs, holt sich myLife von dort, was im Ernstfall gebraucht wird. Dafür in der `.env` von myLife `MYLIFE_MYDOCS_URL` und in der von myDocs `MYDOCS_MYLIFE_URL` eintragen, beide Projekte neu erstellen. Danach in myDocs **Konto → myLife → Mit myLife verbinden → In myLife öffnen**; myLife fragt nach dem Entsperren, ob es sich verbinden soll. Die Einzelheiten stehen in der Installationsanleitung von myDocs (Abschnitt 6d).
 
 ## 7. Updates
 
-Vor jedem Update in der Verwaltung unter **Einstellungen → Sicherung** auf **Jetzt sichern** klicken.
+Vor jedem Update unter **Einstellungen → Sicherung** auf **Jetzt sichern** klicken.
 
 Container Manager → Projekt `mylife` → **Aktion → Stoppen**, dann **Image** → `ghcr.io/eckis-corner/mylife` → **Aktualisieren**, dann das Projekt wieder **starten**. Alternativ per SSH:
 
@@ -108,7 +108,7 @@ sudo docker compose pull
 sudo docker compose up -d
 ```
 
-Datenbank-Migrationen laufen beim Start automatisch. Danach kurz anmelden und unter **Verwaltung** nachsehen, ob Mailversand und Sicherung keinen Fehler zeigen.
+Datenbank-Migrationen laufen beim Start automatisch. Danach kurz anmelden und unter **Einstellungen** nachsehen, ob Mailversand und Sicherung keinen Fehler zeigen.
 
 - **Feste Version:** Statt `latest` lässt sich in der `.env` eine Version wie `MYLIFE_VERSION=1.2.0` eintragen; dann kommt ein Update nur, wenn du die Zahl änderst. Was sich geändert hat, steht unter **Releases** auf GitHub.
 - **Von 1.0.0 auf 1.1.0:** Es gibt keine Datenbank-Migration, es genügt, das Image zu tauschen. Neu ist der Bereich **Ablageorte** (Bereich 14). Bestehende Freigaben für Vertrauenspersonen enthalten ihn nicht. Die Namen der Ablageorte sehen sie trotzdem bei jedem freigegebenen Eintrag. Wer auch Beschreibung, Anschrift und Zugang sehen soll, braucht unter **Vertrauenspersonen** die Freigabe dieses Bereichs.
@@ -125,7 +125,7 @@ Ist `MYLIFE_BACKUP_KEY` gesetzt, legt myLife **jeden Tag** zur eingestellten Uhr
 - den **Schlüsselring** aus `data/app/keys` (schützt TOTP-Geheimnisse und SMTP-Passwort),
 - auf Wunsch die **Dokumente** aus `data/app/files`.
 
-Aufbewahrt werden die Generationen: die neueste Sicherung je Tag (7), je Woche (4) und je Monat (6). Uhrzeit, Generationen und ob Dokumente mitkommen, stellt der Admin unter **Verwaltung → Einstellungen → Sicherung** ein. Dort stehen auch die letzte Sicherung, der nächste Lauf, ein Fehler und der Knopf **Jetzt sichern**. Schlägt eine Sicherung fehl, bekommen die Admins eine Mail (höchstens einmal am Tag).
+Aufbewahrt werden die Generationen: die neueste Sicherung je Tag (7), je Woche (4) und je Monat (6). Uhrzeit, Generationen und ob Dokumente mitkommen, stellt der Admin unter **Einstellungen → Sicherung** ein. Dort stehen auch die letzte Sicherung, der nächste Lauf, ein Fehler und der Knopf **Jetzt sichern**. Schlägt eine Sicherung fehl, bekommen die Admins eine Mail (höchstens einmal am Tag).
 
 Die Inhalte der Tresore sind ohnehin mit den Schlüsseln der Nutzer verschlüsselt; der Sicherungsschlüssel schützt zusätzlich alles Übrige, etwa Mail-Adressen und den Schlüsselring.
 

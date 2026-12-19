@@ -24,7 +24,7 @@ ein Administrator hat dein Konto bei myLife wieder entsperrt. Du kannst dich wie
 die tägliche Sicherung von myLife ist fehlgeschlagen:
 {error}
 
-Bitte sieh in der Verwaltung unter „Sicherung“ und im Protokoll des Containers nach. myLife versucht es weiter; diese Mail kommt höchstens einmal am Tag.</value></data>
+Bitte sieh in den Einstellungen unter „Sicherung“ und im Protokoll des Containers nach. myLife versucht es weiter; diese Mail kommt höchstens einmal am Tag.</value></data>
   <data name="Mail_backup-failed_subject" xml:space="preserve"><value>myLife: Die Sicherung ist fehlgeschlagen</value></data>
   <data name="Mail_deletion-request_body" xml:space="preserve"><value>Hallo {name},
 
@@ -91,7 +91,7 @@ bei myLife steht etwas an:
 Melde dich an; auf der Übersicht siehst du, worum es geht:
 {link}
 
-Diese Mail nennt absichtlich keine Einzelheiten. Erinnerungen stellst du nach der Anmeldung unter „Erinnerungen“ ein.</value></data>
+Diese Mail nennt absichtlich keine Einzelheiten. Erinnerungen stellst du nach der Anmeldung unter „Konto → Benachrichtigungen“ ein.</value></data>
   <data name="Mail_reminder_dates" xml:space="preserve"><value>Ein Ablaufdatum oder eine Wiedervorlage rückt näher.</value></data>
   <data name="Mail_reminder_review" xml:space="preserve"><value>{count} Bereiche wurden seit mehr als {months} Monaten nicht geprüft.</value></data>
   <data name="Mail_reminder_subject" xml:space="preserve"><value>myLife: Zeit für einen Blick in deinen Notfallordner</value></data>

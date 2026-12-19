@@ -1,5 +1,3 @@
-@page "/admin/users"
-@attribute [Authorize(Roles = "admin")]
 @using System.Globalization
 @using MyLife.Shared.Admin
 @inject IStringLocalizer<SharedResource> L
@@ -8,11 +6,9 @@
 @inject IDialogService Dialogs
 @inject ISnackbar Snackbar
 
-<PageTitle>@L["AppName"] – @L["AdminUsersTitle"]</PageTitle>
-<WindowHelp Title="@L["AdminUsersTitle"]" Topics="benutzer" />
+@* Reiter „Benutzer“ der Einstellungen, nur für Administratoren. *@
 
 <MudStack Spacing="3">
-    <MudText Typo="Typo.h4" HtmlTag="h1">@L["AdminUsersTitle"]</MudText>
     <MudStack Row Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
         <MudText Typo="Typo.body2" Class="mylife-muted">@L["AdminUsersText"]</MudText>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.PersonAdd" Href="family?invite=true">@L["InviteDialogTitle"]</MudButton>

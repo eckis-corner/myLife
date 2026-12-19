@@ -6,8 +6,8 @@
 @inject IStringLocalizer<SharedResource> L
 
 @* Das Hilfefenster nach dem Vorbild von cleverProducts: fährt von rechts herein und rückt Seite und Dialoge ein, damit man
-   daneben weiterarbeiten kann. „Hilfe“ folgt der angezeigten Seite und zeigt ihre Themen aus der Anleitung; „Erste
-   Schritte“ ist das frühere Tutorial, in Modulen zum Abhaken. *@
+   daneben weiterarbeiten kann. „Hilfe“ folgt der angezeigten Seite und zeigt ihre Themen aus der Anleitung; das
+   „Tutorial“ führt in Modulen zum Abhaken durch die App. *@
 <MudDrawer Open="Help.IsOpen" OpenChanged="OpenChanged" Anchor="Anchor.End" Variant="DrawerVariant.Persistent" ClipMode="DrawerClipMode.Always"
            Elevation="0" Width="380px" Class="mylife-help-panel" data-testid="help-panel">
     @if (Help.IsOpen)
@@ -20,8 +20,8 @@
                     </div>
                 </MudToggleItem>
                 <MudToggleItem Value="HelpTab.FirstSteps">
-                    <div class="d-flex align-center gap-1" data-testid="help-tab-first-steps">
-                        <MudIcon Icon="@Icons.Material.Outlined.RocketLaunch" Size="Size.Small" /> @L["HelpFirstSteps"]
+                    <div class="d-flex align-center gap-1" data-testid="help-tab-tutorial">
+                        <MudIcon Icon="@Icons.Material.Outlined.School" Size="Size.Small" /> @L["HelpFirstSteps"]
                     </div>
                 </MudToggleItem>
             </MudToggleGroup>

@@ -1,6 +1,6 @@
 namespace MyLife.Client.Help;
 
-/// <summary>Woran die Ersten Schritte einen Schritt selbst als erledigt erkennen.</summary>
+/// <summary>Woran das Tutorial einen Schritt selbst als erledigt erkennen.</summary>
 public enum StepCheck
 {
     /// <summary>Nur von Hand abhaken.</summary>
@@ -13,7 +13,7 @@ public enum StepCheck
     HelpOpened,
 }
 
-/// <summary>Ein Schritt der Ersten Schritte zum Abhaken.</summary>
+/// <summary>Ein Schritt des Tutorials zum Abhaken.</summary>
 /// <param name="Text">Was zu tun ist, in eingeschränktem Markdown (<see cref="HelpMarkdown"/>).</param>
 /// <param name="Page">
 /// Für <see cref="StepCheck.PageOpened"/>: die Adresse relativ zur Basis, leer für die Übersicht. Mehrere stehen durch
@@ -21,7 +21,7 @@ public enum StepCheck
 /// </param>
 public sealed record TutorialStep(string Title, string Text, StepCheck Check = StepCheck.Manual, string? Page = null);
 
-/// <summary>Ein Modul der Ersten Schritte: ein Kapitel auf dem Weg von der Einrichtung bis zum fertigen Notfallordner.</summary>
+/// <summary>Ein Modul des Tutorials: ein Kapitel auf dem Weg von der Einrichtung bis zum fertigen Notfallordner.</summary>
 /// <param name="Id">Kurzname für den Einsprung über <c>tutorial?chapter=…</c> und den Fortschritt; in allen Sprachen gleich.</param>
 /// <param name="Intro">Der Kernsatz des Moduls, in eingeschränktem Markdown (<see cref="HelpMarkdown"/>).</param>
 /// <param name="Steps">Die Schritte in ihrer Reihenfolge. Der Fortschritt merkt sich ihre Nummer: neue Schritte hinten anfügen.</param>
@@ -52,5 +52,5 @@ public sealed record GuideTopic(
 /// <param name="Id">Kurzname des Teils; in allen Sprachen gleich.</param>
 public sealed record GuidePart(string Id, string Title, string Description, GuideTopic[] Topics);
 
-/// <summary>Erste Schritte und Anleitung in einer Sprache.</summary>
+/// <summary>Tutorial und Anleitung in einer Sprache.</summary>
 public sealed record HelpTexts(TutorialChapter[] Tutorial, GuidePart[] Guide);

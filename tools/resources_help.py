@@ -1,12 +1,13 @@
-"""Texte für das Hilfefenster, Erste Schritte und Anleitung. Die Inhalte selbst stehen in
+"""Texte für das Hilfefenster, Tutorial und Anleitung. Die Inhalte selbst stehen in
 src/MyLife.Client/Help/HelpContent.*.cs. Wird von tools/resources.py eingebunden."""
 
 CLIENT = {
-    "NavFirstSteps": ("Erste Schritte", "First steps"),
+    "NavHelp": ("Hilfe", "Help"),
+    "NavTutorial": ("Tutorial", "Tutorial"),
     "HelpWindow": ("Hilfe zu dieser Seite", "Help for this page"),
     "HelpClose": ("Hilfe schließen", "Close help"),
     "HelpTabHelp": ("Hilfe", "Help"),
-    "HelpFirstSteps": ("Erste Schritte", "First steps"),
+    "HelpFirstSteps": ("Tutorial", "Tutorial"),
     "HelpFor": ("Hilfe zu", "Help for"),
     "HelpNoTopics": ("Zu dieser Seite gibt es keine eigene Hilfe. Alle Abläufe stehen in der Anleitung.", "This page has no help of its own. Every procedure is described in the guide."),
     "HelpInGuide": ("In der Anleitung öffnen", "Open in the guide"),

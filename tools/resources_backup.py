@@ -43,10 +43,10 @@ CLIENT = {
 MAIL = {
     "Mail_backup-failed_subject": ("myLife: Die Sicherung ist fehlgeschlagen", "myLife: The backup failed"),
     "Mail_backup-failed_body": (
-        "Hallo {name},\n\ndie tägliche Sicherung von myLife ist fehlgeschlagen:\n{error}\n\nBitte sieh in der Verwaltung "
+        "Hallo {name},\n\ndie tägliche Sicherung von myLife ist fehlgeschlagen:\n{error}\n\nBitte sieh in den Einstellungen "
         "unter „Sicherung“ und im Protokoll des Containers nach. myLife versucht es weiter; diese Mail kommt höchstens "
         "einmal am Tag.",
-        "Hello {name},\n\nthe daily myLife backup failed:\n{error}\n\nPlease check \"Backup\" in the administration and the "
+        "Hello {name},\n\nthe daily myLife backup failed:\n{error}\n\nPlease check \"Backup\" in the settings and the "
         "container log. myLife keeps trying; this email is sent at most once a day.",
     ),
 }

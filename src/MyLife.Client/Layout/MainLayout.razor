@@ -50,7 +50,7 @@
     <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="0" Variant="DrawerVariant.Responsive" Class="mylife-drawer">
         <AuthorizeView>
             <Authorized>
-                @* Hauptmenü scrollt; Verwaltung, Hilfe und Konto stehen immer sichtbar am unteren Rand der Seitenleiste. *@
+                @* Hauptmenü scrollt; Einstellungen, Hilfe und Konto stehen immer sichtbar am unteren Rand der Seitenleiste. *@
                 <div class="mylife-drawer-body">
                 <MudNavMenu Class="mylife-nav mylife-nav-main">
                     <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Dashboard">@L["NavHome"]</MudNavLink>
@@ -68,27 +68,20 @@
                     <MudNavLink Href="emergency" Icon="@Icons.Material.Outlined.HealthAndSafety">@L["EmergencyTitle"]</MudNavLink>
                     <MudNavLink Href="reading" Icon="@Icons.Material.Outlined.MenuBook">@L["ReadingTitle"]</MudNavLink>
                     <MudNavLink Href="export" Icon="@Icons.Material.Outlined.IosShare">@L["NavExport"]</MudNavLink>
-                    <MudNavLink Href="mydocs" Icon="@Icons.Material.Outlined.Sync" data-testid="nav-mydocs">@L["MyDocsTitle"]</MudNavLink>
                 </MudNavMenu>
-                @* Unten immer sichtbar: Verwaltung, darunter Hilfe direkt über „Konto“ (Entscheidungen 139 und 140). *@
+                @* Wie in myDocs, unten immer sichtbar: Einstellungen, darunter „Hilfe“ mit Tutorial und Anleitung direkt über „Konto“ (139, 140, 150). *@
                 <MudNavMenu Class="mylife-nav mylife-nav-account">
-                    <MudNavGroup Title="@L["NavAdmin"]" Icon="@Icons.Material.Outlined.AdminPanelSettings" Expanded="false" data-testid="nav-admin">
-                        <MudNavLink Href="account/audit" Icon="@Icons.Material.Outlined.History">@L["NavAudit"]</MudNavLink>
-                        <MudNavLink Href="trash" Icon="@Icons.Material.Outlined.Delete">@L["NavTrash"]</MudNavLink>
-                        @if (context.User.IsInRole("admin"))
-                        {
-                            <MudNavLink Href="admin/settings" Icon="@Icons.Material.Outlined.Settings">@L["AdminSettingsTitle"]</MudNavLink>
-                            <MudNavLink Href="admin/users" Icon="@Icons.Material.Outlined.People">@L["AdminUsersTitle"]</MudNavLink>
-                            <MudNavLink Href="admin/audit" Icon="@Icons.Material.Outlined.ReceiptLong">@L["AdminAuditTitle"]</MudNavLink>
-                        }
+                    <MudNavLink Href="admin" Icon="@Icons.Material.Outlined.AdminPanelSettings" data-testid="nav-admin">@L["NavAdmin"]</MudNavLink>
+                    <MudNavGroup Title="@L["NavHelp"]" Icon="@Icons.Material.Outlined.HelpOutline" @bind-Expanded="_helpExpanded" data-testid="nav-help">
+                        <MudNavLink OnClick="ShowTutorialAsync" Icon="@Icons.Material.Outlined.School" data-testid="nav-tutorial">@L["NavTutorial"]</MudNavLink>
+                        <MudNavLink Href="guide" Icon="@Icons.Material.Outlined.MenuBook" data-testid="nav-guide">@L["NavGuide"]</MudNavLink>
+                        <MudNavLink Href="hints/not-in-vault" Icon="@Icons.Material.Outlined.Block" data-testid="nav-not-in-vault">@L["NotInVaultTitle"]</MudNavLink>
                     </MudNavGroup>
-                    <MudNavLink OnClick="ShowFirstStepsAsync" Icon="@Icons.Material.Outlined.RocketLaunch" data-testid="nav-first-steps">@L["NavFirstSteps"]</MudNavLink>
-                    <MudNavLink Href="guide" Icon="@Icons.Material.Outlined.HelpOutline" data-testid="nav-guide">@L["NavGuide"]</MudNavLink>
                     <MudNavGroup Title="@L["NavAccount"]" Icon="@Icons.Material.Outlined.AccountCircle" Expanded="false" data-testid="nav-account">
-                        <MudNavLink Href="account/reminders" Icon="@Icons.Material.Outlined.NotificationsActive">@L["RemindersTitle"]</MudNavLink>
+                        <MudNavLink Href="account/reminders" Icon="@Icons.Material.Outlined.NotificationsActive" data-testid="nav-reminders">@L["RemindersTitle"]</MudNavLink>
                         <MudNavLink Href="account/security" Icon="@Icons.Material.Outlined.Security">@L["NavSecurity"]</MudNavLink>
                         <MudNavLink Href="account/profile" Icon="@Icons.Material.Outlined.Badge">@L["ProfileTitle"]</MudNavLink>
-                        <MudNavLink Href="hints/not-in-vault" Icon="@Icons.Material.Outlined.Block">@L["NotInVaultTitle"]</MudNavLink>
+                        <MudNavLink Href="mydocs" Icon="@Icons.Material.Outlined.Sync" data-testid="nav-mydocs">@L["MyDocsTitle"]</MudNavLink>
                         <MudNavLink OnClick="LogoutAsync" Icon="@Icons.Material.Filled.Logout" data-testid="nav-logout">@L["Logout"]</MudNavLink>
                     </MudNavGroup>
                 </MudNavMenu>
@@ -132,6 +125,7 @@
     private MudThemeProvider? _themeProvider;
     private bool _isDarkMode;
     private bool _drawerOpen = true;
+    private bool _helpExpanded, _onGuide;
     private string? _version;
 
     private Guid? _syncedFor;
@@ -187,8 +181,17 @@
 
     private void Refresh() => InvokeAsync(StateHasChanged);
 
-    /// <summary>„Erste Schritte“ in der Seitenleiste öffnet die Auswahl im Hilfefenster.</summary>
-    private Task ShowFirstStepsAsync() => Help?.ShowFirstStepsAsync() ?? Task.CompletedTask;
+    /// <summary>Wer auf die Seite „Anleitung“ kommt, sieht sie im Menü: Die Gruppe „Hilfe“ klappt auf und bleibt es, bis man sie zuklappt.</summary>
+    protected override void OnParametersSet()
+    {
+        var onGuide = ServiceProvider.GetService<NavigationManager>() is { } navigation
+            && navigation.ToBaseRelativePath(navigation.Uri).Split('?', '#')[0] == "guide";
+        _helpExpanded |= onGuide && !_onGuide;
+        _onGuide = onGuide;
+    }
+
+    /// <summary>„Tutorial“ in der Seitenleiste öffnet die Auswahl im Hilfefenster.</summary>
+    private Task ShowTutorialAsync() => Help?.ShowFirstStepsAsync() ?? Task.CompletedTask;
 
     private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
 

@@ -97,7 +97,7 @@ Felder in *kursiv* sind Auswahllisten. Felder, die nach einem Ablageort oder Auf
 | --- | --- |
 | Passwortmanager | Produkt, Konto/E-Mail, *Notfallzugang* (Emergency Kit, Notfallkontakt-Funktion des Anbieters, Familienkonto, Sonstiges), eingetragene Notfallkontakte beim Anbieter, Wartezeit beim Anbieter, **Ablageort des Master-Passworts bzw. Emergency Kits**, Schritt-für-Schritt-Anleitung für die Hinterbliebenen. *Speichert keine einzelnen Passwörter.* |
 
-### Bereich 10 – Wichtige Kontakte
+### Bereich 10 – Kontakte & Firmen
 
 | Objekttyp | Felder |
 | --- | --- |

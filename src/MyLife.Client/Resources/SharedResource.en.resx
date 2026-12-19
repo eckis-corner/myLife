@@ -43,9 +43,11 @@
   <data name="AdminError_admin-self" xml:space="preserve"><value>You cannot do this with your own account.</value></data>
   <data name="AdminError_admin-token-invalid" xml:space="preserve"><value>The link is invalid, expired or already used.</value></data>
   <data name="AdminGrantRole" xml:space="preserve"><value>Make administrator</value></data>
-  <data name="AdminGrantRoleConfirm" xml:space="preserve"><value>Make {0} ({1}) an administrator? They are signed out and get administration after the next sign-in, but no access to other people's vaults.</value></data>
+  <data name="AdminGrantRoleConfirm" xml:space="preserve"><value>Make {0} ({1}) an administrator? They are signed out and see all settings after the next sign-in, but no access to other people's vaults.</value></data>
   <data name="AdminIdleTimeout" xml:space="preserve"><value>Automatic sign-out</value></data>
   <data name="AdminIdleTimeoutHint" xml:space="preserve"><value>After this many minutes without activity. Applies from the next request.</value></data>
+  <data name="AdminIntro" xml:space="preserve"><value>Your log and your trash, plus the settings of the whole instance, the users and the system log. You cannot see other people's vault contents here, not even as administrator.</value></data>
+  <data name="AdminIntroMember" xml:space="preserve"><value>Your log and your trash.</value></data>
   <data name="AdminInvitedBy" xml:space="preserve"><value>Invited by</value></data>
   <data name="AdminLifesign" xml:space="preserve"><value>Life sign</value></data>
   <data name="AdminLifesignHint" xml:space="preserve"><value>How often someone checks in, by signing in or via the link in an email.</value></data>
@@ -93,8 +95,6 @@
   <data name="AdminSecretRemove" xml:space="preserve"><value>Remove stored value</value></data>
   <data name="AdminSecretStored" xml:space="preserve"><value>•••••• stored</value></data>
   <data name="AdminSettingsInvalid" xml:space="preserve"><value>Please check the highlighted fields, including on the other tabs.</value></data>
-  <data name="AdminSettingsText" xml:space="preserve"><value>Settings for the whole instance. You cannot see vault contents here, not even as administrator.</value></data>
-  <data name="AdminSettingsTitle" xml:space="preserve"><value>Settings</value></data>
   <data name="AdminSmtpFrom" xml:space="preserve"><value>Sender address</value></data>
   <data name="AdminSmtpFromName" xml:space="preserve"><value>Sender name</value></data>
   <data name="AdminSmtpHost" xml:space="preserve"><value>SMTP server</value></data>
@@ -142,7 +142,7 @@
   <data name="AreaNotAvailable" xml:space="preserve"><value>This area does not exist.</value></data>
   <data name="AreaText_0" xml:space="preserve"><value>Personal details and identity documents.</value></data>
   <data name="AreaText_1" xml:space="preserve"><value>Accounts, securities and safe deposit boxes with powers of attorney.</value></data>
-  <data name="AreaText_10" xml:space="preserve"><value>Tax advisor, notary, doctors and everyone who should be notified.</value></data>
+  <data name="AreaText_10" xml:space="preserve"><value>Tax advisor, notary, doctors, insurers, banks and everyone who should be notified.</value></data>
   <data name="AreaText_11" xml:space="preserve"><value>Funeral, organ donation, pets and personal letters.</value></data>
   <data name="AreaText_12" xml:space="preserve"><value>What your survivors should do and when, with the matching entries.</value></data>
   <data name="AreaText_13" xml:space="preserve"><value>Employer, retirement provision and taxes.</value></data>
@@ -157,7 +157,7 @@
   <data name="AreaText_9" xml:space="preserve"><value>How your survivors can access your password manager. No individual passwords.</value></data>
   <data name="Area_0" xml:space="preserve"><value>About me</value></data>
   <data name="Area_1" xml:space="preserve"><value>Bank accounts &amp; securities</value></data>
-  <data name="Area_10" xml:space="preserve"><value>Important contacts</value></data>
+  <data name="Area_10" xml:space="preserve"><value>Contacts &amp; companies</value></data>
   <data name="Area_11" xml:space="preserve"><value>Personal wishes</value></data>
   <data name="Area_12" xml:space="preserve"><value>Checklist</value></data>
   <data name="Area_13" xml:space="preserve"><value>Income, pension &amp; taxes</value></data>
@@ -309,7 +309,7 @@
   <data name="ChecklistTemplate_documents_title" xml:space="preserve"><value>Gather important documents</value></data>
   <data name="ChecklistTemplate_employer_text" xml:space="preserve"><value>Employer, personnel number and salary account are listed under income, pension &amp; taxes.</value></data>
   <data name="ChecklistTemplate_employer_title" xml:space="preserve"><value>Inform the employer</value></data>
-  <data name="ChecklistTemplate_family_text" xml:space="preserve"><value>The important contacts list who should be notified. Get support; you do not have to do this alone.</value></data>
+  <data name="ChecklistTemplate_family_text" xml:space="preserve"><value>“Contacts &amp; companies” lists who should be notified. Get support; you do not have to do this alone.</value></data>
   <data name="ChecklistTemplate_family_title" xml:space="preserve"><value>Notify family and close friends</value></data>
   <data name="ChecklistTemplate_funeral_text" xml:space="preserve"><value>Wishes for the service, music, death notice and guests are listed under personal wishes.</value></data>
   <data name="ChecklistTemplate_funeral_title" xml:space="preserve"><value>Plan the memorial service and death notice</value></data>
@@ -363,7 +363,7 @@
   <data name="CommonWishNoteHelp" xml:space="preserve"><value>For example, who something should be handed over to.</value></data>
   <data name="CompanyCreate" xml:space="preserve"><value>Create company “{0}”</value></data>
   <data name="CompanyCreated" xml:space="preserve"><value>Company “{0}” created.</value></data>
-  <data name="CompanyNotLinked" xml:space="preserve"><value>Not linked to a company. Choose “Create company” in the list to keep it in “Important contacts”.</value></data>
+  <data name="CompanyNotLinked" xml:space="preserve"><value>Not linked to a company. Choose “Create company” in the list to keep it in “Contacts &amp; companies”.</value></data>
   <data name="CompletenessGaps" xml:space="preserve"><value>Gaps</value></data>
   <data name="CompletenessIncomplete" xml:space="preserve"><value>{0} entries still have gaps; they are marked in the list.</value></data>
   <data name="CompletenessMissing" xml:space="preserve"><value>Still missing: {0}</value></data>
@@ -783,7 +783,7 @@
   <data name="HelpClose" xml:space="preserve"><value>Close help</value></data>
   <data name="HelpCollapseAll" xml:space="preserve"><value>Collapse all</value></data>
   <data name="HelpExpandAll" xml:space="preserve"><value>Expand all</value></data>
-  <data name="HelpFirstSteps" xml:space="preserve"><value>First steps</value></data>
+  <data name="HelpFirstSteps" xml:space="preserve"><value>Tutorial</value></data>
   <data name="HelpFirstStepsAll" xml:space="preserve"><value>All modules</value></data>
   <data name="HelpFirstStepsAuto" xml:space="preserve"><value>Ticked off automatically</value></data>
   <data name="HelpFirstStepsChoose" xml:space="preserve"><value>Choose a module to get to know myLife step by step.</value></data>
@@ -897,7 +897,7 @@
   <data name="MyDocsError_unreachable" xml:space="preserve"><value>myDocs cannot be reached. Is the address right, and is it set in MYLIFE_MYDOCS_URL?</value></data>
   <data name="MyDocsError_url" xml:space="preserve"><value>Please enter an address with https:// and a token.</value></data>
   <data name="MyDocsFieldLifecycle" xml:space="preserve"><value>State</value></data>
-  <data name="MyDocsFieldLocations" xml:space="preserve"><value>Storage locations</value></data>
+  <data name="MyDocsFieldLocations" xml:space="preserve"><value>Storage places and companies</value></data>
   <data name="MyDocsFieldOverdue" xml:space="preserve"><value>Review overdue</value></data>
   <data name="MyDocsFieldReviewed" xml:space="preserve"><value>Last reviewed</value></data>
   <data name="MyDocsForeignServer" xml:space="preserve"><value>This is not the approved myDocs address ({0}). Only connect if you opened the link in myDocs yourself.</value></data>
@@ -935,22 +935,23 @@
   <data name="MyDocsRemovedDocuments" xml:space="preserve"><value>{0} documents dropped</value></data>
   <data name="MyDocsServer" xml:space="preserve"><value>myDocs address</value></data>
   <data name="MyDocsSkipped" xml:space="preserve"><value>Too large for myLife (over 25 MB): {0}</value></data>
-  <data name="MyDocsTitle" xml:space="preserve"><value>Sync with myDocs</value></data>
+  <data name="MyDocsTitle" xml:space="preserve"><value>myDocs</value></data>
   <data name="MyDocsToken" xml:space="preserve"><value>Token from myDocs</value></data>
   <data name="MyDocsUnchecked" xml:space="preserve"><value>Not reviewed since {0}</value></data>
   <data name="MyDocsUnlink" xml:space="preserve"><value>Unlink from myDocs</value></data>
   <data name="MyDocsUnlinkConfirm" xml:space="preserve"><value>The entry becomes an own entry in myLife again and can be edited. If it still comes from myDocs at the next sync, a second entry is created.</value></data>
   <data name="NavAccount" xml:space="preserve"><value>Account</value></data>
-  <data name="NavAdmin" xml:space="preserve"><value>Administration</value></data>
+  <data name="NavAdmin" xml:space="preserve"><value>Settings</value></data>
   <data name="NavAreas" xml:space="preserve"><value>Areas</value></data>
-  <data name="NavAudit" xml:space="preserve"><value>Activity log</value></data>
+  <data name="NavAudit" xml:space="preserve"><value>Log</value></data>
   <data name="NavExport" xml:space="preserve"><value>Export &amp; print</value></data>
-  <data name="NavFirstSteps" xml:space="preserve"><value>First steps</value></data>
   <data name="NavGuide" xml:space="preserve"><value>Guide</value></data>
+  <data name="NavHelp" xml:space="preserve"><value>Help</value></data>
   <data name="NavHome" xml:space="preserve"><value>Overview</value></data>
   <data name="NavSearch" xml:space="preserve"><value>Search</value></data>
   <data name="NavSecurity" xml:space="preserve"><value>Security</value></data>
   <data name="NavTrash" xml:space="preserve"><value>Trash</value></data>
+  <data name="NavTutorial" xml:space="preserve"><value>Tutorial</value></data>
   <data name="New" xml:space="preserve"><value>New</value></data>
   <data name="NewObject" xml:space="preserve"><value>New {0}</value></data>
   <data name="No" xml:space="preserve"><value>No</value></data>
@@ -1011,7 +1012,7 @@
   <data name="Option_checklistArea_aboutMe" xml:space="preserve"><value>About me</value></data>
   <data name="Option_checklistArea_banking" xml:space="preserve"><value>Bank accounts &amp; securities</value></data>
   <data name="Option_checklistArea_cards" xml:space="preserve"><value>Payment cards</value></data>
-  <data name="Option_checklistArea_contacts" xml:space="preserve"><value>Important contacts</value></data>
+  <data name="Option_checklistArea_contacts" xml:space="preserve"><value>Contacts &amp; companies</value></data>
   <data name="Option_checklistArea_contracts" xml:space="preserve"><value>Contracts &amp; subscriptions</value></data>
   <data name="Option_checklistArea_digital" xml:space="preserve"><value>Digital legacy</value></data>
   <data name="Option_checklistArea_documents" xml:space="preserve"><value>Certificates &amp; legal documents</value></data>
@@ -1333,7 +1334,7 @@ Your rights: You can ask for access, correction and deletion at any time. Please
   <data name="RemindersReviewMonthsHelp" xml:space="preserve"><value>0 turns off the review reminder. Default: 6 months.</value></data>
   <data name="RemindersServerKnows" xml:space="preserve"><value>Of your entries, the server only knows one date: {0}. It does not know what it belongs to.</value></data>
   <data name="RemindersServerKnowsNothing" xml:space="preserve"><value>The server currently knows no date from your entries.</value></data>
-  <data name="RemindersTitle" xml:space="preserve"><value>Reminders</value></data>
+  <data name="RemindersTitle" xml:space="preserve"><value>Notifications</value></data>
   <data name="Restore" xml:space="preserve"><value>Restore</value></data>
   <data name="Restored" xml:space="preserve"><value>Restored.</value></data>
   <data name="RowsPerPage" xml:space="preserve"><value>Rows per page</value></data>
