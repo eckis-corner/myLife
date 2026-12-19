@@ -313,6 +313,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | --- | --- | --- |
 | 154 | Farben der PDFs | Ändert 68 und 71, wie in myDocs (dort 301): Notfallordner und Datenblatt nehmen die Farben der Oberfläche im hellen Modus. Titel, **Überschriften** und die feine Linie der Fußzeile (eine Kopfzeile gibt es nicht) haben die Farbe des Menühintergrunds #2A4256; die Linien um den Titel entfallen. Die Angaben sind **gebändert** ab der ersten Zeile mit #F7FAFC, Linien #D5DFE7, Bezeichnungen #53687A. Eine Titelzeile haben diese Tabellen nicht, wie das Datenblatt in der App. |
 
+## Runde 32 (19.12.2026, Bereiche im Menü alphabetisch)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 155 | Bereiche im Menü | Wie in myDocs (dort 302): Die Gruppe **Bereiche** in der Seitenleiste ist **alphabetisch** sortiert, nach dem Namen in der Sprache der Oberfläche (Umlaute wie im Wörterbuch). Übersicht, Freigaben, Export und Notfallordner behalten die Reihenfolge des Katalogs. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

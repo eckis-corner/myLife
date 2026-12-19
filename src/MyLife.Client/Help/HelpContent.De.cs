@@ -28,7 +28,7 @@ public static partial class HelpContent
                     | Übersicht | Alle Bereiche mit Anzahl, Vollständigkeit und „Zuletzt geprüft“, dazu was bald abläuft |
                     | Suche | Volltextsuche über deine Einträge |
                     | Zahlungen | Was regelmäßig von deinen Konten abgeht, je Monat, je Jahr und je Bereich |
-                    | Bereiche | Deine Einträge, von „Über mich“ bis zur Checkliste |
+                    | Bereiche | Deine Einträge nach Themen, alphabetisch sortiert |
                     | Familie | Alle Personen dieser Instanz, Einladungen |
                     | Vertrauenspersonen | Wer im Ernstfall was sehen darf |
                     | Mit mir geteilt | Was andere schon heute mit dir teilen |

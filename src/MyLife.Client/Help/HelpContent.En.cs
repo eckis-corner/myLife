@@ -28,7 +28,7 @@ public static partial class HelpContent
                     | Overview | All areas with count, completeness and “last reviewed”, plus what expires soon |
                     | Search | Full-text search across your entries |
                     | Payments | What is paid regularly from your accounts, per month, per year and per area |
-                    | Areas | Your entries, from “About me” to the checklist |
+                    | Areas | Your entries by topic, in alphabetical order |
                     | Family | Everyone on this instance, invitations |
                     | Trusted persons | Who may see what in an emergency |
                     | Shared with me | What others already share with you today |

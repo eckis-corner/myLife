@@ -365,6 +365,27 @@ public sealed partial class HelpTests : BunitContext
         Assert.Contains("Kontakte & Firmen", layout.Find(".mylife-nav-main").TextContent, StringComparison.Ordinal);
     }
 
+    /// <summary>Bereiche im Menü nach Namen, in jeder Sprache (Entscheidung 155); „Über mich“ steht unter U.</summary>
+    [Theory]
+    [InlineData("de", "Ablageorte")]
+    [InlineData("en", "About me")]
+    public void AreasInTheMenuAreSortedByName(string culture, string first)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        Services.AddSingleton(new SessionService(new AuthClient(new HttpClient()), new ReferenceMyLifeCrypto(), new WebAuthnService(JSInterop.JSRuntime)));
+        Services.AddSingleton<CultureService>();
+        AddAuthorization().SetAuthorized("anna@example.org");
+        var count = ObjectCatalog.Areas.Count(a => a.IsAvailable);
+
+        var layout = Render<MainLayout>(p => p.Add(x => x.Body, (RenderFragment)(_ => { })));
+
+        var names = layout.FindAll("a[href^='area/'], a[href='checklist']").Select(a => a.TextContent.Trim()).ToList();
+
+        Assert.Equal(count, names.Count);
+        Assert.Equal(names.Order(StringComparer.Create(CultureInfo.GetCultureInfo(culture), ignoreCase: true)), names);
+        Assert.Equal(first, names[0]);
+    }
+
     /// <summary>„Konto“ in der Seitenleiste endet mit „Abmelden“; das führt zur Anmeldeseite.</summary>
     [Fact]
     public async Task TheAccountGroupEndsWithLogout()

@@ -57,7 +57,8 @@
                     <MudNavLink Href="search" Icon="@Icons.Material.Outlined.Search">@L["NavSearch"]</MudNavLink>
                     <MudNavLink Href="payments" Icon="@Icons.Material.Outlined.Payments" data-testid="nav-payments">@L["PaymentsTitle"]</MudNavLink>
                     <MudNavGroup Title="@L["NavAreas"]" Icon="@Icons.Material.Outlined.FolderOpen" Expanded>
-                        @foreach (var area in ObjectCatalog.Areas.Where(a => a.IsAvailable))
+                        @* Nach dem Namen in der Sprache der Oberfläche (155). *@
+                        @foreach (var area in ObjectCatalog.Areas.Where(a => a.IsAvailable).OrderBy(a => L[$"Area_{a.Number}"].Value, StringComparer.CurrentCultureIgnoreCase))
                         {
                             <MudNavLink Href="@(area.Number == ObjectCatalog.ChecklistArea ? "checklist" : $"area/{area.Number}")" Icon="@AreaIcons.For(area.Number)">@L[$"Area_{area.Number}"]</MudNavLink>
                         }
