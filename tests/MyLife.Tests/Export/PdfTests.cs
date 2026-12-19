@@ -200,6 +200,24 @@ public sealed class PdfTests
         Assert.Contains("<4C696665> Tj", streams[0], StringComparison.Ordinal);
     }
 
+    /// <summary>Farben der Oberfläche (Entscheidung 154): Menühintergrund für Überschriften und Fußlinie, gebänderte Angaben.</summary>
+    [Fact]
+    public async Task PdfUsesTheColorsOfTheApp()
+    {
+        var palette = MyCommon.Ui.Theme.EckisTheme.Create(MyCommon.Ui.Theme.AppAccent.MyLife).PaletteLight;
+        static string Rgb(MudBlazor.Utilities.MudColor c) => string.Create(CultureInfo.InvariantCulture, $"{c.R / 255d:0.###} {c.G / 255d:0.###} {c.B / 255d:0.###}");
+        Assert.Equal(PdfLayout.MenuColor, Rgb(palette.DrawerBackground));
+        Assert.Equal(PdfLayout.MutedColor, Rgb(palette.TextSecondary));
+        Assert.Equal(PdfLayout.BandColor, Rgb(palette.TableStriped));
+        Assert.Equal(PdfLayout.TableLineColor, Rgb(palette.TableLines));
+
+        var streams = PdfReader.Streams(await SampleAsync(null), null);
+        Assert.All(streams, s => Assert.Contains(PdfLayout.MenuColor + " RG 0.5 w", s, StringComparison.Ordinal));
+
+        // IBAN mit Band, Notizen ohne; nach dem Ende des Datenblatts beginnt es wieder mit einem Band.
+        Assert.All(streams, s => Assert.Equal(1, s.Split(PdfLayout.BandColor + " rg").Length - 1));
+    }
+
     private static async Task<byte[]> SampleAsync(string? password)
     {
         var layout = new PdfLayout();
@@ -214,7 +232,7 @@ public sealed class PdfTests
         layout.Subheading("Girokonto Sparkasse");
         layout.Row("IBAN", "DE89 3704 0044 0532 0130 00");
         layout.Row("Notizen", string.Join(" ", Enumerable.Repeat("Ein langer Hinweis mit Umlauten äöü und „Anführungszeichen“.", 8)));
-        layout.Rule();
+        layout.EndRows();
         layout.NewPage();
         layout.Subheading("Schließfach");
         layout.Row("Fachnummer", "4711");

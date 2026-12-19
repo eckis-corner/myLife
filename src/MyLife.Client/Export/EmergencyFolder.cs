@@ -130,7 +130,7 @@ public sealed class EmergencyFolder(VaultService vault, SchemaText text, IString
             layout.Row(l["DocumentsTitle"], string.Join("\n", files.Select(f => string.IsNullOrWhiteSpace(f.Metadata.Label) ? f.Metadata.FileName : $"{f.Metadata.Label} ({f.Metadata.FileName})")));
         }
 
-        layout.Rule();
+        layout.EndRows();
     }
 
     private static string Escape(string value) => value.Replace("{", "{{", StringComparison.Ordinal).Replace("}", "}}", StringComparison.Ordinal);

@@ -307,6 +307,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | ---: | --- | --- |
 | 153 | Listen | Aufbau wie in myDocs (dort 259, 294, 295). **Neu** steht rechts neben der Überschrift. Darunter wechselt **Aktuell / Archiv / Papierkorb** die Liste; es ersetzt den Schalter „Beendete anzeigen“. **Archiv** heißt in myLife: beendete Einträge, am Datenmodell ändert sich nichts. Bei Bereichen, Zahlungen und in der Suche (dort **Alle** statt Aktuell, beendete sind enthalten); Dokumente am Eintrag haben nur **Aktuell / Papierkorb**, weil sie sich nicht einzeln beenden lassen. Die Checkliste bekommt nur den Knopf **Neu**, weil Vertrauenspersonen auch beendete Aufgaben sehen. **Auswählen** steht mit den Mehrfachaktionen direkt über der Liste und trifft nur sichtbare Zeilen. Das Feld **Filtern** steht im Kopf der Bereichsliste und ersetzt dort den oberen Pager; die Dokumentliste hat Spaltenfilter hinter dem Trichter. Alle Listen haben Kopf und Zeilenhöhe (60 Pixel) wie in myDocs. Die Einstellungen sind schon seit 150 eine Seite mit Reitern. |
 
+## Runde 31 (19.12.2026, Farben der PDFs)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 154 | Farben der PDFs | Ändert 68 und 71, wie in myDocs (dort 301): Notfallordner und Datenblatt nehmen die Farben der Oberfläche im hellen Modus. Titel, **Überschriften** und die feine Linie der Fußzeile (eine Kopfzeile gibt es nicht) haben die Farbe des Menühintergrunds #2A4256; die Linien um den Titel entfallen. Die Angaben sind **gebändert** ab der ersten Zeile mit #F7FAFC, Linien #D5DFE7, Bezeichnungen #53687A. Eine Titelzeile haben diese Tabellen nicht, wie das Datenblatt in der App. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

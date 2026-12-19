@@ -55,7 +55,7 @@ internal static class PdfLogo
         return string.Create(
             CultureInfo.InvariantCulture,
             $"{Amber} rg BT /F1 {size:0.##} Tf {x:0.##} {baseline:0.##} Td <{Convert.ToHexString(PdfFonts.Encode("my"))}> Tj ET " +
-            $"{PdfLayout.AccentColor} rg BT /F2 {size:0.##} Tf {life:0.##} {baseline:0.##} Td <{Convert.ToHexString(PdfFonts.Encode("Life"))}> Tj ET 0 g\n");
+            $"{PdfLayout.MenuColor} rg BT /F2 {size:0.##} Tf {life:0.##} {baseline:0.##} Td <{Convert.ToHexString(PdfFonts.Encode("Life"))}> Tj ET 0 g\n");
     }
 
     private static void RoundedRect(StringBuilder s, float x, float y, float w, float h, float r)

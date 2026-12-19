@@ -13,8 +13,8 @@ public sealed class PdfPage
 
 /// <summary>
 /// Setzt Text auf A4-Seiten im Satz der Vorlage „docs/design/Vorlage - eckis-corner.docx“ (Entscheidung 68): Ränder, Titel
-/// zwischen zwei Linien, Untertitel, Überschriften, Fließtext 11 pt im Blocksatz. Farben nach dem rixio-Design
-/// (Entscheidung 71): Überschriften in Graphit #202D39, Linien in Orange #FAA500. Statt Tahoma steht die
+/// ohne Linien, Untertitel, Überschriften, Fließtext 11 pt im Blocksatz. Farben der Oberfläche im hellen Modus
+/// (Entscheidung 154): Überschriften und Fußlinie wie der Menühintergrund, Angaben gebändert wie die Listen. Statt Tahoma steht die
 /// Standardschrift Helvetica (Tahoma darf nicht eingebettet weitergegeben werden). Bewusst einfach: kein eingebettetes Bild
 /// (das Logo ist Vektorgrafik, <see cref="PdfLogo"/>), keine Tabelle über Seiten. Seiten entstehen beim Schreiben; die Fußzeile mit Seitenzahlen setzt <see cref="PdfWriter"/>.
 /// </summary>
@@ -32,15 +32,25 @@ public sealed class PdfLayout
     public const float LabelWidth = 165f;
     public const float BodySize = 11f;
 
-    /// <summary>Farbe für Titel und Überschriften: Graphit #202D39 (rixio-Textfarbe) als PDF-RGB.</summary>
-    internal const string AccentColor = "0.125 0.176 0.224";
+    /// <summary>Innenabstand der Angaben links und rechts, damit der Text nicht am Rand des Bandes klebt.</summary>
+    private const float CellPadding = 6f;
 
-    /// <summary>Farbe für Linien: riXio-Orange #FAA500 als PDF-RGB (Strichfarbe).</summary>
-    internal const string RuleColor = "0.98 0.647 0";
+    /// <summary>Titel, Überschriften und Fußlinie: Hintergrund des Menüs #2A4256 als PDF-RGB.</summary>
+    public const string MenuColor = "0.165 0.259 0.337";
+
+    /// <summary>Bezeichnungen und Nebentexte: #53687A.</summary>
+    public const string MutedColor = "0.325 0.408 0.478";
+
+    /// <summary>Jede zweite Zeile der Angaben, beginnend mit der ersten: #F7FAFC.</summary>
+    public const string BandColor = "0.969 0.98 0.988";
+
+    /// <summary>Linien in Tabellen: #D5DFE7.</summary>
+    public const string TableLineColor = "0.835 0.875 0.906";
 
     private readonly List<PdfPage> _pages = [];
     private PdfPage? _page;
     private float _y;
+    private bool _band = true;
 
     private enum Tone
     {
@@ -84,13 +94,14 @@ public sealed class PdfLayout
         _y = bottom - 16;
     }
 
-    /// <summary>Titel der Vorlage: 28 pt fett, zentriert, zwischen zwei feinen Linien.</summary>
+    /// <summary>Titel der Vorlage: 28 pt fett, zentriert, ohne Linien (Entscheidung 154).</summary>
     public void Title(string text)
     {
         const float size = 28;
         const float indent = 8.5f;
         var lines = Wrap(text, size, true, ContentWidth - (2 * indent) - 8);
         var lineHeight = size * 1.5f;
+        _band = true;
         EnsurePage();
         if (_y < PageHeight - TopMargin)
         {
@@ -98,7 +109,6 @@ public sealed class PdfLayout
         }
 
         Reserve((lineHeight * Math.Min(lines.Count, 2)) + 12);
-        HorizontalLine(LeftMargin + indent, PageWidth - RightMargin - indent, _y, 0.5f, RuleColor + " RG");
         _y -= 4;
         foreach (var line in lines)
         {
@@ -107,7 +117,6 @@ public sealed class PdfLayout
             Text(Centered(line, size, true), _y + ((lineHeight - (size * 0.7f)) / 2), line, size, true, Tone.Accent);
         }
 
-        HorizontalLine(LeftMargin + indent, PageWidth - RightMargin - indent, _y, 0.5f, RuleColor + " RG");
         _y -= 6;
     }
 
@@ -129,29 +138,42 @@ public sealed class PdfLayout
     public void Paragraph(string text, float size = BodySize, bool bold = false, bool muted = false) =>
         Block(text, size, bold, before: 0, after: 4, muted ? Tone.Muted : Tone.Normal);
 
-    /// <summary>Zeile „Bezeichnung | Wert“; der Wert bricht in seiner Spalte um.</summary>
+    /// <summary>Zeile „Bezeichnung | Wert“; der Wert bricht in seiner Spalte um. Gebändert wie die Listen der App, auch über Seiten.</summary>
     public void Row(string label, string value, float size = 10)
     {
-        var labelLines = Wrap(label, size, true, LabelWidth - 8);
-        var valueLines = value.ReplaceLineEndings("\n").Split('\n').SelectMany(l => Wrap(l, size, false, ContentWidth - LabelWidth)).ToList();
+        var labelLines = Wrap(label, size, true, LabelWidth - CellPadding - 8);
+        var valueLines = value.ReplaceLineEndings("\n").Split('\n').SelectMany(l => Wrap(l, size, false, ContentWidth - LabelWidth - CellPadding)).ToList();
         var lineHeight = size * 1.35f;
         var lines = Math.Max(labelLines.Count, valueLines.Count);
         for (var i = 0; i < lines; i++)
         {
-            Reserve(lineHeight);
-            _y -= lineHeight;
+            // Die Grundlinie liegt um die Unterlänge über dem unteren Rand der Zeile; erste und letzte Zeile bekommen Luft.
+            var top = i == 0 ? 2f : 0;
+            var bottom = i == lines - 1 ? 2f : 0;
+            Reserve(lineHeight + top + bottom);
+            var descent = size * 0.35f;
+            if (_band)
+            {
+                _page!.Content.Append(CultureInfo.InvariantCulture,
+                    $"{BandColor} rg {LeftMargin:0.##} {_y - lineHeight - top - bottom:0.##} {ContentWidth:0.##} {lineHeight + top + bottom:0.##} re f 0 g\n");
+            }
+
+            _y -= lineHeight + top;
             if (i < labelLines.Count)
             {
-                Text(LeftMargin, _y, labelLines[i], size - 0.5f, true, Tone.Muted);
+                Text(LeftMargin + CellPadding, _y + descent, labelLines[i], size - 0.5f, true, Tone.Muted);
             }
 
             if (i < valueLines.Count)
             {
-                Text(LeftMargin + LabelWidth, _y, valueLines[i], size, false, Tone.Normal);
+                Text(LeftMargin + LabelWidth, _y + descent, valueLines[i], size, false, Tone.Normal);
             }
+
+            _y -= bottom;
         }
 
-        _y -= 2;
+        HorizontalLine(LeftMargin, PageWidth - RightMargin, _y, 0.5f, TableLineColor + " RG");
+        _band = !_band;
     }
 
     /// <summary>Eintrag im Inhaltsverzeichnis mit Seitenzahl rechts.</summary>
@@ -165,12 +187,11 @@ public sealed class PdfLayout
         Text(PageWidth - RightMargin - PdfFonts.Measure(number, size, false), _y, number, size, false, Tone.Normal);
     }
 
-    public void Rule()
+    /// <summary>Abschluss eines Datenblatts; die nächsten Angaben beginnen wieder mit einem Band.</summary>
+    public void EndRows()
     {
-        Reserve(10);
-        _y -= 5;
-        HorizontalLine(LeftMargin, PageWidth - RightMargin, _y, 0.5f, "0.8 G");
-        _y -= 5;
+        _band = true;
+        Space(10);
     }
 
     public void Space(float points)
@@ -291,8 +312,8 @@ public sealed class PdfLayout
         var content = _page!.Content;
         content.Append(tone switch
         {
-            Tone.Muted => "0.35 g ",
-            Tone.Accent => AccentColor + " rg ",
+            Tone.Muted => MutedColor + " rg ",
+            Tone.Accent => MenuColor + " rg ",
             _ => string.Empty,
         });
 
@@ -403,7 +424,7 @@ public static class PdfWriter
 
     private static string FooterOperators(string footer)
     {
-        // Wie die Fußzeile der Vorlage: linksbündig am Satzspiegel, darüber eine feine Linie in Orange;
+        // Wie die Fußzeile der Vorlage: linksbündig am Satzspiegel, darüber eine feine Linie in der Farbe des Menüs;
         // rechts das Logo als kleines Icon.
         const float size = 8;
         const float icon = 12;
@@ -412,7 +433,7 @@ public static class PdfWriter
         var line = PdfLayout.FooterBaseline + 12;
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"{PdfLayout.RuleColor} RG 0.5 w {left:0.##} {line:0.##} m {right:0.##} {line:0.##} l S 0 G " +
+            $"{PdfLayout.MenuColor} RG 0.5 w {left:0.##} {line:0.##} m {right:0.##} {line:0.##} l S 0 G " +
             $"0.45 g BT /F1 {size} Tf {left:0.##} {PdfLayout.FooterBaseline:0.##} Td <{Convert.ToHexString(PdfFonts.Encode(footer))}> Tj ET 0 g\n") +
             PdfLogo.Icon(right - icon, PdfLayout.FooterBaseline - 3, icon);
     }
