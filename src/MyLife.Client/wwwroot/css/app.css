@@ -411,13 +411,31 @@ h1:focus {
     background: linear-gradient(120deg, #202a33, #1a2026);
 }
 
-.mylife-rixio .mud-table-head .mud-table-cell {
+/* Listen (153): Kopf und Zeilenhöhe wie in myDocs (dort 294). Einfache Tabellen bekommen beides über mylife-list. */
+.mylife-rixio .mud-table-head .mud-table-cell,
+.mud-simple-table.mylife-list table thead tr > th {
     background: var(--mud-palette-background-gray);
     color: var(--mud-palette-text-secondary);
     font-size: 11px;
+    font-weight: 600;
     letter-spacing: 1.2px;
     text-transform: uppercase;
 }
+
+.mud-table-dense .mud-table-head .mud-table-cell,
+.mud-simple-table.mylife-list table thead tr > th { height: 40px; }
+
+.mud-table-dense .mud-table-body .mud-table-cell,
+.mud-simple-table.mylife-list table tbody tr > td { height: 60px; }
+
+/* Schmal stehen die Felder untereinander; dort bleibt es bei der Höhe des Inhalts. */
+@media (max-width: 599.98px) {
+    .mud-table-dense:is(.mud-xs-table, .mud-sm-table) .mud-table-body .mud-table-cell { height: auto; min-height: 40px; }
+}
+
+/* Filterzeile im Kopf der Dokumentliste: Eingaben in normaler Schrift. */
+.mylife-rixio .mylife-filter-row .mud-table-cell,
+.mylife-rixio .mylife-filter-row .mud-input { font-size: 0.875rem; font-weight: 400; letter-spacing: normal; text-transform: none; }
 
 /* Akzenttexte im hellen Modus lesbar halten. */
 .mylife-rixio-light .mud-primary-text,

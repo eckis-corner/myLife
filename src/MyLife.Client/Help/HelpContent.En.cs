@@ -106,7 +106,7 @@ public static partial class HelpContent
                 new("An example: your current account",
                     """
                     1. In the sidebar under **Areas**, click **Bank accounts & securities**.
-                    2. Choose **New Bank account**. The small arrow next to it offers the other types of the area, such as securities account or safe deposit box.
+                    2. Choose **New** at the top right, then **Bank account**. The other types of the area, such as securities account or safe deposit box, are there too.
                     3. Fill in bank, IBAN, account holder and powers of attorney. Required fields are marked; the IBAN check digits are verified.
                     4. Under **Wish for your survivors**, decide what should happen to the account, for example “close” or “keep running”.
                     5. **Save**. Then, under **Documents**, add the account agreement as a PDF or photo.
@@ -207,7 +207,7 @@ public static partial class HelpContent
                     """
                     1. In the sidebar under **Areas**, open the **Checklist**.
                     2. Choose **Use template**. The tasks of the template for Germany land in your vault, from the doctor to the tax office.
-                    3. Change, add or delete tasks like any other entry. **New task** creates your own.
+                    3. Change, add or delete tasks like any other entry. **New** creates your own.
                     """, StepCheck.PageOpened, "checklist"),
                 new("Linking tasks to entries",
                     """
@@ -448,7 +448,7 @@ public static partial class HelpContent
                 "Every entry belongs to an **area** and has a **type**, such as bank account, insurance or contract. The type determines the fields of the data sheet.",
                 [
                     "In the sidebar under **Areas**, open the area.",
-                    "Choose the large **New …** button, or another type of the area via the arrow next to it.",
+                    "Choose **New** at the top right. If the area has several types, pick the right one.",
                     "Fill in the fields. Required fields are marked; IBAN, BIC, email addresses and dates are checked.",
                     "Under **For all entries**, add title, notes, where the original is kept (from your **storage places**), expiry date and follow-up as needed.",
                     "**Save**. The entry is encrypted in your browser.",
@@ -460,15 +460,15 @@ public static partial class HelpContent
 
             new("bearbeiten-beenden", "Editing, ending and deleting", Icons.Material.Outlined.EditNote,
                 "Everyone",
-                "An entry that no longer exists, such as a cancelled contract, can be **ended** instead of deleted. It is kept for the record but no longer appears in the list.",
+                "An entry that no longer exists, such as a cancelled contract, can be **ended** instead of deleted. It is kept for the record, but moves from **Current** to the **Archive**.",
                 [
                     "Open the entry, choose **Edit**, make your changes, **Save**.",
                     "To end it: **More actions** (three dots) → **End**. **Reactivate** brings it back.",
                     "To delete it: **More actions** → **Delete**. The entry and its documents go to the **trash**.",
-                    "In an area's list, **Select** lets you end or delete several entries at once.",
+                    "In an area's list, **Select** lets you end several entries at once, reactivate them in the archive, or delete them.",
                 ],
                 [
-                    "The list shows ended entries with **Show ended**.",
+                    "Above the list you switch between **Current**, **Archive** (ended entries) and **Trash**. **Filter** only searches the list shown.",
                     "If someone has changed the entry elsewhere in the meantime, myLife tells you when saving; reload and apply your change again.",
                 ]),
 
@@ -476,7 +476,7 @@ public static partial class HelpContent
                 "Everyone",
                 "Deleted entries and documents stay in the trash for 30 days and are then removed permanently.",
                 [
-                    "Open **Settings → Trash**.",
+                    "Open **Settings → Trash** to see everything at once. **Trash** above a list shows the trash of that area or of the documents of one entry.",
                     "For the entry choose **Restore**, or **Delete permanently** if it should disappear right away.",
                 ],
                 [],
@@ -487,12 +487,13 @@ public static partial class HelpContent
                 "You can attach files to every entry: PDFs, photos, scans. Your browser encrypts them in blocks before they leave your computer.",
                 [
                     "Open the entry and go to **Documents**.",
-                    "Choose **Add file**, or **Take photo** on your phone.",
+                    "At the top right, choose **Add file**, or **Take photo** on your phone.",
                     "Add a label and date and choose **Encrypt and upload**.",
                     "To view, **Preview** (PDF and images); to download, **Save**.",
                 ],
                 [
                     "A file may be up to 25 MB.",
+                    "The funnel icon in the list header shows filters for label and date; **Trash** shows deleted documents of this entry.",
                     "If your browser shows no preview, save the file instead.",
                     "Search does not look inside PDFs. Important details therefore belong in the data sheet too.",
                 ]),
@@ -512,7 +513,7 @@ public static partial class HelpContent
                 "Everyone",
                 "Where is the will, the vehicle registration document, the key to the safe deposit box? You record these places once in the **Storage places** area. Every field that asks where something is kept then picks from this list: where the original is kept for every entry, plus keys, vehicle registration document, seed phrase, master password, donor card and tax records.",
                 [
-                    "In the sidebar under **Areas**, click **Storage places** and choose **New storage place**.",
+                    "In the sidebar under **Areas**, click **Storage places** and choose **New** at the top right.",
                     "Enter a name your family will understand, for example “filing cabinet in the study”. Under **Description**, explain exactly how to find it; add an address, **Access** and a contact on site as needed.",
                     "In an entry, choose a place from the list in the storage place field.",
                     "If the place is not there yet, create it with the icon next to the field. It is selected straight away; add a description and address later under **Storage places**.",
@@ -618,6 +619,7 @@ public static partial class HelpContent
                     "Click a result to open the entry.",
                 ],
                 [
+                    "**All** also searches ended entries, **Archive** only those, **Trash** the deleted ones.",
                     "Search runs only in your browser over the decrypted entries. It does not search the content of PDFs.",
                 ],
                 "search", "Search"),
@@ -632,7 +634,7 @@ public static partial class HelpContent
                     "Click a payment to open the entry.",
                 ],
                 [
-                    "Only current entries with an amount count. Ended entries and loans owed to you are left out.",
+                    "Only current entries with an amount count. Loans owed to you are left out; ended entries are under **Archive**.",
                     "A payment without a **frequency** is not included in the totals; the page points this out.",
                 ],
                 "payments", "Payments"),
@@ -736,7 +738,7 @@ public static partial class HelpContent
                     "The first time, choose **Use template** (template for Germany) or **Start without template**.",
                     "Open and edit a task: **When** (first 24 hours, first week, first month, later), text, **Responsible**.",
                     "Under **Related entries from area**, choose an area and, if needed, **Only entries with the wish**, for example “cancel”.",
-                    "Add your own tasks with **New task**.",
+                    "Add your own tasks with **New**.",
                 ],
                 [
                     "Release the checklist under **Trusted persons** like any other area. People only see linked entries from areas they are allowed to see.",

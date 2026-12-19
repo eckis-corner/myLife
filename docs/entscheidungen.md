@@ -301,6 +301,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | 151 | Bereichsname | Bereich 10 heißt **Kontakte & Firmen** statt „Wichtige Kontakte“ (MyCommon 0.9.1, myDocs 289). Nummer und Schlüssel bleiben; Freigaben und verschlüsselte Einträge sind nicht betroffen. |
 | 152 | Abgleich | Geänderte Verknüpfungen zeigt die Liste der Änderungen als „Ablageorte und Firmen“, nicht mehr nur als „Ablageorte“. Kontakte hinter Verweisen liefert myDocs jetzt mit (myDocs 290). Die Anleitung hat ein eigenes Thema zum Abgleich. |
 
+## Runde 30 (19.12.2026, Listen wie in myDocs)
+
+| Nr. | Thema | Entscheidung |
+| ---: | --- | --- |
+| 153 | Listen | Aufbau wie in myDocs (dort 259, 294, 295). **Neu** steht rechts neben der Überschrift. Darunter wechselt **Aktuell / Archiv / Papierkorb** die Liste; es ersetzt den Schalter „Beendete anzeigen“. **Archiv** heißt in myLife: beendete Einträge, am Datenmodell ändert sich nichts. Bei Bereichen, Zahlungen und in der Suche (dort **Alle** statt Aktuell, beendete sind enthalten); Dokumente am Eintrag haben nur **Aktuell / Papierkorb**, weil sie sich nicht einzeln beenden lassen. Die Checkliste bekommt nur den Knopf **Neu**, weil Vertrauenspersonen auch beendete Aufgaben sehen. **Auswählen** steht mit den Mehrfachaktionen direkt über der Liste und trifft nur sichtbare Zeilen. Das Feld **Filtern** steht im Kopf der Bereichsliste und ersetzt dort den oberen Pager; die Dokumentliste hat Spaltenfilter hinter dem Trichter. Alle Listen haben Kopf und Zeilenhöhe (60 Pixel) wie in myDocs. Die Einstellungen sind schon seit 150 eine Seite mit Reitern. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

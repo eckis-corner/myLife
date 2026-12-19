@@ -15,7 +15,10 @@ public sealed class VaultSearch(VaultService vault, SchemaText text)
 {
     private const CompareOptions Options = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
 
-    public IReadOnlyList<SearchHit> Search(string? query, bool includeEnded = true, int limit = 200)
+    /// <param name="query">Suchbegriffe.</param>
+    /// <param name="view">Alle Einträge samt beendeten, nur die beendeten (Archiv) oder die im Papierkorb (<see cref="ListViews"/>).</param>
+    /// <param name="limit">Höchstens so viele Treffer.</param>
+    public IReadOnlyList<SearchHit> Search(string? query, string view = ListViews.Current, int limit = 200)
     {
         var terms = (query ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (terms.Length == 0)
@@ -25,7 +28,7 @@ public sealed class VaultSearch(VaultService vault, SchemaText text)
 
         var compare = CultureInfo.CurrentCulture.CompareInfo;
         var hits = new List<SearchHit>();
-        foreach (var item in vault.Current.Where(i => includeEnded || i.Status == ObjectStatus.Active))
+        foreach (var item in vault.Items.Where(i => i.IsDeleted == (view == ListViews.Trash) && (view != ListViews.Archive || i.Status == ObjectStatus.Ended)))
         {
             var texts = IndexTexts(item).Where(t => !string.IsNullOrWhiteSpace(t)).ToList();
             if (!terms.All(term => texts.Any(t => compare.IndexOf(t, term, Options) >= 0)))

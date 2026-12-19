@@ -18,8 +18,9 @@
         <MudText Typo="Typo.h4" HtmlTag="h1">@L["Area_12"]</MudText>
         @if (_tasks.Count > 0)
         {
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" Href="object/new/task" data-testid="checklist-new">
-                @L["ChecklistNewTask"]
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" Href="object/new/task"
+                       aria-label="@L["ChecklistNewTask"]" data-testid="checklist-new">
+                @L["New"]
             </MudButton>
         }
     </MudStack>

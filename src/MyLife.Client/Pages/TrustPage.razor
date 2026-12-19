@@ -32,7 +32,7 @@
         </MudAlert>
     }
 
-    <MudTable T="Trustee" Items="_trustees" Loading="_loading" Hover Striped Dense="false" Elevation="1" Breakpoint="Breakpoint.Sm"
+    <MudTable T="Trustee" Items="_trustees" Loading="_loading" Hover Striped Dense Elevation="1" Breakpoint="Breakpoint.Sm"
               LoadingProgressColor="Color.Primary" OnRowClick="@((TableRowClickEventArgs<Trustee> e) => Navigation.NavigateTo($"trust/{e.Item!.Person.Person.Id}"))"
               RowStyle="cursor: pointer" data-testid="trustees">
         <HeaderContent>

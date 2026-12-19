@@ -8,25 +8,96 @@
 @inject ISnackbar Snackbar
 
 <MudStack Spacing="2">
-    @if (_files.Count == 0)
+    <MudStack Row AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="2">
+        <MudText Typo="Typo.h6" HtmlTag="h2">@L["DocumentsTitle"]</MudText>
+        <MudSpacer />
+        @if (!ReadOnly)
+        {
+            <ListViewSwitch View="@_view" ViewChanged="ViewChanged" NoArchive />
+            @* Die Eingabefelder bleiben immer im DOM: Blazor liest die gewählte Datei erst beim Hochladen über das Element. *@
+            <InputFile id="@_fileInputId" class="mylife-hidden-input" OnChange="Select" data-testid="document-input" />
+            <InputFile id="@_photoInputId" class="mylife-hidden-input" OnChange="Select" accept="image/*" capture="environment" />
+            <MudButton HtmlTag="label" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PhotoCamera" for="@_photoInputId" Disabled="_busy">
+                @L["DocumentPhoto"]
+            </MudButton>
+            <MudButton HtmlTag="label" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile" for="@_fileInputId" Disabled="_busy">
+                @L["DocumentAdd"]
+            </MudButton>
+        }
+    </MudStack>
+
+    @if (!ReadOnly && _selected is not null)
+    {
+        <MudPaper Outlined Class="pa-3">
+            <MudStack Spacing="2">
+                <MudText Typo="Typo.body2"><b>@_selected.Name</b> · @FormatSize(_selected.Size)</MudText>
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="8">
+                        <MudTextField T="string" @bind-Value="_label" Label="@L["DocumentLabel"]" Variant="Variant.Outlined" Margin="Margin.Dense" MaxLength="200" />
+                    </MudItem>
+                    <MudItem xs="12" sm="4">
+                        <MudDatePicker @bind-Date="_date" Label="@L["DocumentDate"]" Variant="Variant.Outlined" Margin="Margin.Dense" Editable Clearable />
+                    </MudItem>
+                </MudGrid>
+                @if (_busy)
+                {
+                    <MudProgressLinear Value="@(_progress * 100)" Color="Color.Primary" />
+                }
+                <MudStack Row Justify="Justify.FlexEnd" Spacing="2">
+                    <MudButton Variant="Variant.Text" Disabled="_busy" OnClick="Cancel">@L["Cancel"]</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Lock" Disabled="_busy" OnClick="UploadAsync"
+                               data-testid="document-upload">@L["DocumentUpload"]</MudButton>
+                </MudStack>
+            </MudStack>
+        </MudPaper>
+    }
+
+    @if (_view == ListViews.Trash)
+    {
+        <TrashList ObjectId="ObjectId" />
+    }
+    else if (_files.Count == 0)
     {
         <MudText Typo="Typo.body2" Class="mylife-muted"><i>@L["DocumentsEmpty"]</i></MudText>
     }
     else
     {
-        <MudTable Items="_files" Hover Dense="false" Striped Elevation="0" Breakpoint="Breakpoint.Sm" data-testid="documents">
+        <MudTable T="VaultFile" Items="_files" Filter="Matches" Hover Dense Striped Elevation="0" Breakpoint="Breakpoint.Sm" CustomHeader data-testid="documents">
             <HeaderContent>
-                <MudTh>@L["DocumentLabel"]</MudTh>
-                <MudTh>@L["DocumentDate"]</MudTh>
-                <MudTh>@L["DocumentSize"]</MudTh>
-                <MudTh />
+                <MudTHeadRow>
+                    <MudTh><MudTableSortLabel T="VaultFile" SortBy="Label">@L["DocumentLabel"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel T="VaultFile" SortBy="f => f.Metadata.Date ?? DateOnly.MinValue">@L["DocumentDate"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel T="VaultFile" SortBy="f => f.Metadata.Size">@L["DocumentSize"]</MudTableSortLabel></MudTh>
+                    <MudTh Style="text-align: right">
+                        <MudTooltip Text="@L["Filter"]">
+                            <MudIconButton Icon="@(_showFilters ? Icons.Material.Filled.FilterAltOff : Icons.Material.Outlined.FilterAlt)" Size="Size.Small" aria-label="@L["Filter"]"
+                                           aria-pressed="@(_showFilters ? "true" : "false")" OnClick="ToggleFilters" data-testid="document-filter-toggle" />
+                        </MudTooltip>
+                    </MudTh>
+                </MudTHeadRow>
+                @if (_showFilters)
+                {
+                    @* Spaltenfilter wie in myDocs: wirken zusammen, jede leere Angabe lässt alles durch. *@
+                    <MudTHeadRow Class="mylife-filter-row" data-testid="document-filters">
+                        <MudTh>
+                            <MudTextField T="string" @bind-Value="_labelFilter" Immediate Clearable Margin="Margin.Dense" Placeholder="@L["Filter"]" Adornment="Adornment.Start"
+                                          AdornmentIcon="@Icons.Material.Filled.Search" UserAttributes="@(new() { ["aria-label"] = L["DocumentLabel"].Value, ["data-testid"] = "document-filter-label" })" />
+                        </MudTh>
+                        <MudTh>
+                            <MudTextField T="string" @bind-Value="_dateFilter" Immediate Clearable Margin="Margin.Dense" Placeholder="@L["DocumentFilterDateHint"]" Style="min-width: 110px"
+                                          UserAttributes="@(new() { ["aria-label"] = L["DocumentDate"].Value, ["data-testid"] = "document-filter-date" })" />
+                        </MudTh>
+                        <MudTh />
+                        <MudTh />
+                    </MudTHeadRow>
+                }
             </HeaderContent>
             <RowTemplate>
                 <MudTd DataLabel="@L["DocumentLabel"]">
-                    <b>@(string.IsNullOrWhiteSpace(context.Metadata.Label) ? context.Metadata.FileName : context.Metadata.Label)</b>
+                    <b>@Label(context)</b>
                     <div class="mylife-muted">@context.Metadata.FileName</div>
                 </MudTd>
-                <MudTd DataLabel="@L["DocumentDate"]">@(context.Metadata.Date?.ToString("d", CultureInfo.CurrentCulture) ?? "–")</MudTd>
+                <MudTd DataLabel="@L["DocumentDate"]">@Date(context)</MudTd>
                 <MudTd DataLabel="@L["DocumentSize"]">@FormatSize(context.Metadata.Size)</MudTd>
                 <MudTd Style="white-space: nowrap; text-align: right">
                     @if (BrowserFiles.CanPreview(context.Metadata.ContentType))
@@ -46,51 +117,12 @@
                     }
                 </MudTd>
             </RowTemplate>
+            <NoRecordsContent><MudText Typo="Typo.body2" Class="pa-4">@L["FilterNoHits"]</MudText></NoRecordsContent>
         </MudTable>
     }
-
-    @if (!ReadOnly)
+    @if (!ReadOnly && _view == ListViews.Current)
     {
-        @* Die Eingabefelder bleiben immer im DOM: Blazor liest die gewählte Datei erst beim Hochladen über das Element. *@
-        <InputFile id="@_fileInputId" class="mylife-hidden-input" OnChange="Select" data-testid="document-input" />
-        <InputFile id="@_photoInputId" class="mylife-hidden-input" OnChange="Select" accept="image/*" capture="environment" />
-        @if (_selected is null)
-        {
-            <MudStack Row Wrap="Wrap.Wrap" Spacing="2">
-                <MudButton HtmlTag="label" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.UploadFile" for="@_fileInputId" Disabled="_busy">
-                    @L["DocumentAdd"]
-                </MudButton>
-                <MudButton HtmlTag="label" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PhotoCamera" for="@_photoInputId" Disabled="_busy">
-                    @L["DocumentPhoto"]
-                </MudButton>
-            </MudStack>
-            <MudText Typo="Typo.caption" Class="mylife-muted">@L["DocumentLimit", VaultLimits.MaxDocumentBytes / 1024 / 1024]</MudText>
-        }
-        else
-        {
-            <MudPaper Outlined Class="pa-3">
-                <MudStack Spacing="2">
-                    <MudText Typo="Typo.body2"><b>@_selected.Name</b> · @FormatSize(_selected.Size)</MudText>
-                    <MudGrid Spacing="2">
-                        <MudItem xs="12" sm="8">
-                            <MudTextField T="string" @bind-Value="_label" Label="@L["DocumentLabel"]" Variant="Variant.Outlined" Margin="Margin.Dense" MaxLength="200" />
-                        </MudItem>
-                        <MudItem xs="12" sm="4">
-                            <MudDatePicker @bind-Date="_date" Label="@L["DocumentDate"]" Variant="Variant.Outlined" Margin="Margin.Dense" Editable Clearable />
-                        </MudItem>
-                    </MudGrid>
-                    @if (_busy)
-                    {
-                        <MudProgressLinear Value="@(_progress * 100)" Color="Color.Primary" />
-                    }
-                    <MudStack Row Justify="Justify.FlexEnd" Spacing="2">
-                        <MudButton Variant="Variant.Text" Disabled="_busy" OnClick="Cancel">@L["Cancel"]</MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Lock" Disabled="_busy" OnClick="UploadAsync"
-                                   data-testid="document-upload">@L["DocumentUpload"]</MudButton>
-                    </MudStack>
-                </MudStack>
-            </MudPaper>
-        }
+        <MudText Typo="Typo.caption" Class="mylife-muted">@L["DocumentLimit", VaultLimits.MaxDocumentBytes / 1024 / 1024]</MudText>
     }
 </MudStack>
 
@@ -103,6 +135,32 @@
     private DateTime? _date;
     private bool _busy;
     private double _progress;
+    private string _view = ListViews.Current;
+    private bool _showFilters;
+    private string? _labelFilter;
+    private string? _dateFilter;
+
+    private static string Label(VaultFile file) => string.IsNullOrWhiteSpace(file.Metadata.Label) ? file.Metadata.FileName : file.Metadata.Label;
+
+    private static string Date(VaultFile file) => file.Metadata.Date?.ToString("d", CultureInfo.CurrentCulture) ?? "–";
+
+    private bool Matches(VaultFile file) =>
+        (string.IsNullOrWhiteSpace(_labelFilter) || Label(file).Contains(_labelFilter.Trim(), StringComparison.CurrentCultureIgnoreCase)
+            || file.Metadata.FileName.Contains(_labelFilter.Trim(), StringComparison.CurrentCultureIgnoreCase))
+        && (string.IsNullOrWhiteSpace(_dateFilter) || Date(file).Contains(_dateFilter.Trim(), StringComparison.CurrentCultureIgnoreCase));
+
+    /// <summary>Zugeklappt filtert nichts mehr, sonst fehlten Zeilen ohne sichtbaren Grund.</summary>
+    private void ToggleFilters()
+    {
+        _showFilters = !_showFilters;
+        _labelFilter = _dateFilter = null;
+    }
+
+    private void ViewChanged(string view)
+    {
+        _view = view;
+        Refresh();
+    }
 
     [Parameter, EditorRequired] public Guid ObjectId { get; set; }
 
@@ -121,6 +179,7 @@
             return;
         }
 
+        _view = ListViews.Current;
         _selected = file;
         _label = Path.GetFileNameWithoutExtension(file.Name);
         _date = null;

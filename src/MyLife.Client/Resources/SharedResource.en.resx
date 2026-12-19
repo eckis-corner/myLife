@@ -137,6 +137,7 @@
   <data name="AdminWaiting" xml:space="preserve"><value>Waiting period</value></data>
   <data name="AdminWaitingHint" xml:space="preserve"><value>After the last unanswered reminder, until access is released.</value></data>
   <data name="AppName" xml:space="preserve"><value>myLife</value></data>
+  <data name="ArchiveEmpty" xml:space="preserve"><value>No ended entries.</value></data>
   <data name="Area" xml:space="preserve"><value>Area</value></data>
   <data name="AreaEmpty" xml:space="preserve"><value>No entries in this area yet.</value></data>
   <data name="AreaNotAvailable" xml:space="preserve"><value>This area does not exist.</value></data>
@@ -407,6 +408,7 @@
   <data name="DocumentDeleteText" xml:space="preserve"><value>“{0}” will be permanently deleted after 30 days.</value></data>
   <data name="DocumentDeleteTitle" xml:space="preserve"><value>Move document to trash?</value></data>
   <data name="DocumentDownload" xml:space="preserve"><value>Save</value></data>
+  <data name="DocumentFilterDateHint" xml:space="preserve"><value>e.g. 2026</value></data>
   <data name="DocumentLabel" xml:space="preserve"><value>Label</value></data>
   <data name="DocumentLimit" xml:space="preserve"><value>Up to {0} MB per file. The file is encrypted in your browser.</value></data>
   <data name="DocumentPhoto" xml:space="preserve"><value>Take photo</value></data>
@@ -762,6 +764,8 @@
   <data name="Field_walletKind" xml:space="preserve"><value>Type</value></data>
   <data name="Field_website" xml:space="preserve"><value>Website</value></data>
   <data name="Field_wishText" xml:space="preserve"><value>Text</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="FilterNoHits" xml:space="preserve"><value>No matches for this filter.</value></data>
   <data name="FolderAsOf" xml:space="preserve"><value>As of {0}</value></data>
   <data name="FolderContents" xml:space="preserve"><value>Contents</value></data>
   <data name="FolderEmpty" xml:space="preserve"><value>No entries selected.</value></data>
@@ -855,6 +859,11 @@
   <data name="LifesignDone" xml:space="preserve"><value>Thank you, {0}. Your life sign has been saved.</value></data>
   <data name="LifesignInvalid" xml:space="preserve"><value>This link is invalid or has already been used. Simply sign in; that also counts as a life sign.</value></data>
   <data name="LifesignTitle" xml:space="preserve"><value>Life sign</value></data>
+  <data name="ListViewLabel" xml:space="preserve"><value>List view</value></data>
+  <data name="ListView_all" xml:space="preserve"><value>All</value></data>
+  <data name="ListView_archive" xml:space="preserve"><value>Archive</value></data>
+  <data name="ListView_current" xml:space="preserve"><value>Current</value></data>
+  <data name="ListView_trash" xml:space="preserve"><value>Trash</value></data>
   <data name="Loading" xml:space="preserve"><value>Loading …</value></data>
   <data name="LocationCreate" xml:space="preserve"><value>Create</value></data>
   <data name="LocationCreated" xml:space="preserve"><value>Storage place “{0}” created.</value></data>
@@ -1438,7 +1447,6 @@ Your rights: You can ask for access, correction and deletion at any time. Please
   <data name="SharedOwnerKeyChanged" xml:space="preserve"><value>This person's key has changed. Careful: the content may not come from them.</value></data>
   <data name="SharedText" xml:space="preserve"><value>What others already share with you today, read only. Decryption happens in your browser with your own key.</value></data>
   <data name="SharedTitle" xml:space="preserve"><value>Shared with me</value></data>
-  <data name="ShowEnded" xml:space="preserve"><value>Show ended</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
   <data name="SomeFailed" xml:space="preserve"><value>{0} entries could not be changed.</value></data>
   <data name="SortBy" xml:space="preserve"><value>Sort by</value></data>

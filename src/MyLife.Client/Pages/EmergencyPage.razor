@@ -100,7 +100,7 @@
                 }
                 else
                 {
-                    <MudSimpleTable Dense Elevation="0">
+                    <MudSimpleTable Dense Class="mylife-list" Elevation="0">
                         <tbody>
                             <tr><th scope="row">@L["EmergencyLastLifesign"]</th><td>@Date(_status.LastLifesignAt)</td></tr>
                             @if (_status.NextReminderAt is { } next)

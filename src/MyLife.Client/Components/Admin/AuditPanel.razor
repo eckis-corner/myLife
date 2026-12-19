@@ -9,7 +9,7 @@
 <MudStack Spacing="3">
     <MudText Typo="Typo.body2" Class="mylife-muted">@L["AuditText"]</MudText>
 
-    <MudTable T="AuditEntryDto" ServerData="LoadAsync" Hover Striped Dense="false" Elevation="1" RowsPerPage="50" Breakpoint="Breakpoint.Sm"
+    <MudTable T="AuditEntryDto" ServerData="LoadAsync" Hover Striped Dense Elevation="1" RowsPerPage="50" Breakpoint="Breakpoint.Sm"
               LoadingProgressColor="Color.Primary" data-testid="audit-table">
         <ToolBarContent>
             <MudTablePager PageSizeOptions="@PageSizes" RowsPerPageString="@L["RowsPerPage"]" InfoFormat="@L["PagerInfo"]" />

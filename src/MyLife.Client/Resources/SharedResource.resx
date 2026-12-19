@@ -137,6 +137,7 @@
   <data name="AdminWaiting" xml:space="preserve"><value>Wartezeit</value></data>
   <data name="AdminWaitingHint" xml:space="preserve"><value>Nach der letzten Erinnerung ohne Reaktion, bis der Zugang freigegeben wird.</value></data>
   <data name="AppName" xml:space="preserve"><value>myLife</value></data>
+  <data name="ArchiveEmpty" xml:space="preserve"><value>Keine beendeten Einträge.</value></data>
   <data name="Area" xml:space="preserve"><value>Bereich</value></data>
   <data name="AreaEmpty" xml:space="preserve"><value>Noch keine Einträge in diesem Bereich.</value></data>
   <data name="AreaNotAvailable" xml:space="preserve"><value>Diesen Bereich gibt es nicht.</value></data>
@@ -407,6 +408,7 @@
   <data name="DocumentDeleteText" xml:space="preserve"><value>„{0}“ wird nach 30 Tagen endgültig gelöscht.</value></data>
   <data name="DocumentDeleteTitle" xml:space="preserve"><value>Dokument in den Papierkorb?</value></data>
   <data name="DocumentDownload" xml:space="preserve"><value>Speichern</value></data>
+  <data name="DocumentFilterDateHint" xml:space="preserve"><value>z. B. 2026</value></data>
   <data name="DocumentLabel" xml:space="preserve"><value>Bezeichnung</value></data>
   <data name="DocumentLimit" xml:space="preserve"><value>Bis {0} MB je Datei. Die Datei wird in deinem Browser verschlüsselt.</value></data>
   <data name="DocumentPhoto" xml:space="preserve"><value>Foto aufnehmen</value></data>
@@ -762,6 +764,8 @@
   <data name="Field_walletKind" xml:space="preserve"><value>Art</value></data>
   <data name="Field_website" xml:space="preserve"><value>Website</value></data>
   <data name="Field_wishText" xml:space="preserve"><value>Text</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtern</value></data>
+  <data name="FilterNoHits" xml:space="preserve"><value>Kein Treffer für diesen Filter.</value></data>
   <data name="FolderAsOf" xml:space="preserve"><value>Stand: {0}</value></data>
   <data name="FolderContents" xml:space="preserve"><value>Inhalt</value></data>
   <data name="FolderEmpty" xml:space="preserve"><value>Keine Einträge ausgewählt.</value></data>
@@ -855,6 +859,11 @@
   <data name="LifesignDone" xml:space="preserve"><value>Danke, {0}. Dein Lebenszeichen ist gespeichert.</value></data>
   <data name="LifesignInvalid" xml:space="preserve"><value>Dieser Link ist ungültig oder wurde schon verwendet. Melde dich einfach an; das zählt auch als Lebenszeichen.</value></data>
   <data name="LifesignTitle" xml:space="preserve"><value>Lebenszeichen</value></data>
+  <data name="ListViewLabel" xml:space="preserve"><value>Ansicht der Liste</value></data>
+  <data name="ListView_all" xml:space="preserve"><value>Alle</value></data>
+  <data name="ListView_archive" xml:space="preserve"><value>Archiv</value></data>
+  <data name="ListView_current" xml:space="preserve"><value>Aktuell</value></data>
+  <data name="ListView_trash" xml:space="preserve"><value>Papierkorb</value></data>
   <data name="Loading" xml:space="preserve"><value>Wird geladen …</value></data>
   <data name="LocationCreate" xml:space="preserve"><value>Anlegen</value></data>
   <data name="LocationCreated" xml:space="preserve"><value>Ablageort „{0}“ angelegt.</value></data>
@@ -1438,7 +1447,6 @@ Deine Rechte: Du kannst jederzeit Auskunft, Berichtigung und Löschung verlangen
   <data name="SharedOwnerKeyChanged" xml:space="preserve"><value>Der Schlüssel dieser Person hat sich geändert. Vorsicht: Die Inhalte könnten nicht von ihr stammen.</value></data>
   <data name="SharedText" xml:space="preserve"><value>Was andere schon heute mit dir teilen, nur zum Lesen. Entschlüsselt wird in deinem Browser mit deinem eigenen Schlüssel.</value></data>
   <data name="SharedTitle" xml:space="preserve"><value>Mit mir geteilt</value></data>
-  <data name="ShowEnded" xml:space="preserve"><value>Beendete anzeigen</value></data>
   <data name="SkipToContent" xml:space="preserve"><value>Zum Inhalt springen</value></data>
   <data name="SomeFailed" xml:space="preserve"><value>{0} Einträge konnten nicht geändert werden.</value></data>
   <data name="SortBy" xml:space="preserve"><value>Sortieren nach</value></data>

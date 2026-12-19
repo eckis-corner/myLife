@@ -1,0 +1,26 @@
+@* Über jeder Liste wie in myDocs (153): Aktuell, Archiv (beendete Einträge) oder Papierkorb. *@
+@inject IStringLocalizer<SharedResource> L
+
+<MudToggleGroup T="string" Value="View" ValueChanged="ChangeAsync" Size="Size.Small" Color="Color.Primary" SelectionMode="SelectionMode.SingleSelection"
+                Style="@($"width: fit-content; min-width: {(NoArchive ? 12 : 18)}rem; max-width: 100%")" aria-label="@L["ListViewLabel"]" data-testid="list-view">
+    <MudToggleItem Value="@ListViews.Current" Text="@(All ? L["ListView_all"] : L["ListView_current"])" data-testid="list-view-current" />
+    @if (!NoArchive)
+    {
+        <MudToggleItem Value="@ListViews.Archive" Text="@L["ListView_archive"]" data-testid="list-view-archive" />
+    }
+    <MudToggleItem Value="@ListViews.Trash" Text="@L["ListView_trash"]" data-testid="list-view-trash" />
+</MudToggleGroup>
+
+@code {
+    [Parameter] public string View { get; set; } = ListViews.Current;
+
+    [Parameter] public EventCallback<string> ViewChanged { get; set; }
+
+    /// <summary>Die Liste selbst zeigt auch Archiviertes, etwa die Suche.</summary>
+    [Parameter] public bool All { get; set; }
+
+    /// <summary>Ohne Archiv: Dokumente lassen sich in myLife nicht einzeln beenden.</summary>
+    [Parameter] public bool NoArchive { get; set; }
+
+    private Task ChangeAsync(string? view) => ViewChanged.InvokeAsync(view ?? ListViews.Current);
+}

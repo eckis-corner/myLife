@@ -57,6 +57,8 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         Services.AddSingleton(new AppInfoClient(_browser.Http));
         Services.AddSingleton(new MyDocsBridge(_browser.Api, _browser.Vault, _browser.Crypto, _browser.Session, () => _myDocs));
         _auth = AddAuthorization();
+        // MudBlazor fragt beim Abbau von Popovern danach.
+        Renderer.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
         _popovers = Render<MudBlazor.MudPopoverProvider>();
     }
 
@@ -338,6 +340,95 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         search.WaitForAssertion(() => Assert.NotNull(search.Find("input[data-testid=search-input]")));
         search.Find("input[data-testid=search-input]").Input("inwx");
         search.WaitForAssertion(() => Assert.Contains("familie-beispiel.de", search.Find("[data-testid=search-results]").TextContent, StringComparison.Ordinal));
+    }
+
+    /// <summary>Listen wie in myDocs (153): Aktuell, Archiv und Papierkorb eines Bereichs, Filter, Mehrfachaktionen nur für Sichtbares.</summary>
+    [Fact]
+    public async Task AreaListSwitchesBetweenCurrentArchiveAndTrash()
+    {
+        await _browser.Vault.CreateAsync("domain", new VaultPayload { Title = "aktuell-eins.de", Fields = { ["domainName"] = "aktuell-eins.de", ["registrar"] = "Netcup" } });
+        await _browser.Vault.CreateAsync("domain", new VaultPayload { Title = "aktuell-zwei.de", Fields = { ["domainName"] = "aktuell-zwei.de" } });
+        var ended = await _browser.Vault.CreateAsync("domain", new VaultPayload { Title = "beendet.de", Fields = { ["domainName"] = "beendet.de" } });
+        await _browser.Vault.UpdateAsync(ended, ended.Payload.Clone(), ObjectStatus.Ended);
+        var deleted = await _browser.Vault.CreateAsync("domain", new VaultPayload { Title = "geloescht.de", Fields = { ["domainName"] = "geloescht.de" } });
+        await _browser.Vault.DeleteAsync(deleted.Id);
+        var other = await _browser.Vault.CreateAsync("otherWish", new VaultPayload { Title = "Anderer Bereich", Fields = { ["wishText"] = "x" } });
+        await _browser.Vault.DeleteAsync(other.Id);
+
+        var area = Render<AreaPage>(p => p.Add(x => x.Number, 8));
+        string Table(string id) => area.Find($"[data-testid={id}]").TextContent;
+        area.WaitForAssertion(() => Assert.Contains("aktuell-eins.de", Table("objects-table"), StringComparison.Ordinal));
+        Assert.DoesNotContain("beendet.de", Table("objects-table"), StringComparison.Ordinal);
+
+        // Alles ankreuzen, dann filtern: Nur die sichtbare Zeile ist gemeint.
+        area.Find("input[data-testid=select-mode]").Change(true);
+        area.Find("[data-testid=objects-table] thead input[type=checkbox]").Change(true);
+        area.WaitForAssertion(() => Assert.NotNull(area.Find("[data-testid=end-selected]")));
+        area.Find("input[data-testid=area-filter]").Input("netcup");
+        area.WaitForAssertion(() => Assert.DoesNotContain("aktuell-zwei.de", Table("objects-table"), StringComparison.Ordinal));
+        Assert.Contains("1 ausgewählt", area.Find("[data-testid=selection-bar]").TextContent, StringComparison.Ordinal);
+        area.Find("[data-testid=end-selected]").Click();
+        area.WaitForAssertion(() => Assert.Equal(ObjectStatus.Ended, _browser.Vault.Current.Single(i => i.Title == "aktuell-eins.de").Status));
+        Assert.Equal(ObjectStatus.Active, _browser.Vault.Current.Single(i => i.Title == "aktuell-zwei.de").Status);
+
+        area.Find("input[data-testid=area-filter]").Input(string.Empty);
+        area.Find("[data-testid=list-view-archive]").Click();
+        area.WaitForAssertion(() => Assert.Contains("beendet.de", Table("objects-table"), StringComparison.Ordinal));
+        Assert.DoesNotContain("aktuell-zwei.de", Table("objects-table"), StringComparison.Ordinal);
+
+        area.Find("[data-testid=list-view-trash]").Click();
+        area.WaitForAssertion(() => Assert.Contains("geloescht.de", Table("trash-table"), StringComparison.Ordinal));
+        Assert.DoesNotContain("Anderer Bereich", Table("trash-table"), StringComparison.Ordinal);
+        area.Find("[data-testid=restore]").Click();
+        area.WaitForAssertion(() => Assert.False(_browser.Vault.Find(deleted.Id)!.IsDeleted));
+
+        // Ein anderer Bereich beginnt wieder bei „Aktuell“.
+        area.Find("[data-testid=list-view-trash]").Click();
+        area.Render(p => p.Add(x => x.Number, 7));
+        area.WaitForAssertion(() => Assert.Empty(area.FindAll("[data-testid=trash-table]")));
+
+        // Suche: alles samt Beendetem, nur das Archiv, nur der Papierkorb.
+        await _browser.Vault.DeleteAsync(deleted.Id);
+        var search = Services.GetRequiredService<VaultSearch>();
+        Assert.Contains(search.Search("beendet.de"), h => h.Item.Id == ended.Id);
+        Assert.Contains(search.Search("beendet.de", ListViews.Archive), h => h.Item.Id == ended.Id);
+        Assert.DoesNotContain(search.Search("aktuell-zwei.de", ListViews.Archive), h => h.Item.Title == "aktuell-zwei.de");
+        Assert.Contains(search.Search("geloescht.de", ListViews.Trash), h => h.Item.Id == deleted.Id);
+        Assert.DoesNotContain(search.Search("geloescht.de"), h => h.Item.Id == deleted.Id);
+    }
+
+    /// <summary>Dokumente am Eintrag (153): Filter im Kopf und eigener Papierkorb, nur mit den Dokumenten dieses Eintrags.</summary>
+    [Fact]
+    public async Task DocumentsHaveFiltersAndTheirOwnTrash()
+    {
+        var item = await _browser.Vault.CreateAsync("otherWish", new VaultPayload { Title = "Mit Dokumenten", Fields = { ["wishText"] = "x" } });
+        async Task<VaultFile> UploadAsync(string label)
+        {
+            using var content = new MemoryStream("Inhalt"u8.ToArray());
+            await _browser.Vault.UploadAsync(item.Id, content, new DocumentMetadata { Label = label, FileName = label + ".txt", ContentType = "text/plain", Size = 6 }, null);
+            return _browser.Vault.FilesOf(item.Id).Single(f => f.Metadata.Label == label);
+        }
+
+        await UploadAsync("Vertrag");
+        await UploadAsync("Rechnung");
+        await _browser.Vault.DeleteFileAsync(await UploadAsync("Entwurf"));
+
+        var list = Render<MyLife.Client.Components.DocumentList>(p => p.Add(x => x.ObjectId, item.Id));
+        Assert.DoesNotContain("Entwurf", list.Find("[data-testid=documents]").TextContent, StringComparison.Ordinal);
+        list.Find("[data-testid=document-filter-toggle]").Click();
+        list.Find("input[data-testid=document-filter-label]").Input("rech");
+        list.WaitForAssertion(() => Assert.DoesNotContain("Vertrag", list.Find("[data-testid=documents]").TextContent, StringComparison.Ordinal));
+        // Zugeklappt ist wieder alles da.
+        list.Find("[data-testid=document-filter-toggle]").Click();
+        list.WaitForAssertion(() => Assert.Contains("Vertrag", list.Find("[data-testid=documents]").TextContent, StringComparison.Ordinal));
+
+        Assert.Empty(list.FindAll("[data-testid=list-view-archive]"));
+        list.Find("[data-testid=list-view-trash]").Click();
+        list.WaitForAssertion(() => Assert.Contains("Entwurf", list.Find("[data-testid=trash-table]").TextContent, StringComparison.Ordinal));
+        list.Find("[data-testid=restore]").Click();
+        list.WaitForAssertion(() => Assert.DoesNotContain(_browser.Vault.FilesOf(item.Id), f => f.IsDeleted));
+        list.Find("[data-testid=list-view-current]").Click();
+        list.WaitForAssertion(() => Assert.Contains("Entwurf", list.Find("[data-testid=documents]").TextContent, StringComparison.Ordinal));
     }
 
     /// <summary>Zahlungen (Entscheidung 142): Summen über alle Bereiche, je Bereich und die Liste, gruppiert oder flach.</summary>

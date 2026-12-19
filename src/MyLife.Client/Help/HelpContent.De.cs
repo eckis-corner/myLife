@@ -106,7 +106,7 @@ public static partial class HelpContent
                 new("Ein Beispiel: dein Girokonto",
                     """
                     1. In der Seitenleiste unter **Bereiche** auf **Bankkonten & Depots** klicken.
-                    2. **Bankkonto anlegen** wählen. Über den kleinen Pfeil daneben gibt es die anderen Typen des Bereichs, etwa Depot oder Schließfach.
+                    2. Rechts oben **Neu** wählen, dann **Bankkonto**. Dort stehen auch die anderen Typen des Bereichs, etwa Depot oder Schließfach.
                     3. Bank, IBAN, Kontoinhaber und Vollmachten eintragen. Pflichtfelder sind markiert; die IBAN wird auf ihre Prüfziffer geprüft.
                     4. Unter **Wunsch für die Hinterbliebenen** festlegen, was mit dem Konto geschehen soll, etwa „auflösen“ oder „weiterlaufen lassen“.
                     5. **Speichern**. Danach unter **Dokumente** den Kontovertrag als PDF oder Foto hinzufügen.
@@ -207,7 +207,7 @@ public static partial class HelpContent
                     """
                     1. In der Seitenleiste unter **Bereiche** die **Checkliste** öffnen.
                     2. **Vorlage übernehmen** wählen. Die Aufgaben der Vorlage für Deutschland landen in deinem Tresor, von der Ärztin bis zum Finanzamt.
-                    3. Aufgaben ändern, ergänzen oder löschen wie jeden anderen Eintrag. Mit **Neue Aufgabe** legst du eigene an.
+                    3. Aufgaben ändern, ergänzen oder löschen wie jeden anderen Eintrag. Mit **Neu** legst du eigene an.
                     """, StepCheck.PageOpened, "checklist"),
                 new("Aufgaben mit Einträgen verknüpfen",
                     """
@@ -448,7 +448,7 @@ public static partial class HelpContent
                 "Jeder Eintrag gehört zu einem **Bereich** und hat einen **Typ**, etwa Bankkonto, Versicherung oder Vertrag. Der Typ bestimmt die Felder des Datenblatts.",
                 [
                     "In der Seitenleiste unter **Bereiche** den Bereich öffnen.",
-                    "Den großen Knopf **… anlegen** wählen, oder über den Pfeil daneben einen anderen Typ des Bereichs.",
+                    "Rechts oben **Neu** wählen. Hat der Bereich mehrere Typen, den passenden aussuchen.",
                     "Die Felder ausfüllen. Pflichtfelder sind markiert; IBAN, BIC, E-Mail-Adressen und Datumsangaben werden geprüft.",
                     "Unter **Für alle Einträge** bei Bedarf Titel, Notizen, Ablageort des Originals (aus deinen **Ablageorten**), Ablaufdatum und Wiedervorlage ergänzen.",
                     "**Speichern**. Der Eintrag wird in deinem Browser verschlüsselt.",
@@ -460,15 +460,15 @@ public static partial class HelpContent
 
             new("bearbeiten-beenden", "Bearbeiten, beenden und löschen", Icons.Material.Outlined.EditNote,
                 "Alle",
-                "Ein Eintrag, den es nicht mehr gibt, etwa ein gekündigter Vertrag, lässt sich **beenden** statt löschen. Er bleibt dann für die Geschichte erhalten, erscheint aber nicht mehr in der Liste.",
+                "Ein Eintrag, den es nicht mehr gibt, etwa ein gekündigter Vertrag, lässt sich **beenden** statt löschen. Er bleibt dann für die Geschichte erhalten, steht aber nicht mehr unter **Aktuell**, sondern im **Archiv**.",
                 [
                     "Den Eintrag öffnen und **Bearbeiten** wählen, ändern, **Speichern**.",
                     "Zum Beenden **Weitere Aktionen** (drei Punkte) → **Beenden**. **Reaktivieren** holt ihn zurück.",
                     "Zum Löschen **Weitere Aktionen** → **Löschen**. Der Eintrag kommt mit seinen Dokumenten in den **Papierkorb**.",
-                    "In der Liste eines Bereichs kannst du mit **Auswählen** mehrere Einträge auf einmal beenden oder löschen.",
+                    "In der Liste eines Bereichs kannst du mit **Auswählen** mehrere Einträge auf einmal beenden, im Archiv reaktivieren oder löschen.",
                 ],
                 [
-                    "Beendete Einträge zeigt die Liste mit **Beendete anzeigen**.",
+                    "Über der Liste wechselst du zwischen **Aktuell**, **Archiv** (beendete Einträge) und **Papierkorb**. **Filtern** sucht nur in der angezeigten Liste.",
                     "Hat jemand den Eintrag inzwischen an anderer Stelle geändert, meldet myLife das beim Speichern; lade dann neu und übernimm deine Änderung erneut.",
                 ]),
 
@@ -476,7 +476,7 @@ public static partial class HelpContent
                 "Alle",
                 "Gelöschte Einträge und Dokumente bleiben 30 Tage im Papierkorb und werden dann endgültig entfernt.",
                 [
-                    "**Einstellungen → Papierkorb** öffnen.",
+                    "**Einstellungen → Papierkorb** öffnen, für alles auf einmal. Den Papierkorb eines Bereichs oder der Dokumente eines Eintrags zeigt **Papierkorb** über der jeweiligen Liste.",
                     "Beim Eintrag **Wiederherstellen** wählen, oder **Endgültig löschen**, wenn er sofort verschwinden soll.",
                 ],
                 [],
@@ -487,12 +487,13 @@ public static partial class HelpContent
                 "An jeden Eintrag kannst du Dateien hängen: PDFs, Fotos, Scans. Sie werden in deinem Browser in Blöcken verschlüsselt, bevor sie den Rechner verlassen.",
                 [
                     "Den Eintrag öffnen und zu **Dokumente** gehen.",
-                    "**Datei hinzufügen** wählen, oder auf dem Smartphone **Foto aufnehmen**.",
+                    "Rechts oben **Datei hinzufügen** wählen, oder auf dem Smartphone **Foto aufnehmen**.",
                     "Bezeichnung und Datum ergänzen und **Verschlüsseln und hochladen**.",
                     "Zum Ansehen **Vorschau** (PDF und Bilder), zum Herunterladen **Speichern**.",
                 ],
                 [
                     "Eine Datei darf bis zu 25 MB groß sein.",
+                    "Das Trichtersymbol im Kopf der Liste blendet Filter für Bezeichnung und Datum ein; **Papierkorb** zeigt gelöschte Dokumente dieses Eintrags.",
                     "Zeigt dein Browser keine Vorschau, speichere die Datei stattdessen.",
                     "Die Suche durchsucht den Inhalt von PDFs nicht. Wichtige Angaben gehören deshalb auch ins Datenblatt.",
                 ]),
@@ -512,7 +513,7 @@ public static partial class HelpContent
                 "Alle",
                 "Wo liegt das Testament, wo der Fahrzeugbrief, wo der Schlüssel zum Schließfach? Diese Orte pflegst du einmal im Bereich **Ablageorte**. Jedes Feld, das nach einem Ablageort fragt, wählt dann aus dieser Liste: der Ablageort des Originals bei jedem Eintrag, dazu etwa Schlüssel, Fahrzeugbrief, Seed-Phrase, Master-Passwort, Organspendeausweis und Steuerunterlagen.",
                 [
-                    "In der Seitenleiste unter **Bereiche** auf **Ablageorte** klicken und **Ablageort anlegen** wählen.",
+                    "In der Seitenleiste unter **Bereiche** auf **Ablageorte** klicken und rechts oben **Neu** wählen.",
                     "Einen Namen eintragen, den deine Familie versteht, etwa „Hängeregister Arbeitszimmer“. Unter **Beschreibung** genau beschreiben, wie man ihn findet; bei Bedarf Anschrift, **Zugang** und einen Ansprechpartner vor Ort ergänzen.",
                     "In einem Eintrag beim Feld für den Ablageort einen Ort aus der Liste wählen.",
                     "Fehlt der Ort noch, legst du ihn mit dem Symbol neben dem Feld direkt an. Er ist dann sofort ausgewählt; Beschreibung und Anschrift ergänzt du später unter **Ablageorte**.",
@@ -618,6 +619,7 @@ public static partial class HelpContent
                     "Einen Treffer anklicken, um den Eintrag zu öffnen.",
                 ],
                 [
+                    "**Alle** durchsucht auch beendete Einträge, **Archiv** nur diese, **Papierkorb** die gelöschten.",
                     "Die Suche läuft nur in deinem Browser über die entschlüsselten Einträge. Den Inhalt von PDFs durchsucht sie nicht.",
                 ],
                 "search", "Suche"),
@@ -632,7 +634,7 @@ public static partial class HelpContent
                     "Eine Zahlung anklicken, um den Eintrag zu öffnen.",
                 ],
                 [
-                    "Es zählen nur laufende Einträge mit Betrag. Beendete Einträge und Kredite, die dir geschuldet werden, fehlen.",
+                    "Es zählen nur laufende Einträge mit Betrag. Kredite, die dir geschuldet werden, fehlen; Beendetes steht unter **Archiv**.",
                     "Ohne **Rhythmus** zählt eine Zahlung nicht in den Summen; die Seite weist darauf hin.",
                 ],
                 "payments", "Zahlungen"),
@@ -736,7 +738,7 @@ public static partial class HelpContent
                     "Beim ersten Mal **Vorlage übernehmen** (Vorlage für Deutschland) oder **Ohne Vorlage beginnen**.",
                     "Eine Aufgabe öffnen und bearbeiten: **Wann** (erste 24 Stunden, erste Woche, erster Monat, später), Text, **Zuständig**.",
                     "Unter **Zugehörige Einträge aus dem Bereich** einen Bereich wählen und bei Bedarf **Nur Einträge mit dem Wunsch**, etwa „kündigen“.",
-                    "Mit **Neue Aufgabe** eigene Aufgaben ergänzen.",
+                    "Mit **Neu** eigene Aufgaben ergänzen.",
                 ],
                 [
                     "Gib die Checkliste unter **Vertrauenspersonen** frei wie jeden anderen Bereich. Verknüpfte Einträge sehen die Personen nur aus Bereichen, die sie auch sehen dürfen.",

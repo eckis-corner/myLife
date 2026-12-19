@@ -282,7 +282,7 @@
                             </MudGrid>
                             @if (_backup is { Items.Count: > 0 } withItems)
                             {
-                                <MudSimpleTable Dense Elevation="0" data-testid="backup-items">
+                                <MudSimpleTable Dense Class="mylife-list" Elevation="0" data-testid="backup-items">
                                     <thead><tr><th>@L["AdminBackupFile"]</th><th>@L["AdminBackupCreated"]</th><th>@L["AdminBackupSize"]</th></tr></thead>
                                     <tbody>
                                         @foreach (var item in withItems.Items)

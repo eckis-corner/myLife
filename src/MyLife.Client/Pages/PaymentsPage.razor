@@ -15,7 +15,10 @@
 <WindowHelp Title="@L["PaymentsTitle"]" Topics="zahlungen" />
 
 <MudStack Spacing="4">
-    <MudText Typo="Typo.h4" HtmlTag="h1">@L["PaymentsTitle"]</MudText>
+    <MudStack Row Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
+        <MudText Typo="Typo.h4" HtmlTag="h1">@L["PaymentsTitle"]</MudText>
+        <ListViewSwitch View="@_view" ViewChanged="v => _view = v" />
+    </MudStack>
     <MudText Typo="Typo.body1" Class="mylife-muted">@L["PaymentsIntro"]</MudText>
 
     @if (Loading)
@@ -25,6 +28,14 @@
     else if (LoadFailed)
     {
         <MudAlert Severity="Severity.Error">@L["VaultLoadFailed"]</MudAlert>
+    }
+    else if (_view == ListViews.Archive)
+    {
+        <EntryArchive Matches="IsPayment" />
+    }
+    else if (_view == ListViews.Trash)
+    {
+        <TrashList Matches="IsPayment" />
     }
     else if (_payments.Count == 0)
     {
@@ -59,7 +70,7 @@
         }
 
         <MudText Typo="Typo.h6" HtmlTag="h2">@L["PaymentsByArea"]</MudText>
-        <MudTable T="PaymentArea" Items="_areas" Hover Striped Dense="false" Elevation="1" OnRowClick="OpenArea" RowClass="mylife-clickable"
+        <MudTable T="PaymentArea" Items="_areas" Hover Striped Dense Elevation="1" OnRowClick="OpenArea" RowClass="mylife-clickable"
                   Breakpoint="Breakpoint.Sm" data-testid="payments-areas">
             <HeaderContent>
                 <MudTh><MudTableSortLabel T="PaymentArea" SortBy="a => a.Area">@L["Area"]</MudTableSortLabel></MudTh>
@@ -88,7 +99,7 @@
             <MudText Typo="Typo.h6" HtmlTag="h2">@L["PaymentsAll"]</MudText>
             <MudSwitch T="bool" @bind-Value="_grouped" Color="Color.Primary" Label="@L["PaymentsGroupByArea"]" data-testid="payments-group" />
         </MudStack>
-        <MudTable T="Payment" Items="_payments" Hover Striped Dense="false" Elevation="1" RowsPerPage="100" OnRowClick="Open" RowClass="mylife-clickable"
+        <MudTable T="Payment" Items="_payments" Hover Striped Dense Elevation="1" RowsPerPage="100" OnRowClick="Open" RowClass="mylife-clickable"
                   GroupBy="@(_grouped ? AreaGroup : null)" Breakpoint="Breakpoint.Sm" data-testid="payments-list">
             <ToolBarContent>
                 <MudText Typo="Typo.body2">@L["PaymentsCount", _payments.Count]</MudText>
@@ -156,6 +167,9 @@
     private IReadOnlyList<PaymentArea> _areas = [];
     private PaymentTotals _totals = PaymentTotals.Of([]);
     private bool _grouped = true;
+    private string _view = ListViews.Current;
+
+    private static bool IsPayment(VaultItem item) => item.Type.Payment is not null;
 
     /// <summary>Spalten der Zahlungstabelle; ohne Gruppierung kommt der Bereich dazu.</summary>
     private int Columns => _grouped ? 7 : 8;

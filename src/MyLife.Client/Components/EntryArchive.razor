@@ -1,0 +1,50 @@
+@inherits VaultPageBase
+@using System.Globalization
+@inject IStringLocalizer<SharedResource> L
+@inject NavigationManager Navigation
+
+@* Beendete Einträge als kurze Liste, für Seiten, deren eigene Tabelle nur Laufendes zeigt (Zahlungen). *@
+
+<MudTable T="VaultItem" Items="_items" Hover Striped Dense Elevation="1" RowsPerPage="100" Breakpoint="Breakpoint.Sm" OnRowClick="Open" RowClass="mylife-clickable"
+          data-testid="archive-table">
+    <HeaderContent>
+        <MudTh><MudTableSortLabel T="VaultItem" SortBy="i => i.Title" InitialDirection="SortDirection.Ascending">@L["CommonTitle"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel T="VaultItem" SortBy="i => Text.Type(i.Type)">@L["ObjectType"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel T="VaultItem" SortBy="i => i.UpdatedAt">@L["ObjectUpdated"]</MudTableSortLabel></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="@L["CommonTitle"]"><MudLink Href="@($"object/{context.Id}")">@context.Title</MudLink></MudTd>
+        <MudTd DataLabel="@L["ObjectType"]">@Text.Type(context.Type)</MudTd>
+        <MudTd DataLabel="@L["ObjectUpdated"]">@context.UpdatedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)</MudTd>
+    </RowTemplate>
+    <NoRecordsContent><MudText Typo="Typo.body2" Class="pa-4">@L["ArchiveEmpty"]</MudText></NoRecordsContent>
+    <PagerContent>
+        <MudTablePager PageSizeOptions="@PageSizes" RowsPerPageString="@L["RowsPerPage"]" InfoFormat="@L["PagerInfo"]" />
+    </PagerContent>
+</MudTable>
+
+@code {
+    private static readonly int[] PageSizes = [25, 50, 100];
+    private List<VaultItem> _items = [];
+
+    /// <summary>Welche Einträge hierher gehören.</summary>
+    [Parameter, EditorRequired] public Func<VaultItem, bool> Matches { get; set; } = _ => true;
+
+    protected override void OnParametersSet()
+    {
+        if (Vault.IsLoaded)
+        {
+            OnVaultReady();
+        }
+    }
+
+    protected override void OnVaultReady() => _items = [.. Vault.Current.Where(i => i.Status == ObjectStatus.Ended && Matches(i))];
+
+    private void Open(TableRowClickEventArgs<VaultItem> args)
+    {
+        if (args.Item is not null)
+        {
+            Navigation.NavigateTo($"object/{args.Item.Id}");
+        }
+    }
+}

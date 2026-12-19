@@ -13,7 +13,7 @@
     <MudTextField T="string" Value="_query" ValueChanged="QueryChanged" Placeholder="@L["SearchPlaceholder"]" Variant="Variant.Outlined" Immediate
                   DebounceInterval="200" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" AutoFocus Clearable
                   UserAttributes="@SearchAttributes" />
-    <MudSwitch T="bool" Value="_includeEnded" ValueChanged="IncludeEndedChanged" Color="Color.Primary" Label="@L["ShowEnded"]" />
+    <ListViewSwitch View="@_view" ViewChanged="ViewChanged" All />
     <MudText Typo="Typo.caption" Class="mylife-muted">@L["SearchHint"]</MudText>
 
     @if (Loading)
@@ -26,7 +26,7 @@
     }
     else if (!string.IsNullOrWhiteSpace(_query))
     {
-        <MudTable T="SearchHit" Items="_hits" Hover Striped Dense="false" Elevation="1" RowsPerPage="100" OnRowClick="Open" RowClass="mylife-clickable"
+        <MudTable T="SearchHit" Items="_hits" Hover Striped Dense Elevation="1" RowsPerPage="100" OnRowClick="Open" RowClass="mylife-clickable"
                   Breakpoint="Breakpoint.Sm" data-testid="search-results">
             <ToolBarContent>
                 <MudText Typo="Typo.body2">@L["SearchCount", _hits.Count]</MudText>
@@ -40,7 +40,13 @@
                 <MudTh>@L["SearchFound"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="@L["CommonTitle"]"><b>@context.Item.Title</b></MudTd>
+                <MudTd DataLabel="@L["CommonTitle"]">
+                    <MudLink Href="@($"object/{context.Item.Id}")">@context.Item.Title</MudLink>
+                    @if (context.Item.Status == ObjectStatus.Ended)
+                    {
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ml-2">@Text.Status(context.Item.Status)</MudChip>
+                    }
+                </MudTd>
                 <MudTd DataLabel="@L["ObjectType"]">@Text.Type(context.Item.Type)</MudTd>
                 <MudTd DataLabel="@L["Area"]">@Text.Area(context.Item.Area)</MudTd>
                 <MudTd DataLabel="@L["SearchFound"]">@context.Snippet</MudTd>
@@ -59,14 +65,14 @@
     private static readonly int[] PageSizes = [25, 50, 100];
     private static readonly Dictionary<string, object> SearchAttributes = new() { ["data-testid"] = "search-input", ["autocomplete"] = "off" };
     private string? _query;
-    private bool _includeEnded = true;
+    private string _view = ListViews.Current;
     private List<SearchHit> _hits = [];
 
     [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
 
     protected override void OnParametersSet() => _query ??= Query;
 
-    protected override void OnVaultReady() => _hits = [.. Searcher.Search(_query, _includeEnded)];
+    protected override void OnVaultReady() => _hits = [.. Searcher.Search(_query, _view)];
 
     private void QueryChanged(string? value)
     {
@@ -74,9 +80,9 @@
         OnVaultReady();
     }
 
-    private void IncludeEndedChanged(bool value)
+    private void ViewChanged(string view)
     {
-        _includeEnded = value;
+        _view = view;
         OnVaultReady();
     }
 
