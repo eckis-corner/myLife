@@ -2,7 +2,8 @@
 """Erzeugt SharedResource.resx (Deutsch, neutral) und SharedResource.en.resx aus einer Quelle,
 damit beide Sprachen immer dieselben Schlüssel haben.
 
-Aufruf: python3 tools/resources.py
+Aufruf: python3 tools/resources.py           schreibt die Dateien
+        python3 tools/resources.py --check   schreibt nichts, meldet Abweichungen (Exitcode 1, läuft in der CI)
 """
 import re
 import sys
@@ -26,6 +27,7 @@ import resources_profile  # noqa: E402
 import resources_vault  # noqa: E402
 import resources_help  # noqa: E402
 import resources_payments  # noqa: E402
+import resources_mydocs  # noqa: E402
 
 TEXTS: dict[str, tuple[str, str]] = {
     "AppName": ("myLife", "myLife"),
@@ -403,6 +405,10 @@ _DUPLICATES = sorted(set(TEXTS) & set(resources_payments.CLIENT))
 if _DUPLICATES:
     raise SystemExit(f"Doppelte Schlüssel: {_DUPLICATES}")
 TEXTS.update(resources_payments.CLIENT)
+_DUPLICATES = sorted(set(TEXTS) & set(resources_mydocs.CLIENT))
+if _DUPLICATES:
+    raise SystemExit(f"Doppelte Schlüssel: {_DUPLICATES}")
+TEXTS.update(resources_mydocs.CLIENT)
 MAIL = {**resources_admin.MAIL, **resources_family.MAIL, **resources_trust.MAIL, **resources_emergency.MAIL, **resources_reminders.MAIL, **resources_backup.MAIL}
 
 HEADER = """<?xml version="1.0" encoding="utf-8"?>
@@ -420,23 +426,48 @@ def english_quotes(text: str) -> str:
     return re.sub(r'"([^"\n]*)"', "\u201c\\1\u201d", text)
 
 
-def write(path: Path, index: int, texts: dict[str, tuple[str, str]] = TEXTS) -> None:
+def render(index: int, texts: dict[str, tuple[str, str]]) -> str:
     lines = [HEADER]
     for key in sorted(texts):
         text = texts[key][index]
         value = escape(english_quotes(text) if index == 1 else text)
         lines.append(f'  <data name="{key}" xml:space="preserve"><value>{value}</value></data>\n')
     lines.append("</root>\n")
-    path.write_text("".join(lines), encoding="utf-8")
+    return "".join(lines)
+
+
+def check(path: Path, content: str) -> bool:
+    """Vergleicht die Datei mit dem erzeugten Inhalt und nennt die abweichenden Schlüssel."""
+    actual = path.read_text(encoding="utf-8") if path.is_file() else ""
+    if actual == content:
+        return True
+    changed = set(actual.splitlines()) ^ set(content.splitlines())
+    keys = sorted({match.group(1) for line in changed if (match := re.search(r'<data name="([^"]+)"', line))})
+    print(f"{path.name} passt nicht zu den Quellen in tools/: {', '.join(keys) or 'Aufbau oder Reihenfolge'}")
+    return False
+
+
+def main() -> None:
+    src = Path(__file__).resolve().parent.parent / "src"
+    client = src / "MyLife.Client" / "Resources"
+    server = src / "MyLife.Server" / "Resources"
+    files = {
+        client / "SharedResource.resx": render(0, TEXTS),
+        client / "SharedResource.en.resx": render(1, TEXTS),
+        server / "MailResource.resx": render(0, MAIL),
+        server / "MailResource.en.resx": render(1, MAIL),
+    }
+    if "--check" in sys.argv[1:]:
+        if not all([check(path, content) for path, content in files.items()]):
+            raise SystemExit("Texte in tools/ ändern und python3 tools/resources.py ausführen.")
+        print("Ressourcen-Dateien sind auf dem Stand der Quellen.")
+        return
+    for path, content in files.items():
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    print(f"{len(TEXTS)} Texte geschrieben nach {client}")
+    print(f"{len(MAIL)} Mailtexte geschrieben nach {server}")
 
 
 if __name__ == "__main__":
-    target = Path(__file__).resolve().parent.parent / "src" / "MyLife.Client" / "Resources"
-    write(target / "SharedResource.resx", 0)
-    write(target / "SharedResource.en.resx", 1)
-    print(f"{len(TEXTS)} Texte geschrieben nach {target}")
-    server = Path(__file__).resolve().parent.parent / "src" / "MyLife.Server" / "Resources"
-    server.mkdir(exist_ok=True)
-    write(server / "MailResource.resx", 0, MAIL)
-    write(server / "MailResource.en.resx", 1, MAIL)
-    print(f"{len(MAIL)} Mailtexte geschrieben nach {server}")
+    main()

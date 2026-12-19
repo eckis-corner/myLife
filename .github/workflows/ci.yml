@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 22
       - run: dotnet restore MyLife.slnx
+      # Katalogtexte kommen aus dem wiederhergestellten Paket MyCommon.Catalog
+      - name: Ressourcen-Dateien passen zu tools/
+        run: python3 tools/resources.py --check
       - run: dotnet build MyLife.slnx --no-restore -c Release
       - run: dotnet test --solution MyLife.slnx --no-build -c Release
 

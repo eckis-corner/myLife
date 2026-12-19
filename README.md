@@ -45,6 +45,7 @@ docker compose -f docker-compose.yml -f compose.dev.yml up -d db   # PostgreSQL 
 dotnet run --project src/MyLife.Server       # http://localhost:5062
 dotnet test --solution MyLife.slnx           # Tests (nutzen Testcontainers)
 python3 tools/resources.py                   # Ressourcen-Dateien de/en neu erzeugen
+python3 tools/resources.py --check           # nur prüfen, ob sie zu den Quellen in tools/ passen
 ```
 
 **Ersteinrichtung:** Solange es keinen Nutzer gibt, schreibt der Server einen Einrichtungscode ins Protokoll (Terminal bzw. Debug-Konsole). Der Assistent unter `/setup` fragt danach.
