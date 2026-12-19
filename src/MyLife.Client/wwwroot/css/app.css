@@ -61,6 +61,12 @@ h1:focus {
 }
 
 /* Beim Drucken nur den markierten Bereich zeigen (Wiederherstellungs-Kit, später Datenblätter). */
+@media screen {
+    .mylife-print-only {
+        display: none !important;
+    }
+}
+
 @media print {
     body * {
         visibility: hidden;

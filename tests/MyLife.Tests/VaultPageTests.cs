@@ -283,6 +283,36 @@ public sealed class VaultPageTests : BunitContext, IClassFixture<ServerFixture>,
         Assert.NotNull(_browser.Vault.Find(source.Id)!.Payload.MyDocs);
     }
 
+    /// <summary>„Verknüpfungen“ (159): eingehende Verweise und von Hand gesetzte, beendete auf Wunsch, „Neu“ mit eingetragener Firma.</summary>
+    [Fact]
+    public async Task TheLinkedEntriesAreShownAndANewOneStartsWithTheLink()
+    {
+        var company = await _browser.Vault.CreateAsync("company", new VaultPayload { Title = "Verknüpfte Firma" });
+        async Task<VaultItem> Domain(string title, ObjectStatus status)
+        {
+            var payload = new VaultPayload { Title = title, Fields = { ["domainName"] = title } };
+            payload.SetLocation("registrar", company.Id, company.Title);
+            return await _browser.Vault.CreateAsync("domain", payload, status);
+        }
+
+        var domain = await Domain("verknuepft.example", ObjectStatus.Active);
+        await Domain("verknuepft-alt.example", ObjectStatus.Ended);
+        await _browser.Vault.CreateAsync("otherWish", new VaultPayload { Title = "Wunsch dazu", Fields = { ["wishText"] = "x" }, Links = [company.Id] });
+
+        var page = Render<ObjectPage>(p => p.Add(x => x.Id, company.Id));
+        page.WaitForAssertion(() => Assert.Equal(["Domain (1)", "Sonstiger Wunsch (1)"], page.FindAll("[data-testid=linked-group]").Select(g => g.TextContent.Trim())));
+        var rows = page.FindAll("[data-testid=linked-row]");
+        Assert.Equal($"object/{domain.Id}", rows[0].QuerySelector("a")!.GetAttribute("href"));
+        Assert.Contains("Registrar", rows[0].TextContent, StringComparison.Ordinal);
+        Assert.Contains("Verknüpft mit", rows[1].TextContent, StringComparison.Ordinal);
+        page.Find("[data-testid=linked-toggle-ended]").Click();
+        page.WaitForAssertion(() => Assert.Equal("Domain (2)", page.Find("[data-testid=linked-group]").TextContent.Trim()));
+
+        Services.GetRequiredService<NavigationManager>().NavigateTo($"object/new/domain?link=registrar&to={company.Id}");
+        var form = Render<ObjectPage>(p => p.Add(x => x.TypeKey, "domain"));
+        form.WaitForAssertion(() => Assert.Equal("Verknüpfte Firma", form.Find("input[data-testid=field-registrar]").GetAttribute("value")));
+    }
+
     /// <summary>Auswahl aus Einträgen (158): Das Zwei-Faktor-Gerät kommt aus den Geräten, der Name folgt einer Umbenennung.</summary>
     [Fact]
     public async Task ADeviceIsChosenFromTheEntriesAndFollowsARename()

@@ -507,7 +507,8 @@ public static partial class HelpContent
                 [
                     "Edit the entry and choose an option under **Wish for your survivors**.",
                     "Under **Note on your wish**, add what matters, for example who should receive something.",
-                    "Under **Linked to**, select other entries that belong to it. The link is visible in both data sheets.",
+                    "Under **Linked to**, select other entries that belong to it. Both entries then show it under **Linked entries**.",
+                    "**Linked entries** lists all entries that refer to this one, grouped by type. **New** creates another one there with this entry already filled in.",
                     "If a field is missing from the form, choose **Add field** and enter a label and value.",
                 ],
                 []),
@@ -523,7 +524,7 @@ public static partial class HelpContent
                 ],
                 [
                     "If you rename a storage place, myLife updates the name in every entry that uses it.",
-                    "The data sheet of a storage place shows under **Linked to** which entries are kept there.",
+                    "A storage place shows under **Linked entries** which entries are kept there.",
                     "If the form says **Previously entered as text**, the place dates from before this list. It stays visible until you choose a place. The icon next to it uses the old text as the name of a new storage place.",
                     "Under **Access**, only describe how to get in, for example where the key is. No combination and no PIN.",
                 ]),

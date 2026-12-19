@@ -1,0 +1,134 @@
+@* Abschnitt „Verknüpfungen“ am geöffneten Eintrag (159): alle Einträge, die hierher verweisen, nach Art gruppiert; „Neu“ legt einen
+   weiteren an, in dem dieser Eintrag schon eingetragen ist. Ohne Verknüpfung nur die Zeile mit „Neu“, sofern eine Art passt. *@
+@implements IDisposable
+@inject IStringLocalizer<SharedResource> L
+@inject SchemaText Text
+@inject VaultService Vault
+
+@if (_rows.Count > 0 || (CanCreate && _targets.Count > 0))
+{
+    <MudPaper Class="pa-4 mylife-no-print" Elevation="1" data-testid="linked-entries">
+        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2">
+            <MudText Typo="Typo.h6" HtmlTag="h2">@L["LinkedTitle"]</MudText>
+            <MudSpacer />
+            @if (InactiveCount > 0)
+            {
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" StartIcon="@(_showInactive ? Icons.Material.Outlined.VisibilityOff : Icons.Material.Outlined.Visibility)"
+                           aria-pressed="@(_showInactive ? "true" : "false")" OnClick="() => _showInactive = !_showInactive" data-testid="linked-toggle-ended">
+                    @(_showInactive ? L["LinkedHideEnded"] : L["LinkedShowEnded", InactiveCount])
+                </MudButton>
+            }
+            @if (CanCreate && _targets.Count > 0)
+            {
+                <MudMenu Label="@L["New"]" Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" MaxHeight="400"
+                         AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" data-testid="linked-new">
+                    @foreach (var target in _targets)
+                    {
+                        <MudMenuItem Href="@target.Href">@target.Label</MudMenuItem>
+                    }
+                </MudMenu>
+            }
+        </MudStack>
+        @foreach (var group in _rows.Where(r => _showInactive || !r.Inactive).GroupBy(r => r.Type).OrderBy(g => g.Key, StringComparer.CurrentCultureIgnoreCase))
+        {
+            <MudText Typo="Typo.subtitle2" HtmlTag="h3" Class="mt-3" data-testid="linked-group">@group.Key (@group.Count())</MudText>
+            <MudSimpleTable Dense Elevation="0" Class="mylife-linked">
+                <tbody>
+                    @foreach (var row in group)
+                    {
+                        <tr @key="row.Entry.Id" data-testid="linked-row">
+                            <td>
+                                <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Spacing="2">
+                                    <MudLink Href="@($"object/{row.Entry.Id}")">@row.Entry.Title</MudLink>
+                                    <span class="mylife-muted">@row.Via</span>
+                                    @if (row.Inactive)
+                                        {
+                                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="my-0">@Text.Status(row.Entry.Status)</MudChip>
+                                        }
+                                    @if (row.Details.Length > 0)
+                                    {
+                                        <MudSpacer />
+                                        <span>@row.Details</span>
+                                    }
+                                </MudStack>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        }
+    </MudPaper>
+}
+
+@code {
+    private sealed record Row(VaultItem Entry, string Type, string Via, string Details, bool Inactive);
+
+    private sealed record Target(string Label, string Href);
+
+    private List<Row> _rows = [];
+    private List<Target> _targets = [];
+    private bool _showInactive;
+    private Guid _shown;
+
+    private int InactiveCount => _rows.Count(r => r.Inactive);
+
+    [Parameter, EditorRequired] public VaultItem Item { get; set; } = default!;
+
+    [Parameter] public bool CanCreate { get; set; }
+
+    protected override void OnInitialized() => Vault.Changed += OnVaultChanged;
+
+    private void OnVaultChanged() => _ = InvokeAsync(() =>
+    {
+        Build();
+        StateHasChanged();
+    });
+
+    public void Dispose() => Vault.Changed -= OnVaultChanged;
+
+    protected override void OnParametersSet()
+    {
+        if (_shown != Item.Id)
+        {
+            _shown = Item.Id;
+            _showInactive = false;
+        }
+
+        Build();
+    }
+
+    private void Build()
+    {
+        var incoming = Vault.ReferencesTo(Item.Id).Concat(Item.Payload.Links.Select(Vault.Find).OfType<VaultItem>().Where(i => !i.IsDeleted)).DistinctBy(i => i.Id);
+        _rows = [.. incoming.Select(o =>
+            {
+                var fields = EntryLinks.Between(o, Item.Id);
+                var via = fields.Select(f => Text.Field(o.Type, f)).ToList();
+                if (o.Payload.ContactId == Item.Id)
+                {
+                    via.Add(L["CommonContact"]);
+                }
+
+                if (o.Payload.LocationId(VaultPayload.OriginalLocationKey) == Item.Id)
+                {
+                    via.Add(L["CommonOriginalLocation"]);
+                }
+
+                // Von Hand verknüpft (40) gilt in beide Richtungen, egal an welchem der beiden es eingetragen ist.
+                if (o.Payload.Links.Contains(Item.Id) || Item.Payload.Links.Contains(o.Id))
+                {
+                    via.Add(L["CommonLinks"]);
+                }
+
+                return new Row(o, Text.Type(o.Type), string.Join(", ", via), Text.Summary(o, Vault.TitleOf, fields), o.Status == ObjectStatus.Ended);
+            })
+            .Where(r => r.Via.Length > 0)
+            .OrderBy(r => r.Entry.Title, StringComparer.CurrentCultureIgnoreCase)];
+
+        _targets = [.. EntryLinks.To(Item.Type.Key).GroupBy(t => t.Type.Key)
+            .SelectMany(g => g.Select(t => new Target(
+                g.Count() > 1 ? $"{Text.Type(t.Type)} ({(t.Field is { } field ? Text.Field(t.Type, field) : L["CommonOriginalLocation"])})" : Text.Type(t.Type),
+                $"object/new/{t.Type.Key}?link={t.Field?.Key ?? VaultPayload.OriginalLocationKey}&to={Item.Id}")))
+            .OrderBy(t => t.Label, StringComparer.CurrentCultureIgnoreCase)];
+    }
+}

@@ -126,8 +126,12 @@ else
             }
             <MudPaper Class="pa-4 mylife-print" Elevation="1">
                 <MudText Typo="Typo.h4" HtmlTag="h1" data-testid="object-heading">@_item.Title</MudText>
-                <ObjectDatasheet Item="_item" />
+                <ObjectDatasheet Item="_item" LinksOnlyInPrint="!_item.IsDeleted" />
             </MudPaper>
+            @if (!_item.IsDeleted)
+            {
+                <LinkedEntries Item="_item" CanCreate />
+            }
             <MudPaper Class="pa-4 mylife-no-print" Elevation="1">
                 <DocumentList ObjectId="_item.Id" ReadOnly="_item.IsDeleted" />
             </MudPaper>
@@ -142,6 +146,9 @@ else
 
     /// <summary>Beim Duplizieren (Entscheidung 157) der Eintrag, aus dem das Formular vorbelegt ist.</summary>
     private VaultItem? _source;
+
+    /// <summary>Beim Anlegen aus „Verknüpfungen“ (Entscheidung 159) der Eintrag, auf den der neue verweist.</summary>
+    private VaultItem? _linkedTo;
     private ObjectStatus _status;
     private Dictionary<string, string> _errors = [];
     private bool _editing;
@@ -156,6 +163,11 @@ else
     [SupplyParameterFromQuery(Name = "field")] public string? PresetField { get; set; }
 
     [SupplyParameterFromQuery(Name = "value")] public string? PresetValue { get; set; }
+
+    /// <summary>Anlegen aus „Verknüpfungen“ (Entscheidung 159): Feld, in dem der Eintrag <see cref="To"/> schon steht.</summary>
+    [SupplyParameterFromQuery(Name = "link")] public string? Link { get; set; }
+
+    [SupplyParameterFromQuery(Name = "to")] public Guid? To { get; set; }
 
     /// <summary>Duplizieren (Entscheidung 157): „Neu“ mit den Angaben dieses Eintrags.</summary>
     [SupplyParameterFromQuery(Name = "copy")] public Guid? Copy { get; set; }
@@ -182,6 +194,7 @@ else
     private void Prepare()
     {
         _source = null;
+        _linkedTo = null;
         if (Id is { } id)
         {
             _item = Vault.Find(id);
@@ -217,6 +230,11 @@ else
             {
                 _draft.Set(preset.Key, value);
                 _draft.Title = Text.Option(set, value);
+            }
+
+            if (To is { } to && Vault.Find(to) is { IsDeleted: false } target && EntryLinks.Set(_draft, _type, Link, target))
+            {
+                _linkedTo = target;
             }
 
             _status = ObjectStatus.Active;
@@ -261,7 +279,7 @@ else
     {
         if (_item is null)
         {
-            Navigation.NavigateTo(_source is null ? $"area/{_type!.Area}" : $"object/{_source.Id}");
+            Navigation.NavigateTo((_source?.Id ?? _linkedTo?.Id) is { } origin ? $"object/{origin}" : $"area/{_type!.Area}");
             return;
         }
 

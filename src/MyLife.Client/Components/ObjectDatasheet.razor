@@ -41,7 +41,7 @@
             }
             @if (_linked.Count > 0)
             {
-                <tr>
+                <tr class="@(LinksOnlyInPrint ? "mylife-print-only" : null)">
                     <th scope="row">@L["CommonLinks"]</th>
                     <td>
                         @foreach (var other in _linked)
@@ -87,6 +87,9 @@
 
     /// <summary>Verweise als Links (nicht in der Druckansicht).</summary>
     [Parameter] public bool Links { get; set; } = true;
+
+    /// <summary>„Verknüpft mit“ nur drucken; am Bildschirm zeigt sie der Abschnitt „Verknüpfungen“ (Entscheidung 159).</summary>
+    [Parameter] public bool LinksOnlyInPrint { get; set; }
 
     [Parameter] public bool ShowDocuments { get; set; } = true;
 

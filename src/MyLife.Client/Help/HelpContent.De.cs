@@ -507,7 +507,8 @@ public static partial class HelpContent
                 [
                     "Den Eintrag bearbeiten und unter **Wunsch für die Hinterbliebenen** eine Möglichkeit wählen.",
                     "Unter **Hinweis zum Wunsch** ergänzen, was dazu wichtig ist, etwa an wen etwas übergeben werden soll.",
-                    "Unter **Verknüpft mit** andere Einträge auswählen, die dazugehören. Die Verknüpfung ist im Datenblatt in beide Richtungen sichtbar.",
+                    "Unter **Verknüpft mit** andere Einträge auswählen, die dazugehören. Beide Einträge zeigen sie dann im Abschnitt **Verknüpfungen**.",
+                    "Im Abschnitt **Verknüpfungen** stehen alle Einträge, die auf diesen verweisen, nach Art geordnet. **Neu** legt dort einen weiteren an, in dem dieser schon eingetragen ist.",
                     "Passt ein Feld nicht ins Schema, **Zusatzfeld hinzufügen** und Bezeichnung und Wert eintragen.",
                 ],
                 []),
@@ -523,7 +524,7 @@ public static partial class HelpContent
                 ],
                 [
                     "Benennst du einen Ablageort um, übernimmt myLife den neuen Namen in alle Einträge, die ihn nutzen.",
-                    "Das Datenblatt eines Ablageorts zeigt unter **Verknüpft mit**, welche Einträge dort liegen.",
+                    "Am Ablageort zeigt der Abschnitt **Verknüpfungen**, welche Einträge dort liegen.",
                     "Steht im Formular **Bisher als Freitext**, stammt der Ablageort aus der Zeit vor dieser Liste. Er bleibt sichtbar, bis du einen Ort auswählst. Das Symbol daneben übernimmt den alten Text als Namen für einen neuen Ablageort.",
                     "Unter **Zugang** nur beschreiben, wie man hineinkommt, etwa wo der Schlüssel liegt. Keine Zahlenkombination und keine PIN.",
                 ]),

@@ -110,11 +110,12 @@ public sealed class SchemaText(IStringLocalizer<SharedResource> l)
     }
 
     /// <summary>Kurzinfo für Listen: die ersten zwei ausgefüllten Pflicht- oder Auswahlfelder.</summary>
-    public string Summary(VaultItem item, Func<Guid, string?> titleOf)
+    /// <remarks><paramref name="except"/>: Felder, die schon anders zu sehen sind, etwa die Verknüpfung selbst; dann fehlt auch, was nur den Titel wiederholt.</remarks>
+    public string Summary(VaultItem item, Func<Guid, string?> titleOf, IReadOnlyCollection<FieldDefinition>? except = null)
     {
         ArgumentNullException.ThrowIfNull(item);
         var parts = item.Type.Fields
-            .Where(f => f.Type is not (FieldType.LongText or FieldType.Reference) && item.Payload.Get(f.Key).Length > 0)
+            .Where(f => f.Type is not (FieldType.LongText or FieldType.Reference) && item.Payload.Get(f.Key).Length > 0 && (except is null || (!except.Contains(f) && item.Payload.Get(f.Key) != item.Title)))
             .OrderByDescending(f => f.Required || f.Type == FieldType.Choice)
             .Take(2)
             .Select(f => Display(f, item.Payload.Get(f.Key), titleOf));

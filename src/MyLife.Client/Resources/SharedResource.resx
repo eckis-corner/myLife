@@ -879,6 +879,9 @@
   <data name="LifesignDone" xml:space="preserve"><value>Danke, {0}. Dein Lebenszeichen ist gespeichert.</value></data>
   <data name="LifesignInvalid" xml:space="preserve"><value>Dieser Link ist ungültig oder wurde schon verwendet. Melde dich einfach an; das zählt auch als Lebenszeichen.</value></data>
   <data name="LifesignTitle" xml:space="preserve"><value>Lebenszeichen</value></data>
+  <data name="LinkedHideEnded" xml:space="preserve"><value>Beendete ausblenden</value></data>
+  <data name="LinkedShowEnded" xml:space="preserve"><value>Beendete anzeigen ({0})</value></data>
+  <data name="LinkedTitle" xml:space="preserve"><value>Verknüpfungen</value></data>
   <data name="ListViewLabel" xml:space="preserve"><value>Ansicht der Liste</value></data>
   <data name="ListView_all" xml:space="preserve"><value>Alle</value></data>
   <data name="ListView_archive" xml:space="preserve"><value>Archiv</value></data>

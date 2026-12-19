@@ -879,6 +879,9 @@
   <data name="LifesignDone" xml:space="preserve"><value>Thank you, {0}. Your life sign has been saved.</value></data>
   <data name="LifesignInvalid" xml:space="preserve"><value>This link is invalid or has already been used. Simply sign in; that also counts as a life sign.</value></data>
   <data name="LifesignTitle" xml:space="preserve"><value>Life sign</value></data>
+  <data name="LinkedHideEnded" xml:space="preserve"><value>Hide ended</value></data>
+  <data name="LinkedShowEnded" xml:space="preserve"><value>Show ended ({0})</value></data>
+  <data name="LinkedTitle" xml:space="preserve"><value>Linked entries</value></data>
   <data name="ListViewLabel" xml:space="preserve"><value>List view</value></data>
   <data name="ListView_all" xml:space="preserve"><value>All</value></data>
   <data name="ListView_archive" xml:space="preserve"><value>Archive</value></data>

@@ -337,6 +337,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | --- | --- | --- |
 | 158 | Auswahl aus Einträgen | Wie in myDocs (dort 306): Firmen, Personen, Ersatzschlüssel und das Zwei-Faktor-Gerät wählt man aus den Einträgen; der Name steht im Feld, die Verknüpfung getrennt wie in 143 und 149, damit Vertrauenspersonen den Namen auch ohne Freigabe des anderen Bereichs sehen. Bei Personen schlägt die Liste dazu die Namen aus dem eigenen Datenblatt und aus „Persönliche Daten“ vor. Verweise auf Kontakte nehmen auch Firmen. Neue Namen lassen sich als Firma, Kontakt oder Ablageort anlegen, freier Text bleibt möglich; vorhandener Text bleibt stehen. Umbenennungen ziehen bei jeder Art mit. |
 
+## Runde 36 (19.12.2026, Abschnitt „Verknüpfungen“)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 159 | Verknüpfungen | Wie in myDocs (dort 308), ändert 40: Unter dem Datenblatt zeigt der Abschnitt **Verknüpfungen** alle Einträge, die auf diesen verweisen, nach Art gruppiert, mit Feld und zwei Angaben; dazu die von Hand gesetzten („Verknüpft mit“) in beide Richtungen. Beendete blendet ein Schalter ein. **Neu** legt einen Eintrag an, in dem dieser schon eingetragen ist. In Druck, PDF, Notfallordner und Notfallpaket bleibt die Zeile „Verknüpft mit“. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:
