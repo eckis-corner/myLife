@@ -9,7 +9,7 @@
     <Authors>myLife contributors</Authors>
     <Product>myLife</Product>
     <Copyright>myLife contributors, AGPL-3.0-or-later</Copyright>
-    <Version>1.5.4</Version>
+    <Version>1.5.5</Version>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>

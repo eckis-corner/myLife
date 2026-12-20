@@ -4,7 +4,7 @@
 
 myLife sammelt an einem Ort alles, was deine Familie im Ernstfall wissen muss: Versicherungen, Konten, Kredite, Verträge, Urkunden, digitale Zugänge, Kontakte und persönliche Wünsche. Solange du lebst, kann niemand die Daten lesen, auch nicht der Betreiber des Servers. Wirst du handlungsunfähig oder stirbst du, erhalten deine Vertrauenspersonen über einen Notfallzugang (Dead-Man's-Switch) genau die Bereiche, die du für sie freigegeben hast.
 
-> **Status:** Version 1.5.4 (Meilensteine M1 bis M3, dazu Hilfe, Zahlungen und Ablageorte; seit 1.2 der gemeinsame Katalog mit myDocs und der Abgleich mit myDocs; seit 1.3 Firmen zum Auswählen, Kündigungsfristen als Auswahl und das Hilfefenster mit Tutorial; seit 1.4 das Menü wie in myDocs und „Kontakte & Firmen“; seit 1.5 die Listen wie in myDocs). Vor echten Daten fehlt die Abnahme auf der Synology ([Checkliste](docs/betrieb/abnahme.md)). Was sich geändert hat, steht unter [Releases](https://github.com/eckis-corner/myLife/releases).
+> **Status:** Version 1.5.5 (Meilensteine M1 bis M3, dazu Hilfe, Zahlungen und Ablageorte; seit 1.2 der gemeinsame Katalog mit myDocs und der Abgleich mit myDocs; seit 1.3 Firmen zum Auswählen, Kündigungsfristen als Auswahl und das Hilfefenster mit Tutorial; seit 1.4 das Menü wie in myDocs und „Kontakte & Firmen“; seit 1.5 die Listen wie in myDocs). Vor echten Daten fehlt die Abnahme auf der Synology ([Checkliste](docs/betrieb/abnahme.md)). Was sich geändert hat, steht unter [Releases](https://github.com/eckis-corner/myLife/releases).
 
 ## Merkmale
 
