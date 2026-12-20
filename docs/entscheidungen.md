@@ -343,6 +343,12 @@ Die Einzelheiten stehen im Entscheidungsprotokoll von myDocs (Nummern 162–172)
 | --- | --- | --- |
 | 159 | Verknüpfungen | Wie in myDocs (dort 308), ändert 40: Unter dem Datenblatt zeigt der Abschnitt **Verknüpfungen** alle Einträge, die auf diesen verweisen, nach Art gruppiert, mit Feld und zwei Angaben; dazu die von Hand gesetzten („Verknüpft mit“) in beide Richtungen. Beendete blendet ein Schalter ein. **Neu** legt einen Eintrag an, in dem dieser schon eingetragen ist. In Druck, PDF, Notfallordner und Notfallpaket bleibt die Zeile „Verknüpft mit“. |
 
+## Runde 37 (19.12.2026, ruhende Verträge aus myDocs)
+
+| Nr. | Thema | Entscheidung |
+| --- | --- | --- |
+| 160 | Ruhende Verträge | myDocs kennt für Verträge & Abos den Zustand **ruhend** (dort 309). Das Datenblatt zeigt „ruht seit …“, der Eintrag bleibt aktiv, zählt aber nicht zu den **Zahlungen**. Eigene Einträge kennen weiter nur aktiv und beendet; beendete stehen schon im Archiv. |
+
 ### Abweichungen vom MudBlazor-Projekt-Skill
 
 Der Skill stammt aus smartCSV. Bei myLife gelten diese Abweichungen:

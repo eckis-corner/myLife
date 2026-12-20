@@ -946,6 +946,7 @@
   <data name="MyDocsLifecycle_ended" xml:space="preserve"><value>beendet am</value></data>
   <data name="MyDocsLifecycle_expired" xml:space="preserve"><value>abgelaufen</value></data>
   <data name="MyDocsLifecycle_expiring" xml:space="preserve"><value>läuft ab</value></data>
+  <data name="MyDocsLifecycle_paused" xml:space="preserve"><value>ruht seit</value></data>
   <data name="MyDocsLifecycle_present" xml:space="preserve"><value>vorhanden</value></data>
   <data name="MyDocsLifecycle_replaced" xml:space="preserve"><value>ersetzt</value></data>
   <data name="MyDocsLifecycle_valid" xml:space="preserve"><value>gültig</value></data>

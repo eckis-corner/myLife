@@ -40,7 +40,7 @@ public sealed record PaymentArea(int Area, IReadOnlyList<Payment> Payments)
 
 /// <summary>
 /// Übersicht „Zahlungen“ (Entscheidung 142): alle Zahlungen, die laufen, über alle Bereiche. Welche Felder eine Zahlung
-/// sind, legt das Schema fest (<see cref="ObjectTypeDefinition.Payment"/>). Beendete Einträge, Einträge ohne Betrag
+/// sind, legt das Schema fest (<see cref="ObjectTypeDefinition.Payment"/>). Beendete und in myDocs ruhende (160) Einträge, Einträge ohne Betrag
 /// und Kredite, die mir geschuldet werden, zählen nicht.
 /// </summary>
 public sealed class PaymentOverview(VaultService vault)
@@ -57,7 +57,7 @@ public sealed class PaymentOverview(VaultService vault)
     public static Payment? From(VaultItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        if (item is not { IsDeleted: false, Status: ObjectStatus.Active } || item.Type.Payment is not { } definition)
+        if (item is not { IsDeleted: false, Status: ObjectStatus.Active } || item.Payload.MyDocs?.LifecycleState == "paused" || item.Type.Payment is not { } definition)
         {
             return null;
         }

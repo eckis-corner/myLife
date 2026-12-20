@@ -60,6 +60,7 @@ CLIENT = {
     "MyDocsLifecycle_ended": ("beendet am", "ended on"),
     "MyDocsLifecycle_expired": ("abgelaufen", "expired"),
     "MyDocsLifecycle_expiring": ("läuft ab", "expiring"),
+    "MyDocsLifecycle_paused": ("ruht seit", "paused since"),
     "MyDocsLifecycle_present": ("vorhanden", "present"),
     "MyDocsLifecycle_replaced": ("ersetzt", "replaced"),
     "MyDocsLifecycle_valid": ("gültig", "valid"),

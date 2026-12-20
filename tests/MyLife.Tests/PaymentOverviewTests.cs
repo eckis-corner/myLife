@@ -90,6 +90,11 @@ public sealed class PaymentOverviewTests
         Assert.NotNull(PaymentOverview.From(Item("loan", new() { ["loanDirection"] = "iOwe", ["installment"] = "400", ["frequency"] = "monthly" })));
         Assert.Null(PaymentOverview.From(Item("loan", new() { ["loanDirection"] = "owedToMe", ["installment"] = "400", ["frequency"] = "monthly" })));
         Assert.Null(PaymentOverview.From(Item("contract", new() { ["cost"] = "10", ["frequency"] = "monthly" }, ObjectStatus.Ended)));
+
+        // In myDocs ruhend (160): bleibt aktiv, zahlt aber nichts.
+        var paused = Item("contract", new() { ["cost"] = "10", ["frequency"] = "monthly" });
+        paused.Payload.MyDocs = new MyDocsLink { LifecycleState = "paused" };
+        Assert.Null(PaymentOverview.From(paused));
         Assert.Null(PaymentOverview.From(Item("contract", new() { ["frequency"] = "monthly" })));
         Assert.Null(PaymentOverview.From(Item("contract", new() { ["cost"] = "0", ["frequency"] = "monthly" })));
         Assert.Null(PaymentOverview.From(Item("bankAccount", new() { ["bank"] = "Sparkasse" })));
